@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aritmética Computacional | Druxorey</title>
+  <meta name="description" content="La aritmética computacional estudia cómo los procesadores digitales representan los números reales mediante sistemas de punto flotante de precisión finita estandarizados por la norma IEEE 754. Su propósito fundamental es gestionar los límites de rango y resolución del hardware, anticipando patologías numéricas críticas como la cancelación catastrófica y la absorción, y aplicando reformulaciones algebraicas para garantizar la estabilidad en simulaciones científicas complejas.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#sistemas-de-números-en-punto-flotante">1. Sistemas de Números en
+Punto Flotante</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#anatomía-y-normalización-de-un-número-de-máquina">1.1. Anatomía
+y Normalización de un Número de Máquina</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#distribución-no-uniforme-en-la-recta-real">1.2. Distribución No
+Uniforme en la Recta Real</a></li>
+<li class="toc-item"><a class="toc-link" href="#reglas-de-redondeo">2. Reglas de Redondeo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#arquitectura-binaria-de-precisión-simple-y-doble">2.1.
+Arquitectura Binaria de Precisión Simple y Doble</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#valores-especiales-y-manejo-de-excepciones">2.2. Valores
+Especiales y Manejo de Excepciones</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#función-de-redondeo-y-modos-estándar">2.3. Función de Redondeo y
+Modos Estándar</a></li>
+<li class="toc-item"><a class="toc-link" href="#fenómenos-críticos-de-rango-y-resolución">3. Fenómenos Críticos
+de Rango y Resolución</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#overflow-y-underflow-abrupto-vs-gradual">3.1. Overflow y
+Underflow Abrupto vs Gradual</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#épsilon-de-máquina-unidad-de-redondeo-y-modelo-estándar-de-error">3.2.
+Épsilon de Máquina, Unidad de Redondeo y Modelo Estándar de Error</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#ruptura-de-las-leyes-algebraicas-elementales">3.3. Ruptura de
+las Leyes Algebraicas Elementales</a></li>
+<li class="toc-item"><a class="toc-link" href="#técnicas-de-reformulación-numérica">4. Técnicas de Reformulación
+Numérica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#cancelación-catastrófica">4.1. Cancelación Catastrófica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#absorción-en-sumas-de-magnitudes-dispares">4.2. Absorción en
+Sumas de Magnitudes Dispares</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#estrategias-de-estabilización-algebraica-y-algorítmica">4.3.
+Estrategias de Estabilización Algebraica y Algorítmica</a></li>
+<li class="toc-item"><a class="toc-link" href="#compromisos-de-diseño-en-arquitectura-y-simulación-científica">5.
+Compromisos de Diseño en Arquitectura y Simulación Científica</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#absorción-y-cancelación-catastrófica-en-finanzas">6.1. Absorción
+y Cancelación Catastrófica en Finanzas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#refactorización-de-expresiones-inestables-en-aritmética-simulada-de-4-dígitos">6.2.
+Refactorización de Expresiones Inestables en Aritmética Simulada de 4
+Dígitos</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Calculo Cientifico</div>
+          <h1 class="article-title">Aritmética Computacional</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 1.2</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>aritmética computacional</strong> estudia cómo los
+procesadores digitales representan los <strong>números
+reales</strong> mediante sistemas de <strong>punto flotante</strong> de
+precisión finita estandarizados por la norma <strong>IEEE 754</strong>.
+Su propósito fundamental es gestionar los límites de rango y resolución
+del hardware, anticipando patologías numéricas críticas como
+la <strong>cancelación catastrófica</strong> y
+la <strong>absorción</strong>, y aplicando reformulaciones algebraicas
+para garantizar la estabilidad en simulaciones científicas
+complejas.</p>
+  </div>
+</div>
+<p>Los números reales forman un continuo infinito y denso donde siempre
+es posible hallar infinitos valores intermedios entre dos puntos
+cualesquiera y donde sumar o multiplicar magnitudes sigue leyes
+algebraicas inmutables sin importar su escala. Sin embargo cuando se
+traslada a un procesador digital, cada número debe comprimirse dentro de
+una palabra de memoria de longitud fija construida con transistores que
+solo distinguen estados discretos.</p>
+<p>Con apenas cuatro mil millones de combinaciones posibles en una
+palabra de <span class="math inline">32\text{ bits}</span>, resulta
+imposible representar tanto la masa de un electrón (<span
+class="math inline">10^{-31}\text{ kg}</span>) como la masa de una
+galaxia (<span class="math inline">10^{41}\text{ kg}</span>) sin
+sacrificar cifras decimales o dejar brechas vacías entre números
+consecutivos. Comprender cómo el hardware organiza esos bits, qué ocurre
+cuando una operación excede la resolución disponible y por qué reglas
+tan básicas como <span class="math inline">(a + b) + c = a + (b +
+c)</span> fallan dentro de un computador exige estudiar formalmente la
+arquitectura de los sistemas en punto flotante.</p>
+<h2  id="sistemas-de-números-en-punto-flotante">1. Sistemas de Números en
+Punto Flotante</h2>
+<p>El enfoque más ingenuo para almacenar números reales en una memoria
+finita consiste en usar una representación de punto fijo, reservando un
+número predeterminado de bits para la parte entera y otro número fijo
+para la parte fraccionaria. Este esquema distribuye los valores
+representables de manera uniforme sobre la recta real, pero fracasa de
+inmediato en el cálculo científico: si se asignan suficientes bits
+enteros para alcanzar magnitudes astronómicas (<span
+class="math inline">10^{30}</span>), se pierde toda capacidad para
+representar fracciones pequeñas (<span
+class="math inline">10^{-15}</span>), y viceversa.</p>
+<p>Para superar este problema de escala, los computadores adoptan la
+aritmética de punto flotante, inspirada directamente en la notación
+científica. Se destina un campo de bits para almacenar las cifras
+significativas y otro campo independiente para guardar un exponente
+entero que eesplaza la coma hacia la izquierda o hacia la derecha según
+el orden de magnitud del número.</p>
+<h3  id="anatomía-y-normalización-de-un-número-de-máquina">1.1. Anatomía
+y Normalización de un Número de Máquina</h3>
+<p>Un sistema de punto flotante <span
+class="math inline">\mathbb{F}</span> queda determinado por cuatro
+parámetros enteros: la base <span class="math inline">\beta</span>
+(<span class="math inline">\beta = 2</span> para binario y <span
+class="math inline">\beta = 10</span> para decimal), la precisión <span
+class="math inline">p</span> (número total de dígitos significativos en
+base <span class="math inline">\beta</span>), y el rango <span
+class="math inline">[L, U]</span> de exponentes enteros permitidos,
+donde <span class="math inline">L &lt; 0</span> es el exponente mínimo y
+<span class="math inline">U &gt; 0</span> es el exponente máximo.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 1:</strong> Sistema Normalizado en Punto
+Flotante <span class="math inline">\mathbb{F}(\beta, p, L, U)</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea<span class="math inline">\beta = 2</span> con exponente
+almacenado mediante sesgo (<em>bias</em>), todo número de máquina
+normalizado no nulo <span class="math inline">x \in \mathbb{F}(2, p, L,
+U)</span> se expresa de forma única como:</p>
+<p><span class="math display">x = (-1)^s \times \left(1 +
+\sum_{k=1}^{p-1} d_k 2^{-k}\right) \times 2^{e - \text{bias}}, \qquad
+d_k \in \{0, 1\}, \quad L \le e - \text{bias} \le U</span></p>
+<p>donde <span class="math inline">s \in \{0, 1\}</span> es el bit de
+signo, <span class="math inline">m = 1 + \sum_{k=1}^{p-1} d_k 2^{-k} \in
+[1, 2)</span> es la <strong>mantisa</strong> o
+<strong>significando</strong>, la cadena <span class="math inline">d_1
+d_2 \dots d_{p-1}</span> constituye la <strong>fracción</strong>
+almacenada, y <span class="math inline">E = e - \text{bias}</span> es el
+exponente real. Incluyendo el cero (reservado mediante una codificación
+especial), la cardinalidad total del sistema normalizado en base <span
+class="math inline">\beta</span> es:</p>
+<p><span class="math display">|\mathbb{F}| = 2(\beta - 1)\beta^{p-1}(U -
+L + 1) + 1</span></p>
+  </div>
+</div>
+<p>Un número en punto flotante funciona como una plantilla estandarizada
+dividida en tres partes:</p>
+<ul>
+<li><strong>El signo:</strong> Indica si el número es positivo cuando
+<span class="math inline">s = 0</span> o negativo cuando <span
+class="math inline">s = 1</span>.</li>
+<li><strong>La mantisa:</strong> Guarda los dígitos de detalle del
+número.</li>
+<li><strong>El exponente:</strong> Indica el tamaño o escala
+multiplicando por una potencia de la base.</li>
+</ul>
+<p>La condición de normalización exige que el primer dígito
+significativo nunca pueda ser cero (<span class="math inline">d_0 \neq
+0</span>) para todo número distinto del cero absoluto. Esta regla
+resuelve dos problemas simultáneos:</p>
+<ol type="1">
+<li><p>Garantiza que cada número real representable tenga una única
+escritura posible, evitando desperdiciar memoria almacenando formas
+redundantes como <span class="math inline">0.314 \times 10^1</span> y
+<span class="math inline">0.0314 \times 10^2</span>.</p></li>
+<li><p>En base binaria (<span class="math inline">\beta = 2</span>),
+dado que el único dígito distinto de cero es el <span
+class="math inline">1</span>, el bit líder <span class="math inline">d_0
+= 1</span> se conoce de antemano y no necesita guardarse físicamente en
+memoria, lo que regala un bit adicional de precisión gratuita conocido
+como bit implícito o bit oculto.</p></li>
+</ol>
+<p>Adicionalmente, en lugar de guardar el exponente <span
+class="math inline">E</span> en complemento a dos, el hardware almacena
+un entero sin signo <span class="math inline">e = E + \text{bias}</span>
+sumándole una constante fija llamada sesgo (<em>bias</em>), lo que
+permite comparar rápidamente dos números flotantes usando circuitos
+comparadores enteros estándar. Por ejemplo, si los exponentes reales van
+de <span class="math inline">−3</span> a <span
+class="math inline">+4</span> y se usa un sesgo de <span
+class="math inline">3</span>, el exponente real <span
+class="math inline">−1</span> se almacena como <span
+class="math inline">+2</span> (<span class="math inline">010</span>) y
+el <span class="math inline">+1</span> como <span
+class="math inline">+4</span> (<span class="math inline">100</span>);
+así, al leerlos como enteros sin signo, el hardware detecta
+inmediatamente que <span class="math inline">100 \gt 010</span> sin
+necesidad de circuitos especiales para interpretar números negativos en
+complemento a dos.</p>
+<h3  id="distribución-no-uniforme-en-la-recta-real">1.2. Distribución No
+Uniforme en la Recta Real</h3>
+<p>A diferencia de los números enteros, los elementos de <span
+class="math inline">\mathbb{F}(\beta, p, L, U)</span> no están
+repartidos uniformemente a lo largo de la recta real. Dentro de cada
+intervalo comprendido entre dos potencias consecutivas de la base, <span
+class="math inline">[\beta^E, \beta^{E+1})</span>, existen exactamente
+<span class="math inline">(\beta - 1)\beta^{p-1}</span> números máquina
+equiespaciados con una separación absoluta constante igual a <span
+class="math inline">\beta^{E - p + 1}</span>. Esta distancia mínima
+entre dos vecinos consecutivos en la escala de <span
+class="math inline">x</span> recibe el nombre de unidad en el último
+lugar o <span class="math inline">\text{ulp}(x)</span>.</p>
+<p>Cada vez que la magnitud de un número cruza una potencia exacta de
+<span class="math inline">\beta</span>, el exponente <span
+class="math inline">E</span> se incrementa en una unidad y la separación
+absoluta entre números vecinos se multiplica por <span
+class="math inline">\beta</span>. En consecuencia, los números de punto
+flotante se apilan con altísima densidad cerca del cero y se van
+separando cada vez más a medida que avanzan hacia valores grandes.</p>
+<figure class="article-figure">
+<img src="/images/notes/CALCULO 1-2 Aritmética Computacional - Sistema Punto Flotante Juguete.webp" alt="Sistema Punto Flotante Juguete" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Sistema Punto Flotante Juguete
+</figcaption>
+</figure>
+<h2  id="reglas-de-redondeo">2. Reglas de Redondeo</h2>
+<p>Durante las primeras décadas de la computación científica, cada
+fabricante de hardware diseñaba su propia aritmética de punto flotante
+con bases distintas, longitudes de palabra incompatibles y criterios
+arbitrarios para redondear o gestionar divisiones por cero. Como
+resultado, un mismo código numérico podía converger en una máquina y
+divergir catastróficamente en otra. Para erradicar estas anomalías, en
+1985 se promulgó el estándar <strong>IEEE 754</strong>, que hoy gobierna
+prácticamente la totalidad de los procesadores, unidades gráficas y
+entornos de cómputo científico.</p>
+<h3  id="arquitectura-binaria-de-precisión-simple-y-doble">2.1.
+Arquitectura Binaria de Precisión Simple y Doble</h3>
+<p>El estándar IEEE 754-2008 define dos formatos binarios: precisión
+simple (<code>binary32</code>, conocida como <code>float</code> en C/C++
+o <code>float32</code> en Python/NumPy) y precisión doble
+(<code>binary64</code>, conocida como <code>double</code> o
+<code>float64</code>).</p>
+<p>En ambos formatos, los bits de la palabra se disponen de izquierda a
+derecha en tres campos contiguos: el bit más significativo corresponde
+al signo <span class="math inline">s</span>, seguido por un campo de
+<span class="math inline">w</span> bits para el exponente sesgado <span
+class="math inline">e</span>, y finalmente <span class="math inline">p -
+1</span> bits para la fracción explícita <span class="math inline">d_1
+d_2 \dots d_{p-1}</span>. El sesgo se fija mediante la fórmula <span
+class="math inline">\text{bias} = 2^{w - 1} - 1</span> (<span
+class="math inline">127</span> para <span class="math inline">w =
+8</span> bits en simple precisión y <span
+class="math inline">1023</span> para <span class="math inline">w =
+11</span> bits en doble precisión). Dado que los patrones extremos <span
+class="math inline">e = 0</span> (todos los bits en <span
+class="math inline">0</span>) y <span class="math inline">e = 2^w -
+1</span> (todos los bits en <span class="math inline">1</span>) se
+reservan para codificar el cero, los números subnormales y las
+excepciones, los exponentes normalizados válidos abarcan desde <span
+class="math inline">e = 1</span> hasta <span class="math inline">e = 2^w
+- 2</span>, determinando exactamente los límites <span
+class="math inline">L = 1 - \text{bias}</span> y <span
+class="math inline">U = \text{bias}</span>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Formato IEEE 754</th>
+<th>Bits Totales</th>
+<th>Bit de Signo</th>
+<th>Bits Exponente (Sesgo)</th>
+<th>Bits Mantisa (Explícitos / Totales)</th>
+<th>Épsilon de Máquina (<span
+class="math inline">\epsilon_{\text{mach}}</span>)</th>
+<th>Rango Normalizado Aproximado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple (<code>binary32</code>)</strong></td>
+<td><span class="math inline">32</span></td>
+<td><span class="math inline">1</span></td>
+<td><span class="math inline">8</span> (<span
+class="math inline">127</span>)</td>
+<td><span class="math inline">23</span> (<span
+class="math inline">24</span> con bit oculto)</td>
+<td><span class="math inline">2^{-23} \approx 1.19 \times
+10^{-7}</span></td>
+<td><span class="math inline">[1.18 \times 10^{-38},\; 3.40 \times
+10^{38}]</span></td>
+</tr>
+<tr>
+<td><strong>Doble (<code>binary64</code>)</strong></td>
+<td><span class="math inline">64</span></td>
+<td><span class="math inline">1</span></td>
+<td><span class="math inline">11</span> (<span
+class="math inline">1023</span>)</td>
+<td><span class="math inline">52</span> (<span
+class="math inline">53</span> con bit oculto)</td>
+<td><span class="math inline">2^{-52} \approx 2.22 \times
+10^{-16}</span></td>
+<td><span class="math inline">[2.23 \times 10^{-308},\; 1.80 \times
+10^{308}]</span></td>
+</tr>
+</tbody>
+</table>
+<p>En la práctica, <code>binary32</code> garantiza alrededor de <span
+class="math inline">7</span> dígitos decimales significativos, mientras
+que <code>binary64</code> proporciona entre <span
+class="math inline">15</span> y <span class="math inline">17</span>
+dígitos decimales significativos.</p>
+<h3  id="valores-especiales-y-manejo-de-excepciones">2.2. Valores
+Especiales y Manejo de Excepciones</h3>
+<p>Uno de los mayores aportes de ingeniería del estándar IEEE 754-2008
+es evitar que una operación fuera de rango aborte abruptamente una
+simulación. Para ello, reserva combinaciones específicas de bits en los
+campos de exponente y fracción que codifican valores simbólicos bien
+definidos:</p>
+<ul>
+<li><p><strong>Cero con signo (<code>+0</code> y
+<code>-0</code>):</strong> Se codifica con exponente <span
+class="math inline">e = 0</span> y todos los bits de la fracción en
+<span class="math inline">0</span>, diferenciándose únicamente por el
+bit de signo <span class="math inline">s \in \{0, 1\}</span>. Aunque
+numéricamente <span class="math inline">+0 = -0</span> en cualquier
+comparación lógica, conservar el signo permite rastrear desde qué lado
+de la recta real ocurrió un subdesbordamiento a cero y preserva la
+consistencia en límites laterales, cumpliendo que <span
+class="math inline">1 / (+0) = +\infty</span> y <span
+class="math inline">1 / (-0) = -\infty</span>.</p></li>
+<li><p><strong>Infinitos con signo (<code>+Inf</code> y
+<code>-Inf</code>):</strong> Se codifican con todos los bits del
+exponente en <span class="math inline">1</span> (<span
+class="math inline">e = 255</span> en <code>binary32</code> o <span
+class="math inline">e = 2047</span> en <code>binary64</code>) y todos
+los bits de la fracción en <span class="math inline">0</span>. Surgen
+cuando hay overflow en una operación o al dividir un número finito no
+nulo por cero (como <span class="math inline">1.0 / 0.0</span>),
+propagándose de forma consistente (por ejemplo, <span
+class="math inline">5.0 + (+\infty) = +\infty</span>).</p></li>
+<li><p><strong>No es un Número (<code>NaN</code>):</strong> Se codifica
+con todos los bits del exponente en <span class="math inline">1</span> y
+al menos un bit distinto de cero en la fracción. Representa operaciones
+algebraicamente indeterminadas o inválidas en los reales, tales como
+<span class="math inline">0 / 0</span>, <span class="math inline">\infty
+- \infty</span>, <span class="math inline">0 \times \infty</span> o
+<span class="math inline">\sqrt{-1}</span>. Todo cálculo en el que
+intervenga un <code>NaN</code> devuelve <code>NaN</code> y cualquier
+comparación con él resulta falsa, sirviendo como bandera diagnóstica
+para detectar corrupción numérica sin detener el flujo de
+ejecución.</p></li>
+</ul>
+<h3  id="función-de-redondeo-y-modos-estándar">2.3. Función de Redondeo y
+Modos Estándar</h3>
+<p>La inmensa mayoría de los números reales (incluidos todos los
+irracionales como <span class="math inline">\pi</span> y fracciones
+decimales exactas como <span class="math inline">(0.1)_{10} =
+(0.0001100110011\dots)_2</span>) poseen expansiones binarias infinitas y
+no pertenecen a <span class="math inline">\mathbb{F}</span>. Por ello,
+todo número real <span class="math inline">x</span> dentro del rango
+representable debe proyectarse sobre un elemento de <span
+class="math inline">\mathbb{F}</span> mediante un operador de redondeo
+<span class="math inline">\text{fl}: \mathbb{R} \to
+\mathbb{F}</span>.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 2:</strong> Reglas de Redondeo <span
+class="math inline">\text{fl}: \mathbb{R} \to \mathbb{F}</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">x \in \mathbb{R}</span> un número
+dentro del rango normalizado de <span
+class="math inline">\mathbb{F}(\beta, p, L, U)</span> ubicado entre dos
+números de máquina consecutivos <span class="math inline">x_- \le x \le
+x_+</span>. Se distinguen dos reglas clásicas de asignación:</p>
+<ol type="1">
+<li><strong>Truncamiento:</strong> Se descartan todos los dígitos
+posteriores a <span class="math inline">d_{p-1}</span>, eligiendo
+siempre el vecino más cercano al origen (<span
+class="math inline">x_-</span> si <span class="math inline">x &gt;
+0</span>, o <span class="math inline">x_+</span> si <span
+class="math inline">x &lt; 0</span>).</li>
+<li><strong>Redondeo al más cercano con desempate al par:</strong> Se
+selecciona el número de máquina más próximo a <span
+class="math inline">x</span>; si <span class="math inline">x</span>
+equidista exactamente de ambos vecinos (<span class="math inline">x =
+\frac{x_- + x_+}{2}</span>), se elige aquel cuyo último bit almacenado
+<span class="math inline">d_{p-1}</span> sea par (<span
+class="math inline">d_{p-1} = 0</span>).</li>
+</ol>
+  </div>
+</div>
+<p>El truncamiento consiste en cortar con tijera todos los decimales que
+no caben en la mantisa, lo cual es muy barato de construir en circuitos
+pero introduce un sesgo sistemático: siempre encoge los números hacia
+cero. En cambio, el modo por defecto del estándar IEEE 754 es el de
+«redondeo al más cercano, desempate al par» que busca la marca más
+próxima en la regla binaria y, cuando un valor cae exactamente en la
+mitad, rompe el empate eligiendo el número terminado en cero. Este
+desempate alternante evita que los errores de redondeo empujen los
+resultados sistemáticamente hacia arriba o hacia abajo tras millones de
+operaciones. (El estándar incluye además tres modos dirigidos (hacia
+<span class="math inline">+\infty</span>, hacia <span
+class="math inline">-\infty</span> y hacia <span
+class="math inline">0</span>) utilizados principalmente en aritmética de
+intervalos).</p>
+<h2  id="fenómenos-críticos-de-rango-y-resolución">3. Fenómenos Críticos
+de Rango y Resolución</h2>
+<p>Al trabajar con un conjunto finito <span
+class="math inline">\mathbb{F}(2, p, L, U)</span>, los cálculos
+numéricos están expuestos a dos fronteras de fallo de naturaleza
+completamente distinta: los límites de rango, gobernados por el ancho
+del campo exponente <span class="math inline">[L, U]</span>, y los
+límites de resolución, gobernados por el ancho de la mantisa <span
+class="math inline">p</span>.</p>
+<h3  id="overflow-y-underflow-abrupto-vs-gradual">3.1. Overflow y
+Underflow Abrupto vs Gradual</h3>
+<p>Cuando una operación aritmética genera un resultado cuya magnitud
+excede el mayor número representable del sistema, denominado nivel de
+desbordamiento (<span class="math inline">\text{OFL} = 2^{U+1}(1 -
+2^{-p})</span>), ocurre un overflow. Dado que no existe ninguna
+aproximación razonable dentro de <span
+class="math inline">\mathbb{F}</span> para cantidades arbitrariamente
+grandes, el overflow constituye un evento grave que en IEEE 754 produce
+<span class="math inline">\pm\infty</span> (o detiene el programa si las
+interrupciones están activas).</p>
+<p>En el extremo opuesto, el menor número positivo estrictamente
+normalizado define el nivel de subdesbordamiento (<span
+class="math inline">\text{UFL} = 2^L</span>, equivalente a <span
+class="math inline">2^{-126} \approx 1.18 \times 10^{-38}</span> en
+<code>binary32</code> y <span class="math inline">2^{-1022} \approx 2.23
+\times 10^{-308}</span> en <code>binary64</code>). Si un sistema prohíbe
+sin excepciones que el bit líder <span class="math inline">d_0</span>
+sea cero, entonces no existe ningún número representable en todo el
+intervalo abierto <span class="math inline">(0, 2^L)</span>. Esta brecha
+vacía alrededor del cero tiene un ancho de <span
+class="math inline">2^L</span>, que es <span
+class="math inline">2^{p-1}</span> veces más grande que el espaciado
+<span class="math inline">2^{L - p + 1}</span> existente inmediatamente
+a la derecha de <span class="math inline">\text{UFL}</span>. Si
+cualquier resultado en <span class="math inline">(0, \text{UFL})</span>
+se colapsa directamente a cero, se comete un error relativo del <span
+class="math inline">100\%</span>:</p>
+<p><span class="math display">E_{\text{rel}} = \frac{|0 - x|}{|x|} =
+\frac{|x|}{|x|} = 1 \quad (100\%)</span></p>
+<p>además de violar el axioma básico de que <span class="math inline">x
+- y = 0 \iff x = y</span> cuando dos números normalizados muy cercanos
+se restan y su diferencia cae por debajo de <span
+class="math inline">\text{UFL}</span>.</p>
+<p>Para suavizar esta transición, el estándar IEEE 754-2008 implementa
+el subdesbordamiento gradual mediante los números subnormales (o
+denormalizados). Cuando el campo del exponente almacenado toma el valor
+reservado <span class="math inline">e = 0</span> con fracción no nula,
+el hardware fija el exponente efectivo en <span class="math inline">E =
+L = 1 - \text{bias}</span> y conmuta el bit implícito de <span
+class="math inline">1</span> a <span class="math inline">0</span>:</p>
+<p><span class="math display">x_{\text{subnormal}} = (-1)^s \times
+\left(0 + \sum_{k=1}^{p-1} d_k 2^{-k}\right) \times 2^{1 -
+\text{bias}}</span></p>
+<p>De este modo, los números subnormales rellenan uniformemente la
+brecha <span class="math inline">(0, 2^L)</span> con paso constante
+<span class="math inline">2^{L - p + 1}</span>, extendiendo el mínimo
+positivo representable hasta <span class="math inline">2^{-149} \approx
+1.40 \times 10^{-45}</span> en <code>binary32</code> y hasta <span
+class="math inline">2^{-1074} \approx 4.94 \times 10^{-324}</span> en
+<code>binary64</code>. Aunque los subnormales van perdiendo dígitos
+significativos a medida que se acercan al cero (por los ceros a la
+izquierda de su fracción), garantizan que la resta de dos números
+máquina distintos jamás produzca cero por underflow.</p>
+<h3 
+id="épsilon-de-máquina-unidad-de-redondeo-y-modelo-estándar-de-error">3.2.
+Épsilon de Máquina, Unidad de Redondeo y Modelo Estándar de Error</h3>
+<p>Mientras que <span class="math inline">\text{UFL}</span> y <span
+class="math inline">\text{OFL}</span> delimitan cuán grande o pequeño
+puede ser el exponente, la granularidad relativa con la que el sistema
+distingue dos números vecinos se cuantifica mediante el épsilon de
+máquina y la unidad de redondeo.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 3:</strong> Épsilon de Máquina y Modelo
+Estándar de Punto Flotante</span>
+  </div>
+  <div class="callout-content">
+<p>En un sistema binario normalizado <span
+class="math inline">\mathbb{F}(2, p, L, U)</span> con redondeo al más
+cercano, el épsilon de máquina (<span
+class="math inline">\epsilon_{\text{mach}}</span>) es la distancia entre
+<span class="math inline">1.0</span> y el siguiente número de punto
+flotante representable, y la unidad de redondeo (<span
+class="math inline">u</span>) es la cota máxima del error relativo de
+representación:</p>
+<p><span class="math display">\epsilon_{\text{mach}} = 2^{-(p-1)},
+\qquad \text{fl}(x) = x(1 + \delta), \quad |\delta| \le u =
+\frac{1}{2}\epsilon_{\text{mach}} = 2^{-p}</span></p>
+<p>Para cualesquiera dos números de máquina <span class="math inline">x,
+y \in \mathbb{F}</span> y toda operación elemental <span
+class="math inline">\odot \in \{+, -, \times, /\}</span> cuyo resultado
+exacto permanezca dentro del rango normalizado (<span
+class="math inline">y \neq 0</span> en la división), la aritmética IEEE
+754 satisface el <strong>modelo estándar</strong>:</p>
+<p><span class="math display">\text{fl}(x \odot y) = (x \odot y)(1 +
+\delta), \qquad |\delta| \le u</span></p>
+  </div>
+</div>
+<p>El épsilon de la máquina marca el tamaño del escalón más pequeño que
+puede sumarse a <span class="math inline">1.0</span> sin que el
+resultado vuelva a redondearse a <span class="math inline">1.0</span>
+(<span class="math inline">1.0 + \epsilon_{\text{mach}} &gt;
+1.0</span>). Como al redondear al vecino más cercano el error nunca
+supera la mitad del escalón entre vecinos, la unidad de redondeo <span
+class="math inline">u</span> vale exactamente la mitad de <span
+class="math inline">\epsilon_{\text{mach}}</span> (es decir, <span
+class="math inline">u = 2^{-24} \approx 5.96 \times 10^{-8}</span> en
+<code>binary32</code> y <span class="math inline">u = 2^{-53} \approx
+1.11 \times 10^{-16}</span> en <code>binary64</code>). Conviene notar
+que parte de la literatura anglosajona llama directamente <span
+class="math inline">\epsilon_{\text{mach}}</span> a la unidad de
+redondeo <span class="math inline">u</span>, mientras que el estándar
+IEEE 754 reserva <span class="math inline">\epsilon_{\text{mach}} =
+2^{-(p-1)}</span> para el espaciado en <span
+class="math inline">1.0</span> y <span class="math inline">u =
+\frac{1}{2}\epsilon_{\text{mach}}</span> para la cota de error relativo.
+En todo sistema práctico se cumple la jerarquía estricta:</p>
+<p><span class="math display">0 &lt; \text{UFL} &lt; u &lt;
+\epsilon_{\text{mach}} &lt; \text{OFL}</span></p>
+<p>El teorema del modelo estándar afirma algo extraordinario: cada suma,
+resta, multiplicación o división aislada en hardware IEEE 754 es tan
+exacta como tomar el resultado matemático real y perturbarlo en a lo
+sumo una fracción <span class="math inline">u</span>. Desde el punto de
+vista del análisis hacia atrás, <span class="math inline">\text{fl}(x +
+y) = x(1 + \delta) + y(1 + \delta)</span> equivale a sumar exactamente
+dos operandos ligeramente perturbados en a lo sumo <span
+class="math inline">u</span>.</p>
+<p>Pensemos en una regla de carpintero de <span
+class="math inline">2\text{ metros}</span> de largo cuyas divisiones más
+finas están marcadas cada <span class="math inline">1\text{
+milímetro}</span>. La distancia de <span class="math inline">1\text{
+mm}</span> respecto a una referencia de <span
+class="math inline">1\text{ metro}</span> equivale al épsilon de máquina
+(<span class="math inline">\epsilon_{\text{mach}} = 10^{-3}</span>): es
+la menor variación que la escala puede registrar. Al medir cualquier
+pieza y redondear a la raya más próxima, el error máximo cometido será
+de medio milímetro, lo cual corresponde a la unidad de redondeo (<span
+class="math inline">u = 0.5\text{ mm}</span>). Por otra parte, la
+longitud total de <span class="math inline">2\text{ metros}</span> de la
+regla equivale al nivel de desbordamiento (<span
+class="math inline">\text{OFL}</span>): aumentar el largo de la regla
+permite medir objetos más grandes, pero no mejora su resolución
+milimétrica.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">¿Cómo puede calcularse <span
+class="math inline">\epsilon_{\text{mach}}</span> en una sola línea de
+código sin conocer la arquitectura del procesador?</span>
+  </div>
+  <div class="callout-content">
+<p>William Kahan y Cleve Moler demostraron que la expresión:</p>
+<p><span class="math display">\text{eps} = |3.0 \times (4.0 / 3.0 - 1.0)
+- 1.0|</span></p>
+<p>devuelve exactamente <span class="math inline">\epsilon_{\text{mach}}
+= 2^{-(p-1)}</span> en cualquier hardware binario (<span
+class="math inline">\beta = 2</span>) con redondeo al más cercano. Esto
+ocurre porque <span class="math inline">4/3 = (1.010101\dots)_2</span>
+se redondea al bit <span class="math inline">p</span>-ésimo con un error
+de <span class="math inline">\frac{1}{3} 2^{-(p-1)}</span>; al restar
+<span class="math inline">1.0</span>, el desplazamiento normalizador
+amplifica ese error por un factor de <span class="math inline">3</span>,
+recuperando exactamente <span class="math inline">2^{-(p-1)}</span>. Sin
+embargo, en un hipotético computador ternario (<span
+class="math inline">\beta = 3</span>), <span class="math inline">4/3 =
+(1.1)_3</span> se representaría de forma exacta y la fórmula devolvería
+erróneamente <span class="math inline">0</span>.</p>
+  </div>
+</div>
+<h3  id="ruptura-de-las-leyes-algebraicas-elementales">3.3. Ruptura de
+las Leyes Algebraicas Elementales</h3>
+<p>Aunque cada operación individual satisface <span
+class="math inline">\text{fl}(x \odot y) = (x \odot y)(1 +
+\delta)</span>, el encadenamiento de operaciones rompe propiedades
+algebraicas fundamentales de los números reales. La suma y la
+multiplicación en punto flotante conservan la conmutatividad (<span
+class="math inline">\text{fl}(x + y) = \text{fl}(y + x)</span>), pero
+pierden la asociatividad y la distributividad.</p>
+<p>Para evidenciar la falla de la asociatividad, elijamos un número
+positivo <span class="math inline">\epsilon</span> ligeramente menor que
+la unidad de redondeo <span class="math inline">u</span> (por ejemplo,
+<span class="math inline">\epsilon = 0.4\,\epsilon_{\text{mach}} &lt;
+u</span>). Al evaluar la agrupación izquierda <span
+class="math inline">\text{fl}(\text{fl}(1 + \epsilon) +
+\epsilon)</span>:</p>
+<p><span class="math display">\text{fl}(1 + \epsilon) = 1 \implies
+\text{fl}(\text{fl}(1 + \epsilon) + \epsilon) = \text{fl}(1 + \epsilon)
+= 1</span></p>
+<p>Sin embargo, si agrupamos primero los dos términos pequeños a la
+derecha, <span class="math inline">\text{fl}(\epsilon + \epsilon) =
+2\epsilon = 0.8\,\epsilon_{\text{mach}} &gt; u</span>, superando el
+umbral de redondeo alrededor de <span
+class="math inline">1.0</span>:</p>
+<p><span class="math display">\text{fl}(1 + \text{fl}(\epsilon +
+\epsilon)) = \text{fl}(1 + 2\epsilon) = 1 + \epsilon_{\text{mach}} &gt;
+1</span></p>
+<p>Por consiguiente, <span class="math inline">(1 \oplus \epsilon)
+\oplus \epsilon \neq 1 \oplus (\epsilon \oplus \epsilon)</span>. Este
+mismo fenómeno provoca que la serie armónica divergente <span
+class="math inline">\sum_{n=1}^{\infty} \frac{1}{n}</span> converja a un
+valor finito en aritmética de punto flotante: mucho antes de que <span
+class="math inline">1/n</span> sufra underflow, la suma parcial <span
+class="math inline">S_{n-1} = \sum_{k=1}^{n-1} \frac{1}{k}</span> crece
+lo suficiente como para que el término entrante satisfaga <span
+class="math inline">\frac{1}{n} &lt; u \cdot S_{n-1}</span>, momento a
+partir del cual cada nuevo sumando es absorbido por el redondeo y la
+suma queda congelada indefinidamente.</p>
+<h2  id="técnicas-de-reformulación-numérica">4. Técnicas de Reformulación
+Numérica</h2>
+<p>En el cálculo numérico sobre precisión finita, dos expresiones
+algebraicamente idénticas en <span class="math inline">\mathbb{R}</span>
+pueden comportarse de forma opuesta en <span
+class="math inline">\mathbb{F}</span>: una puede destruir por completo
+las cifras significativas, mientras que otra conserva la exactitud
+completa de la máquina.</p>
+<h3  id="cancelación-catastrófica">4.1. Cancelación Catastrófica</h3>
+<p>La cancelación catastrófica ocurre cuando se restan dos números de
+igual signo y magnitud muy próxima (<span class="math inline">x \approx
+y</span>) que ya contienen errores previos de redondeo o incertidumbre
+de medición en sus dígitos menos significativos.</p>
+<p>Paradójicamente, la operación de resta en sí misma no comete error de
+redondeo alguno: por el Lema de Sterbenz, si dos números binarios
+positivos satisfacen <span class="math inline">\frac{1}{2} \le
+\frac{x}{y} \le 2</span>, sus mantisas alineadas coinciden en los bits
+líderes y su diferencia exacta <span class="math inline">x - y</span>
+cabe sin pérdida alguna dentro de <span class="math inline">p</span>
+bits. El desastre ocurre porque al anularse entre sí las cifras
+principales confiables, los bits inferiores contaminados por errores de
+redondeo previos se desplazan hacia la izquierda hasta ocupar las
+posiciones más significativas del resultado.</p>
+<p>Por ejemplo, en aritmética decimal de <span
+class="math inline">4</span> dígitos, al restar <span
+class="math inline">0.5462 - 0.5460 = 0.0002 = 0.2000 \times
+10^{-3}</span>, los tres primeros dígitos significativos desaparecen por
+completo y el error relativo se dispara si la cuarta cifra arrastraba un
+redondeo previo. De manera análoga, evaluar la serie de Taylor de la
+función exponencial para argumentos negativos grandes (<span
+class="math inline">x &gt; 0</span>):</p>
+<p><span class="math display">e^{-x} = 1 - x + \frac{x^2}{2!} -
+\frac{x^3}{3!} + \frac{x^4}{4!} - \cdots</span></p>
+<p>produce un fracaso total en punto flotante, pues términos intermedios
+gigantescos de signos alternos se cancelan entre sí dejando únicamente
+ruido de redondeo. La solución estable consiste en evitar los signos
+alternos evaluando <span class="math inline">e^x</span> (suma de
+términos estrictamente positivos) y tomando luego su recíproco <span
+class="math inline">e^{-x} = \frac{1}{e^x}</span>.</p>
+<h3  id="absorción-en-sumas-de-magnitudes-dispares">4.2. Absorción en
+Sumas de Magnitudes Dispares</h3>
+<p>La absorción es el problema inverso a la cancelación y ocurre al
+sumar dos números de magnitudes muy dispares (<span
+class="math inline">\vert{}x\vert{} \gg \vert{}y\vert{}</span>). Para
+sumar en punto flotante, el hardware debe igualar primero los exponentes
+desplazando la mantisa del operando menor <span
+class="math inline">y</span> hacia la derecha <span
+class="math inline">E_x - E_y</span> posiciones.</p>
+<p>Si <span class="math inline">E_x - E_y &gt; p</span>, toda la mantisa
+de <span class="math inline">y</span> queda desplazada fuera del ancho
+del registro y se pierde por completo: <span
+class="math inline">\text{fl}(x + y) = x</span> (absorción total). Si
+<span class="math inline">0 &lt; E_x - E_y \le p</span>, los bits
+inferiores de <span class="math inline">y</span> caen fuera del registro
+(absorción parcial), de modo que al acumular millones de sumandos
+pequeños sobre una base grande, el error de truncamiento de mantisa se
+acumula linealmente como <span class="math inline">O(N \cdot
+u)</span>.</p>
+<h3  id="estrategias-de-estabilización-algebraica-y-algorítmica">4.3.
+Estrategias de Estabilización Algebraica y Algorítmica</h3>
+<p>Para neutralizar la cancelación catastrófica y la absorción sin
+necesidad de recurrir a aritmética de precisión múltiple en software, se
+emplean cuatro estrategias fundamentales:</p>
+<ol type="1">
+<li><strong>Fórmula Cuadrática Estable (Identidad de Viète):</strong> Al
+resolver <span class="math inline">ax^2 + bx + c = 0</span> cuando <span
+class="math inline">b^2 \gg 4ac</span>, el radical <span
+class="math inline">\sqrt{b^2 - 4ac}</span> resulta casi igual a <span
+class="math inline">|b|</span>. En la fórmula tradicional <span
+class="math inline">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</span>, una
+de las dos elecciones de signo suma cantidades de igual signo (operación
+estable), mientras que la otra resta dos números casi iguales
+(cancelación catastrófica). Para evitarlo, se calcula primero la raíz
+estable <span class="math inline">x_1</span> forzando que ambos términos
+del numerador tengan el mismo signo mediante <span
+class="math inline">-\text{sign}(b)</span>, y se obtiene la segunda raíz
+<span class="math inline">x_2</span> aplicando la relación de Viète
+<span class="math inline">x_1 x_2 = c/a</span> (o racionalizando el
+numerador):</li>
+</ol>
+<p><span class="math display">x_1 = \frac{-b - \text{sign}(b)\sqrt{b^2 -
+4ac}}{2a}, \qquad x_2 = \frac{c}{a \cdot x_1}</span></p>
+<div class="code-block-wrapper">
+  <button class="copy-code-btn" type="button" data-lang="Code" title="Copiar código al portapapeles">Code</button>
+  <pre class="code-pre"><code>Adicionalmente, cuando los coeficientes son extremadamente grandes o pequeños, conviene dividir previamente $a, b, c$ por $\max(|a|, |b|, |c|)$ para evitar overflow o underflow innecesario al calcular $b^2$ y $4ac$.</code></pre>
+</div>
+<ol start="2" type="1">
+<li><p><strong>Racionalización y Factorización:</strong> Cuando aparece
+una diferencia de raíces cuadradas cercanas como <span
+class="math inline">\sqrt{x + 1} - \sqrt{x}</span> para <span
+class="math inline">x \gg 1</span>, multiplicar y dividir por el
+conjugado <span class="math inline">\sqrt{x + 1} + \sqrt{x}</span>
+transforma la resta en una suma estable en el denominador: <span
+class="math inline">\frac{1}{\sqrt{x + 1} + \sqrt{x}}</span>. De igual
+modo, evaluar <span class="math inline">(x - y)(x + y)</span> evita el
+desbordamiento y la cancelación que produce <span
+class="math inline">x^2 - y^2</span> cuando <span class="math inline">x
+\approx y</span>.</p></li>
+<li><p><strong>Identidades Trigonométricas y Desarrollos de
+Taylor:</strong> Cerca de singularidades removibles donde numerador y
+denominador tienden a cero, se sustituyen las restas por identidades
+exactas o series locales. Por ejemplo, <span class="math inline">1 -
+\cos(x)</span> se reemplaza por <span
+class="math inline">2\sin^2(x/2)</span> para <span
+class="math inline">|x| \ll 1</span>, y <span
+class="math inline">\frac{e^x - 1}{x}</span> se evalúa mediante su serie
+de Taylor <span class="math inline">1 + \frac{x}{2!} + \frac{x^2}{3!} +
+\cdots</span> (o la primitiva IEEE <code>expm1(x)/x</code>).</p></li>
+<li><p><strong>Algoritmo de Suma Compensada de Kahan:</strong> Para
+acumular sumas largas evitando la absorción de sumandos pequeños,
+William Kahan diseñó un algoritmo que captura en una variable auxiliar
+<span class="math inline">c</span> los bits de orden bajo descartados en
+cada suma y los reinyecta en la iteración siguiente.</p></li>
+</ol>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Suma Compensada de Kahan</span>
+  </div>
+  <div class="callout-content">
+<p>Dada una secuencia de números en punto flotante <span
+class="math inline">x_1, x_2, \dots, x_N \in \mathbb{F}</span>, el
+algoritmo mantiene un acumulador principal <span
+class="math inline">s</span> y una variable de compensación <span
+class="math inline">c</span>:</p>
+<p><span class="math display">s = x_1, \qquad c = 0</span></p>
+<p>Para cada <span class="math inline">i = 2, \dots, N</span>:</p>
+<p><span class="math display">y_i = x_i - c, \qquad t = s + y_i, \qquad
+c = (t - s) - y_i, \qquad s = t</span></p>
+  </div>
+</div>
+<p>Aunque en aritmética real exacta la expresión <span
+class="math inline">(t - s) - y_i = (s + y_i - s) - y_i</span> sería
+idénticamente cero, en aritmética de punto flotante la operación <span
+class="math inline">\text{fl}(t - s)</span> recupera la parte de <span
+class="math inline">y_i</span> que efectivamente sobrevivió al redondeo
+dentro de <span class="math inline">t</span>, de modo que al restarle
+<span class="math inline">y_i</span> se obtiene con signo negativo el
+error de redondeo exacto cometido en ese paso. Con apenas cuatro
+operaciones flotantes por iteración, la suma de Kahan reduce la cota de
+error de <span class="math inline">O(N \cdot u)</span> a <span
+class="math inline">O(u + N u^2)</span>, logrando en
+<code>float32</code> una exactitud casi equivalente a la de
+<code>float64</code>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Patología Numérica</th>
+<th>Expresión Ingenua (Inestable)</th>
+<th>Mecanismo de Falla</th>
+<th>Reformulación Estable en <span
+class="math inline">\mathbb{F}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Raíces cuadráticas</strong> (<span class="math inline">b^2
+\gg 4ac</span>)</td>
+<td><span class="math inline">x_{1,2} = \frac{-b \pm \sqrt{b^2 -
+4ac}}{2a}</span></td>
+<td>Cancelación cuando <span class="math inline">\text{sign}(\pm) =
+\text{sign}(b)</span></td>
+<td><span class="math inline">x_1 = \frac{-b - \text{sign}(b)\sqrt{b^2 -
+4ac}}{2a}</span>, <span class="math inline">x_2 = \frac{c}{a
+x_1}</span></td>
+</tr>
+<tr>
+<td><strong>Diferencia de raíces</strong> (<span class="math inline">x
+\gg 1</span>)</td>
+<td><span class="math inline">\sqrt{x + 1} - \sqrt{x}</span></td>
+<td>Cancelación de dígitos líderes idénticos</td>
+<td><span class="math inline">\frac{1}{\sqrt{x + 1} +
+\sqrt{x}}</span></td>
+</tr>
+<tr>
+<td><strong>Coseno ángulo pequeño</strong> (<span
+class="math inline">\vert{}x\vert{} \ll 1</span>)</td>
+<td><span class="math inline">\frac{1 - \cos(x)}{x^2}</span></td>
+<td><span class="math inline">\text{fl}(\cos(x)) = 1</span> cuando <span
+class="math inline">x^2/2 &lt; u</span></td>
+<td><span
+class="math inline">\frac{1}{2}\left(\frac{\sin(x/2)}{x/2}\right)^2</span></td>
+</tr>
+<tr>
+<td><strong>Exponencial cercana</strong> (<span
+class="math inline">\vert{}x\vert{} \ll 1</span>)</td>
+<td><span class="math inline">\frac{e^x - 1}{x}</span></td>
+<td>Cancelación en <span class="math inline">e^x - 1</span> (<span
+class="math inline">\text{fl}(e^x) = 1</span>)</td>
+<td><span class="math inline">1 + \frac{x}{2!} + \frac{x^2}{3!} +
+\cdots</span> o <span
+class="math inline">\frac{\text{expm1}(x)}{x}</span></td>
+</tr>
+<tr>
+<td><strong>Punto medio</strong> en <span class="math inline">[a,
+b]</span></td>
+<td><span class="math inline">m = \frac{a + b}{2}</span></td>
+<td>Overflow en <span class="math inline">a + b</span> o <span
+class="math inline">m \notin [a, b]</span></td>
+<td><span class="math inline">m = a + \frac{b - a}{2}</span></td>
+</tr>
+<tr>
+<td><strong>Suma masiva</strong> (<span class="math inline">\sum_{i=1}^N
+x_i</span>)</td>
+<td>Acumulación secuencial <span class="math inline">s \leftarrow s +
+x_i</span></td>
+<td>Absorción (<em>swamping</em>), error <span class="math inline">O(N
+\cdot u)</span></td>
+<td>Suma compensada de Kahan o suma por pares</td>
+</tr>
+</tbody>
+</table>
+<h2 
+id="compromisos-de-diseño-en-arquitectura-y-simulación-científica">5.
+Compromisos de Diseño en Arquitectura y Simulación Científica</h2>
+<p>La elección entre <code>binary32</code> (<code>float32</code>) y
+<code>binary64</code> (<code>float64</code>) constituye una decisión
+importante en situaciones de alto rendimiento. Aunque
+<code>binary64</code> ofrece más del doble de bits de mantisa y una
+unidad de redondeo nueve órdenes de magnitud menor (<span
+class="math inline">1.11 \times 10^{-16}</span> frente a <span
+class="math inline">5.96 \times 10^{-8}</span>), utilizar precisión
+doble por defecto conlleva penalizaciones severas de hardware:</p>
+<ol type="1">
+<li><p><strong>Huella de memoria y ancho de banda:</strong> Un arreglo
+de <span class="math inline">10^9</span> variables en
+<code>float64</code> consume <span class="math inline">8\text{
+GB}</span> de memoria RAM o VRAM, mientras que en <code>float32</code>
+ocupa exactamente la mitad (<span class="math inline">4\text{
+GB}</span>). En los procesadores modernos, el verdadero cuello de
+botella de la mayoría de los algoritmos científicos no es la velocidad
+de la unidad aritmética, sino la transferencia de datos desde la memoria
+principal hacia los registros del procesador; reducir el tamaño de
+palabra a la mitad duplica instantáneamente la cantidad de datos que
+caben en las memorias caché L1/L2 y duplica el ancho de banda
+efectivo.</p></li>
+<li><p><strong>Rendimiento en GPU y unidades vectoriales
+(SIMD):</strong> Las unidades de procesamiento gráfico (GPU) y los
+aceleradores matriciales modernos poseen muchas más unidades aritméticas
+de <span class="math inline">32\text{ bits}</span> (e incluso de <span
+class="math inline">16\text{ bits}</span> como <code>float16</code> o
+<code>bfloat16</code>) que de <span class="math inline">64\text{
+bits}</span>, alcanzando rendimientos entre <span
+class="math inline">2\times</span> y <span
+class="math inline">32\times</span> superiores en precisión simple
+frente a precisión doble.</p></li>
+<li><p>Acumulación de error en simulaciones iterativas largas: En
+simulaciones que ejecutan millones de pasos temporales (como dinámica
+molecular, predicción meteorológica o mecánica orbital) o en sistemas
+lineales mal condicionados, el error acumulado de orden <span
+class="math inline">O(N \cdot u)</span> en <code>float32</code> degrada
+rápidamente las leyes de conservación física, obligando a emplear
+<code>float64</code> o arquitecturas de precisión mixta (<em>mixed
+precision</em>, donde los datos se almacenan y multiplican en
+<code>float32</code>, pero las sumas de reducción y los residuos
+críticos se acumulan en <code>float64</code> o mediante Kahan).</p></li>
+</ol>
+<h2  id="ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</h2>
+<h3  id="absorción-y-cancelación-catastrófica-en-finanzas">6.1. Absorción
+y Cancelación Catastrófica en Finanzas</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> El Ataque de los Centavos
+Fantasma</span>
+  </div>
+  <div class="callout-content">
+<p>Un sistema bancario mantiene un fondo institucional con un saldo
+inicial elevado <span class="math inline">S_0 = 10^9</span> unidades
+monetarias y procesa secuencialmente <span class="math inline">N =
+10^7</span> micro-transacciones de intereses de <span
+class="math inline">\epsilon_i = 10^{-2}</span> (<span
+class="math inline">0.01</span> unidades monetarias cada una) utilizando
+aritmética IEEE 754 de precisión simple (<code>float32</code>).</p>
+<ol type="1">
+<li><p>Calcule analíticamente el espaciado entre números flotantes
+vecinos <span class="math inline">\text{ulp}(S_0)</span> alrededor de
+<span class="math inline">10^9</span> y demuestre por qué la acumulación
+secuencial ingenua <span class="math inline">S \leftarrow \text{fl}(S +
+\epsilon_i)</span> pierde el <span class="math inline">100\%</span> de
+los intereses generados, provocando además cancelación catastrófica al
+auditar la variación neta <span class="math inline">\Delta V =
+V_{\text{final}} - S_0</span>.</p></li>
+<li><p>Trace paso a paso cómo el <strong>algoritmo de suma compensada de
+Kahan</strong> en <code>float32</code> recupera los fondos perdidos sin
+cambiar el tipo de dato.</p></li>
+</ol>
+  </div>
+</div>
+<p>El propósito de este caso de estudio es demostrar cómo la disparidad
+de escalas entre un saldo base grande y micro-transacciones continuas
+provoca la desaparición silenciosa de fondos en hardware real
+(<code>float32</code>), ilustrando directamente los escenarios de
+absorción y balances diferenciales del Taller 1. Analizaremos primero el
+ancho del intervalo binario que contiene a <span
+class="math inline">S_0</span> para cuantificar el umbral de redondeo, y
+luego ejecutaremos la traza algebraica de la compensación de Kahan.</p>
+<p><strong>1. Cálculo del valor exacto de referencia y de la variación
+neta esperada:</strong></p>
+<p>Sumando exactamente las <span class="math inline">N = 10^7</span>
+transacciones de <span class="math inline">\epsilon_i = 0.01</span> al
+capital inicial <span class="math inline">S_0 = 10^9</span>, la
+variación neta verdadera y el saldo final exacto son:</p>
+<p><span class="math display">\Delta V_{\text{ref}} = \sum_{i=1}^{10^7}
+0.01 = 10^7 \times 10^{-2} = 10^5 = 100\,000</span></p>
+<p><span class="math display">S_{\text{ref}} = S_0 + \Delta
+V_{\text{ref}} = 10^9 + 10^5 = 1\,000\,100\,000</span></p>
+<p><strong>2. Determinación del espaciado <span
+class="math inline">\text{ulp}(S_0)</span> y diagnóstico de absorción
+total en <code>float32</code>:</strong></p>
+<p>En precisión simple IEEE 754 (<span class="math inline">p = 24</span>
+bits de mantisa), ubicamos <span class="math inline">S_0 = 10^9</span>
+entre dos potencias consecutivas de <span
+class="math inline">2</span>:</p>
+<p><span class="math display">2^{29} = 536\,870\,912 \le 10^9 &lt;
+1\,073\,741\,824 = 2^{30}</span></p>
+<p>El exponente binario de <span class="math inline">S_0</span> es por
+tanto <span class="math inline">E = 29</span>. Calculamos la separación
+absoluta entre dos números <code>float32</code> consecutivos en esa
+escala:</p>
+<p><span class="math display">\text{ulp}(10^9) = 2^{E - p + 1} = 2^{29 -
+24 + 1} = 2^6 = 64</span></p>
+<p>Bajo la regla de redondeo al más cercano, cualquier incremento menor
+que la mitad de <span class="math inline">\text{ulp}(10^9)</span>, es
+decir, menor que <span class="math inline">\frac{64}{2} = 32</span>, se
+redondea a cero al sumarse con <span class="math inline">10^9</span>.
+Como cada micro-transacción vale <span class="math inline">\epsilon_i =
+0.01 \ll 32</span>, en cada una de las <span
+class="math inline">10^7</span> iteraciones ocurre:</p>
+<p><span class="math display">\text{fl}_{32}(10^9 + 0.01) =
+10^9</span></p>
+<p>Al finalizar el bucle ingenuo, el saldo reportado es <span
+class="math inline">S_{\text{ingenuo}} = 10^9</span>, generando una
+pérdida absoluta de <span class="math inline">E_{\text{abs}} = |10^9 -
+1\,000\,100\,000| = 100\,000</span> unidades monetarias. Al auditar la
+variación neta mediante resta de balances, <span
+class="math inline">V_{\text{final}} - S_0 = 10^9 - 10^9 = 0</span>, lo
+que representa un error relativo del <span
+class="math inline">100\%</span> en la ganancia del fondo.</p>
+<p><strong>3. Traza paso a paso de la corrección mediante Suma
+Compensada de Kahan en <code>float32</code>:</strong></p>
+<p>Inicializamos <span class="math inline">s = 10^9</span> y <span
+class="math inline">c = 0.0</span> en <code>float32</code> (donde <span
+class="math inline">\epsilon_{\text{fl}} = \text{fl}_{32}(0.01) \approx
+0.0099999998</span>) y ejecutamos las primeras iteraciones:</p>
+<ul>
+<li><strong>Iteración <span class="math inline">i = 1</span>:</strong>
+Calculamos el sumando corregido <span class="math inline">y_1 =
+\text{fl}_{32}(\epsilon_{\text{fl}} - 0) = \epsilon_{\text{fl}}</span> y
+la suma provisional <span class="math inline">t_1 = \text{fl}_{32}(10^9
++ \epsilon_{\text{fl}}) = 10^9</span>. Al actualizar la
+compensación:</li>
+</ul>
+<p><span class="math display">c_1 =
+\text{fl}_{32}\big(\text{fl}_{32}(t_1 - s) - y_1\big) =
+\text{fl}_{32}\big((10^9 - 10^9) - \epsilon_{\text{fl}}\big) =
+-\epsilon_{\text{fl}}, \qquad s_1 = 10^9</span></p>
+<p>La variable <span class="math inline">c_1</span> captura íntegramente
+el céntimo que fue rechazado por el acumulador <span
+class="math inline">s_1</span>.</p>
+<ul>
+<li><p><strong>Iteraciones <span class="math inline">i = 2 \dots
+3200</span>:</strong> En cada paso, <span
+class="math inline">-c_{i-1}</span> se suma a <span
+class="math inline">\epsilon_{\text{fl}}</span> antes de tocar <span
+class="math inline">s</span>, acumulando los céntimos en <span
+class="math inline">y_i \approx i \times 0.01</span> mientras <span
+class="math inline">s_i</span> permanece en <span
+class="math inline">10^9</span>. Al completar <span
+class="math inline">3200</span> pasos, <span
+class="math inline">-c_{3200} \approx 32.00</span>.</p></li>
+<li><p><strong>Iteración <span class="math inline">i = 3201</span>
+(cruce del umbral de redondeo):</strong> El término corregido alcanza
+<span class="math inline">y_{3201} \approx 32.01 &gt;
+\frac{1}{2}\text{ulp}(10^9) = 32</span>. Al sumarlo a <span
+class="math inline">s_{3200} = 10^9</span>, el resultado supera la mitad
+del escalón binario y salta exactamente un <span
+class="math inline">\text{ulp}</span> hacia arriba:</p></li>
+</ul>
+<p><span class="math display">t_{3201} = \text{fl}_{32}(10^9 + 32.01) =
+10^9 + 64 = 1\,000\,000\,064</span></p>
+<p>Inmediatamente, la variable de compensación registra el exceso de
+<span class="math inline">64 - 32.01 = 31.99</span> para descontarlo en
+las siguientes iteraciones:</p>
+<p><span class="math display">c_{3201} =
+\text{fl}_{32}\big((1\,000\,000\,064 - 10^9) - 32.01\big) = +31.99,
+\qquad s_{3201} = 1\,000\,000\,064</span></p>
+<p><strong>4. Resultado final y comparación de exactitud:</strong></p>
+<p>Repitiendo este ciclo de acumulación y descarga en saltos de <span
+class="math inline">64</span> a lo largo de las <span
+class="math inline">N = 10^7</span> transacciones, Kahan transfiere la
+totalidad de las <span class="math inline">100\,000</span> unidades
+monetarias al acumulador principal, entregando <span
+class="math inline">S_{\text{Kahan}} = 1\,000\,099\,968</span> (el
+número <code>float32</code> más cercano posible a <span
+class="math inline">10^9 + 10^7 \cdot \text{fl}_{32}(0.01)</span>). El
+error absoluto se reduce de <span class="math inline">100\,000</span> a
+apenas <span class="math inline">32</span> unidades (el mínimo
+inevitable impuesto por la resolución <span
+class="math inline">\text{ulp}(10^9) = 64</span>), reduciendo el error
+relativo en <span class="math inline">\Delta V</span> del <span
+class="math inline">100\%</span> al <span
+class="math inline">0.032\%</span> sin abandonar la precisión
+simple.</p>
+<h3 
+id="refactorización-de-expresiones-inestables-en-aritmética-simulada-de-4-dígitos">6.2.
+Refactorización de Expresiones Inestables en Aritmética Simulada de 4
+Dígitos</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Refactorización de Expresiones
+Inestables en Aritmética Simulada de 4 Dígitos</span>
+  </div>
+  <div class="callout-content">
+<p>Considere un sistema de punto flotante decimal normalizado (<span
+class="math inline">\beta = 10</span>) con <span class="math inline">p =
+4</span> dígitos significativos y regla de redondeo al más cercano.
+Evalúe en este sistema: 1. La función <span class="math inline">f(x) =
+\sqrt{x^2 + 1} - x</span> para <span class="math inline">x =
+10^8</span>, comparando su evaluación directa frente a su forma
+racionalizada estable.</p>
+<ol start="2" type="1">
+<li>La función <span class="math inline">g(x) = \frac{1 -
+\cos(x)}{x^2}</span> para <span class="math inline">x = 10^{-8}</span>,
+comparando su evaluación directa frente a su reformulación mediante la
+identidad trigonométrica del ángulo medio.</li>
+</ol>
+  </div>
+</div>
+<p>El objetivo de este ejercicio es contrastar cuantitativamente el
+colapso de precisión que sufren las expresiones mal formuladas cuando
+operan en regímenes asintóticos extremos (<span class="math inline">x
+\gg 1</span> o <span class="math inline">|x| \ll 1</span>) frente a la
+estabilidad total obtenida al eliminar las sustracciones entre términos
+casi idénticos. En cada apartado determinaremos primero el valor
+verdadero de referencia y luego ejecutaremos paso a paso las operaciones
+redondeadas a <span class="math inline">4</span> cifras
+significativas.</p>
+<p><strong>1. Análisis y evaluación de <span class="math inline">f(x) =
+\sqrt{x^2 + 1} - x</span> en <span class="math inline">x =
+10^8</span>:</strong></p>
+<ul>
+<li><strong>Valor verdadero de referencia:</strong> Mediante la
+expansión <span class="math inline">\sqrt{x^2 + 1} = x\sqrt{1 + x^{-2}}
+= x\left(1 + \frac{1}{2x^2} - \frac{1}{8x^4} + \cdots\right)</span>, el
+valor exacto para <span class="math inline">x = 10^8</span> es:</li>
+</ul>
+<p><span class="math display">f(10^8) = \frac{1}{2 \times 10^8} -
+\frac{1}{8 \times 10^{24}} + \cdots \approx 5.000 \times
+10^{-9}</span></p>
+<ul>
+<li><strong>Evaluación directa (inestable):</strong> Calculamos cada
+operación redondeando a <span class="math inline">p = 4</span> dígitos
+significativos:</li>
+<li>Cuadrado: <span class="math inline">\text{fl}(x^2) =
+\text{fl}\big((1.000 \times 10^8)^2\big) = 1.000 \times
+10^{16}</span>.</li>
+<li>Suma interna (absorción total, pues <span
+class="math inline">10^{16}</span> y <span
+class="math inline">10^0</span> difieren en <span class="math inline">16
+&gt; 4</span> órdenes de magnitud):</li>
+</ul>
+<p><span class="math display">\text{fl}(1.000 \times 10^{16} + 1.000) =
+1.000 \times 10^{16}</span></p>
+<ul>
+<li><p>Raíz cuadrada: <span
+class="math inline">\text{fl}\big(\sqrt{1.000 \times 10^{16}}\big) =
+1.000 \times 10^8</span>.</p></li>
+<li><p>Resta final (cancelación catastrófica): <span
+class="math inline">\hat{f}_{\text{dir}}(10^8) = \text{fl}(1.000 \times
+10^8 - 1.000 \times 10^8) = 0</span>.</p></li>
+<li><p><strong>Error relativo:</strong> <span
+class="math inline">E_{\text{rel}} = \frac{|0 - 5.000 \times
+10^{-9}|}{5.000 \times 10^{-9}} = 1 = 100\%</span> (<span
+class="math inline">0</span> dígitos correctos).</p></li>
+<li><p><strong>Refactorización por racionalización (estable):</strong>
+Multiplicamos y dividimos por el conjugado <span
+class="math inline">\sqrt{x^2 + 1} + x</span> para eliminar la resta del
+numerador:</p></li>
+</ul>
+<p><span class="math display">f_{\text{est}}(x) = \frac{(\sqrt{x^2 + 1}
+- x)(\sqrt{x^2 + 1} + x)}{\sqrt{x^2 + 1} + x} = \frac{(x^2 + 1) -
+x^2}{\sqrt{x^2 + 1} + x} = \frac{1}{\sqrt{x^2 + 1} + x}</span></p>
+<p>Evaluando en <span class="math inline">4</span> dígitos
+significativos para <span class="math inline">x = 10^8</span>:</p>
+<ul>
+<li>Radical redondeado: <span
+class="math inline">\text{fl}\big(\sqrt{x^2 + 1}\big) = 1.000 \times
+10^8</span>.</li>
+<li>Suma en el denominador (sin cancelación): <span
+class="math inline">\text{fl}(1.000 \times 10^8 + 1.000 \times 10^8) =
+2.000 \times 10^8</span>.</li>
+<li>Cociente final: <span class="math inline">\hat{f}_{\text{est}}(10^8)
+= \text{fl}\left(\frac{1.000}{2.000 \times 10^8}\right) = 5.000 \times
+10^{-9}</span>.</li>
+<li><strong>Error relativo:</strong> <span
+class="math inline">E_{\text{rel}} \approx 0\%</span> (se conservan
+íntegros los <span class="math inline">4</span> dígitos
+significativos).</li>
+</ul>
+<p><strong>2. Análisis y evaluación de <span class="math inline">g(x) =
+\frac{1 - \cos(x)}{x^2}</span> en <span class="math inline">x =
+10^{-8}</span>:</strong></p>
+<ul>
+<li><strong>Valor verdadero de referencia:</strong> Sustituyendo <span
+class="math inline">\cos(x) = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} -
+\cdots</span> en <span class="math inline">g(x)</span>, el valor exacto
+para <span class="math inline">x = 10^{-8}</span> es:</li>
+</ul>
+<p><span class="math display">g(10^{-8}) = \frac{1}{2} -
+\frac{10^{-16}}{24} + \cdots \approx 5.000 \times 10^{-1} =
+0.5000</span></p>
+<ul>
+<li><p><strong>Evaluación directa (inestable):</strong> Ejecutamos las
+operaciones en <span class="math inline">p = 4</span> dígitos
+significativos:</p></li>
+<li><p>Evaluación del coseno: <span class="math inline">\cos(10^{-8}) =
+1 - 0.5 \times 10^{-16} + \cdots = 0.99999999999999995\dots</span>. Al
+redondear a <span class="math inline">4</span> dígitos significativos,
+<span class="math inline">\text{fl}(\cos(10^{-8})) =
+1.000</span>.</p></li>
+<li><p>Numerador (cancelación catastrófica): <span
+class="math inline">\text{fl}(1.000 - 1.000) = 0</span>.</p></li>
+<li><p>Denominador: <span class="math inline">\text{fl}\big((1.000
+\times 10^{-8})^2\big) = 1.000 \times 10^{-16}</span>.</p></li>
+<li><p>Cociente final: <span
+class="math inline">\hat{g}_{\text{dir}}(10^{-8}) =
+\text{fl}\left(\frac{0}{1.000 \times 10^{-16}}\right) =
+0</span>.</p></li>
+<li><p><strong>Error relativo:</strong> <span
+class="math inline">E_{\text{rel}} = \frac{|0 - 0.5000|}{0.5000} = 1 =
+100\%</span>.</p></li>
+<li><p><strong>Refactorización trigonométrica mediante ángulo medio
+(estable):</strong> Aplicamos la identidad <span class="math inline">1 -
+\cos(x) = 2\sin^2(x/2)</span> para reemplazar la resta por un producto
+de senos:</p></li>
+</ul>
+<p><span class="math display">g_{\text{est}}(x) =
+\frac{2\sin^2(x/2)}{x^2} =
+\frac{1}{2}\left(\frac{\sin(x/2)}{x/2}\right)^2</span></p>
+<p>Evaluando en <span class="math inline">4</span> dígitos
+significativos para <span class="math inline">x = 10^{-8}</span>:</p>
+<ul>
+<li>Semiángulo: <span class="math inline">\text{fl}(x/2) =
+\text{fl}\left(\frac{1.000 \times 10^{-8}}{2.000}\right) = 5.000 \times
+10^{-9}</span>.</li>
+<li>Seno del semiángulo (como <span class="math inline">\sin(z) = z -
+\frac{z^3}{6} + \cdots</span>, para <span class="math inline">z = 5.000
+\times 10^{-9}</span> la desviación respecto a <span
+class="math inline">z</span> es de orden <span
+class="math inline">10^{-26}</span>, por lo que <span
+class="math inline">\text{fl}(\sin(z)) = z</span> sin pérdida de
+precisión): <span class="math inline">\text{fl}\big(\sin(5.000 \times
+10^{-9})\big) = 5.000 \times 10^{-9}</span>.</li>
+<li>Cociente interno: <span
+class="math inline">\text{fl}\left(\frac{5.000 \times 10^{-9}}{5.000
+\times 10^{-9}}\right) = 1.000</span>.</li>
+<li>Producto final: <span
+class="math inline">\hat{g}_{\text{est}}(10^{-8}) = \text{fl}\big(0.5000
+\times (1.000)^2\big) = 5.000 \times 10^{-1} = 0.5000</span>.</li>
+<li><strong>Error relativo:</strong> <span
+class="math inline">E_{\text{rel}} \approx 0\%</span> (se recuperan
+todos los dígitos significativos del límite real).</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 7%" />
+<col style="width: 13%" />
+<col style="width: 15%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>Expresión Evaluada</th>
+<th>Argumento</th>
+<th>Valor Verdadero</th>
+<th>Evaluación Directa (<span class="math inline">p=4</span>)</th>
+<th>Error Relativo Directo</th>
+<th>Evaluación Refactorizada (<span class="math inline">p=4</span>)</th>
+<th>Error Relativo Estable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">f(x) = \sqrt{x^2 + 1} - x</span></td>
+<td><span class="math inline">x = 10^8</span></td>
+<td><span class="math inline">5.000 \times 10^{-9}</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">100\%</span></td>
+<td><span class="math inline">5.000 \times 10^{-9}</span></td>
+<td><span class="math inline">\approx 0\%</span></td>
+</tr>
+<tr>
+<td><span class="math inline">g(x) = \frac{1 - \cos(x)}{x^2}</span></td>
+<td><span class="math inline">x = 10^{-8}</span></td>
+<td><span class="math inline">5.000 \times 10^{-1}</span></td>
+<td><span class="math inline">0</span></td>
+<td><span class="math inline">100\%</span></td>
+<td><span class="math inline">5.000 \times 10^{-1}</span></td>
+<td><span class="math inline">\approx 0\%</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><strong>Burden, Hernández L., Faires, J. D.</strong> <em>Análisis
+numérico</em> (10.ª ed.). Cengage Learning.</li>
+<li><strong>De Boor, C.</strong> <em>A Practical Guide to Splines</em>.
+Springer-Verlag.</li>
+<li><strong>Hildebrand, F. B.</strong> <em>Introduction to Numerical
+Analysis</em>. Dover Publications.</li>
+<li><strong>Powell, M. J. D.</strong> <em>Approximation Theory and
+Methods</em>. Cambridge University Press.</li>
+<li><strong>Schultz, M. H.</strong> <em>Spline Analysis</em>.
+Prentice-Hall.</li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

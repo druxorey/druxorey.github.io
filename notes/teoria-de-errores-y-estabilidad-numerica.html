@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teoría de Errores y Estabilidad Numérica | Druxorey</title>
+  <meta name="description" content="El Cálculo Científico traslada la matemática continua a entornos digitales discretos mediante aproximaciones que inevitablemente introducen discrepancias. La teoría de errores clasifica estas desviaciones según su origen en el modelado, la medición, el truncamiento y el redondeo, mientras que el análisis de estabilidad y el condicionamiento evalúan cuantitativamente la sensibilidad del problema y la propagación de inexactitudes para garantizar resultados numéricos confiables.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#el-paradigma-de-la-simulación-computacional">1. El Paradigma de
+la Simulación Computacional</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#el-flujo-de-trabajo-de-la-simulación-computacional">1.1. El
+Flujo de Trabajo de la Simulación Computacional</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#problemas-bien-planteados-y-necesidad-del-análisis-cuantitativo">1.2.
+Problemas Bien Planteados y Necesidad del Análisis Cuantitativo</a></li>
+<li class="toc-item"><a class="toc-link" href="#taxonomía-de-las-fuentes-de-aproximación">2. Taxonomía de las
+Fuentes de Aproximación</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#errores-previos-al-cómputo">2.1. Errores Previos al Cómputo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#errores-generados-durante-el-cómputo">2.2. Errores Generados
+Durante el Cómputo</a></li>
+<li class="toc-item"><a class="toc-link" href="#métricas-de-error-precisión-y-cifras-significativas">3. Métricas
+de Error, Precisión y Cifras Significativas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#regímenes-de-validez-y-falla-de-cada-métrica">3.1. Regímenes de
+Validez y Falla de Cada Métrica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#precisión-frente-a-exactitud-y-dígitos-correctos">3.2. Precisión
+frente a Exactitud y Dígitos Correctos</a></li>
+<li class="toc-item"><a class="toc-link" href="#análisis-de-la-estabilidad-y-condicionamiento">4. Análisis de la
+Estabilidad y Condicionamiento</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#error-hacia-adelante-vs.-error-hacia-atrás">4.1. Error Hacia
+Adelante vs. Error Hacia Atrás</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#estabilidad-numérica-y-estabilidad-en-sentido-inverso">4.2.
+Estabilidad Numérica y Estabilidad en Sentido Inverso</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#sensibilidad-intrínseca-y-número-de-condición">4.3. Sensibilidad
+Intrínseca y Número de Condición</a></li>
+<li class="toc-item"><a class="toc-link" href="#tensión-entre-truncamiento-y-redondeo">5. Tensión entre
+Truncamiento y Redondeo</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#condicionamiento-funcional-y-pérdida-de-dígitos-significativos">6.1.
+Condicionamiento Funcional y Pérdida de Dígitos Significativos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#equilibrio-entre-truncamiento-y-redondeo-en-derivación-numérica">6.2.
+Equilibrio entre Truncamiento y Redondeo en Derivación Numérica</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Calculo Cientifico</div>
+          <h1 class="article-title">Teoría de Errores y Estabilidad Numérica</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 1.1</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>El Cálculo Científico traslada la <strong>matemática
+continua</strong> a entornos digitales discretos mediante aproximaciones
+que inevitablemente introducen discrepancias. La <strong>teoría de
+errores</strong> clasifica estas desviaciones según su origen en el
+modelado, la medición, el truncamiento y el redondeo, mientras que
+el <strong>análisis de estabilidad</strong> y
+el <strong>condicionamiento</strong> evalúan cuantitativamente la
+sensibilidad del problema y la propagación de inexactitudes para
+garantizar resultados numéricos confiables.</p>
+  </div>
+</div>
+<p>Las leyes de la naturaleza se expresan mediante ecuaciones sobre
+magnitudes que varían de forma continua en el espacio y el tiempo, sin
+embargo los procesadores digitales con los que simulamos estos fenómenos
+operan exclusivamente con estados discretos y disponen de una cantidad
+finita de memoria para cada número. Resulta inevitable sustituir
+infinitos decimales por representaciones recortadas y reemplazar
+operaciones analíticas exactas por secuencias finitas de sumas y
+multiplicaciones aproximadas.</p>
+<p>Esto plantea una pregunta crítica para la ciencia: si cada paso de
+una simulación introduce pequeñas inexactitudes, ¿cuándo se mantienen
+acotadas esas discrepancias hasta entregar un resultado confiable y
+cuándo se amplifican hasta destruir por completo el significado físico
+de la respuesta? Responder a este dilema exige distinguir entre las
+limitaciones propias del problema matemático y los defectos de los
+métodos empleados para resolverlo.</p>
+<h2  id="el-paradigma-de-la-simulación-computacional">1. El Paradigma de
+la Simulación Computacional</h2>
+<p>La computación tradicional concentra gran parte de su esfuerzo en
+estructuras inherentemente discretas: grafos, cadenas de caracteres,
+autómatas finitos o bases de datos relacionales, donde los datos son
+exactos y los algoritmos alcanzan la solución exacta en un número finito
+de pasos. El Cálculo Científico ocupa el territorio complementario: el
+diseño, análisis e implementación de algoritmos para resolver problemas
+matemáticos formulados sobre magnitudes continuas como la posición, la
+velocidad, la temperatura, la presión o los campos
+electromagnéticos.</p>
+<p>La mayoría de los modelos de la matemática continua carecen de
+fórmulas analíticas cerradas que permitan hallar su solución en una
+cantidad finita de operaciones. En consecuencia, el Cálculo Científico
+adopta como estrategia la sustitución de un problema continuo difícil
+por otro problema discreto más sencillo cuya solución sea idéntica o
+suficientemente cercana a la original:</p>
+<ul>
+<li><p>Reemplazar espacios vectoriales de dimensión infinita por
+espacios de dimensión finita.</p></li>
+<li><p>Sustituir procesos infinitos (como límites, series infinitas,
+derivadas e integrales) por procesos finitos tales como sumas parciales,
+diferencias finitas o cuadraturas numéricas.</p></li>
+<li><p>Transformar ecuaciones diferenciales en sistemas de ecuaciones
+algebraicas, y aproximar problemas no lineales mediante sucesiones de
+problemas lineales.</p></li>
+<li><p>Reemplazar funciones trascendentes complejas por polinomios y
+matrices densas generales por matrices estructuradas (triangulares,
+diagonales o tridiagonales).</p></li>
+</ul>
+<h3  id="el-flujo-de-trabajo-de-la-simulación-computacional">1.1. El
+Flujo de Trabajo de la Simulación Computacional</h3>
+<p>La simulación computacional constituye hoy el tercer pilar de la
+investigación científica junto a la teoría y el experimento, permitiendo
+explorar escenarios inaccesibles en el laboratorio (como la colisión de
+agujeros negros regida por las ecuaciones de Einstein) o realizar
+«prototipado virtual» en ingeniería. Todo estudio basado en simulación
+atraviesa seis etapas acopladas:</p>
+<ol type="1">
+<li><p><strong>Modelado físico-matemático:</strong> Formular las
+ecuaciones (algebraicas, diferenciales o integrales) que abstraen el
+fenómeno real.</p></li>
+<li><p><strong>Diseño y análisis de algoritmos numéricos:</strong>
+Seleccionar o construir métodos discretos convergentes, eficientes y
+confiables para resolver las ecuaciones del modelo.</p></li>
+<li><p><strong>Implementación en software:</strong> Traducir los
+algoritmos a código científico respetando las restricciones de la
+aritmética finita y la jerarquía de memoria.</p></li>
+<li><p><strong>Ejecución:</strong> Correr el programa sobre la
+arquitectura computacional disponible para generar los datos
+numéricos.</p></li>
+<li><p><strong>Visualización:</strong> Representar los resultados en
+estructuras gráficas comprensibles.</p></li>
+<li><p><strong>Interpretación y validación:</strong> Contrastar las
+salidas numéricas con la teoría y las mediciones experimentales,
+retroalimentando las etapas anteriores cuando se detectan
+discrepancias.</p></li>
+</ol>
+<h3 
+id="problemas-bien-planteados-y-necesidad-del-análisis-cuantitativo">1.2.
+Problemas Bien Planteados y Necesidad del Análisis Cuantitativo</h3>
+<p>Para que un problema matemático sea plausible, primero debe poseer
+sentido físico y matemático. Siguiendo la formulación clásica de Jacques
+Hadamard, un problema está bien planteado si satisface tres condiciones
+simultáneas:</p>
+<ol type="1">
+<li>Existe al menos una solución.</li>
+<li>Dicha solución es única.</li>
+<li>La solución depende de manera continua de los datos de entrada.</li>
+</ol>
+<p>Cuando alguna de estas condiciones falla, el problema se denomina mal
+planteado. Sin embargo, en el entorno discreto de un computador, la mera
+continuidad resulta insuficiente. Un problema puede tener solución única
+y continua respecto a sus datos, pero variar en varios órdenes de
+magnitud ante una perturbación microscópica en las entradas.</p>
+<p>Debido a que los computadores no representan todos los números reales
+con exactitud, cada dato ingresado y cada operación aritmética
+introducen pequeñas perturbaciones. Por ello, el analista numérico
+necesita métricas cuantitativas para clasificar el origen de las
+aproximaciones y medir su impacto.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">¿Puede un problema bien planteado ser intratable en un
+computador?</span>
+  </div>
+  <div class="callout-content">
+<p>Sí. La condición de Hadamard solo exige que la aplicación de datos a
+solución sea continua, lo cual garantiza que si la perturbación en los
+datos tiende a cero, el cambio en la solución también tenderá a cero. No
+obstante, esa continuidad no acota cuán empinada puede ser la pendiente
+de cambio: un sistema lineal <span class="math inline">2 \times 2</span>
+de rectas casi paralelas tiene solución única y continua, pero una
+variación de <span class="math inline">10^{-6}</span> en un coeficiente
+puede desplazar el punto de intersección en millones de unidades,
+volviéndolo prácticamente irresoluble sin aritmética de altísima
+precisión.</p>
+  </div>
+</div>
+<h2  id="taxonomía-de-las-fuentes-de-aproximación">2. Taxonomía de las
+Fuentes de Aproximación</h2>
+<p>Al evaluar la confiabilidad de un resultado se tiene que identificar
+de dónde provienen las desviaciones respecto a la realidad. Si una
+simulación arroja un valor erróneo, atribuir toda la responsabilidad al
+código sería incorrecto, pues el modelo matemático y las mediciones
+iniciales ya arrastran incertidumbres antes de la ejecución.</p>
+<p>Para aislar el origen de cada discrepancia, consideremos el problema
+prototípico de evaluar una función exacta <span class="math inline">f:
+\mathbb{R} \to \mathbb{R}</span> en un dato verdadero <span
+class="math inline">x \in \mathbb{R}</span>. En la práctica no
+disponemos del dato exacto <span class="math inline">x</span>, sino de
+una aproximación <span class="math inline">\hat{x}</span>, ni ejecutamos
+la función ideal <span class="math inline">f</span>, sino un algoritmo
+aproximado <span class="math inline">\hat{f}</span>. Sumando y restando
+el término intermedio <span class="math inline">f(\hat{x})</span>, la
+discrepancia global se descompone en dos fuentes independientes.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 1:</strong> Descomposición Fundamental
+del Error Total</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">f: \mathbb{R} \to \mathbb{R}</span> la
+función matemática exacta evaluada en el dato verdadero <span
+class="math inline">x</span>, y sea <span
+class="math inline">\hat{f}</span> el algoritmo aproximado evaluado
+sobre el dato perturbado <span class="math inline">\hat{x}</span>. El
+error total cometido admite la descomposición aditiva:</p>
+<p><span class="math display">\hat{f}(\hat{x}) - f(x) =
+\underbrace{\left[\hat{f}(\hat{x}) - f(\hat{x})\right]}_{\text{Error
+computacional}} + \underbrace{\left[f(\hat{x}) -
+f(x)\right]}_{\text{Error propagado de datos}}</span></p>
+  </div>
+</div>
+<p>Esta identidad algebraica separa dos responsabilidades distintas. El
+segundo sumando, <span class="math inline">f(\hat{x}) - f(x)</span>,
+representa la diferencia que obtendría incluso un computador infinito y
+perfecto por el simple hecho de alimentar el problema con un dato
+inicial inexacto <span class="math inline">\hat{x}</span>. La elección
+del algoritmo no tiene efecto alguno sobre este término. El primer
+sumando, <span class="math inline">\hat{f}(\hat{x}) - f(\hat{x})</span>,
+constituye el error computacional: mide la inexactitud introducida
+exclusivamente por el método numérico y la aritmética de la máquina al
+procesar el dato <span class="math inline">\hat{x}</span>.</p>
+<h3  id="errores-previos-al-cómputo">2.1. Errores Previos al Cómputo</h3>
+<p>Los errores previos al cómputo determinan el término <span
+class="math inline">\hat{x} - x</span> y suelen escapar al control
+directo del programador, aunque fijan un techo máximo a la exactitud
+alcanzable:</p>
+<ul>
+<li><p><strong>Simplificaciones de modelado:</strong> Todo modelo
+matemático idealiza la realidad omitiendo fenómenos secundarios, como
+despreciar la resistencia del aire en tiro parabólico.</p></li>
+<li><p><strong>Incertidumbre en mediciones empíricas:</strong> Los
+instrumentos de laboratorio poseen resolución finita y están sujetos a
+ruido aleatorio o sesgos sistemáticos. Incluso las constantes
+fundamentales de la física (como la constante gravitacional <span
+class="math inline">G</span> o la constante de Planck <span
+class="math inline">h</span>) se conocen experimentalmente con alrededor
+de <span class="math inline">8</span> o <span
+class="math inline">9</span> dígitos decimales significativos.</p></li>
+<li><p><strong>Errores heredados de cálculos previos:</strong> En
+simulaciones multietapa, los datos de entrada de un módulo suelen ser
+las salidas aproximadas de una etapa anterior.</p></li>
+</ul>
+<h3  id="errores-generados-durante-el-cómputo">2.2. Errores Generados
+Durante el Cómputo</h3>
+<p>El error computacional <span class="math inline">\hat{f}(\hat{x}) -
+f(\hat{x})</span> se subdivide a su vez en dos mecanismos fundamentales
+sobre los cuales el analista numérico sí posee control de diseño:</p>
+<ul>
+<li><p><strong>Error de truncamiento (o discretización):</strong> Surge
+al sustituir un proceso matemático infinito por un procedimiento finito.
+Aparece al cortar una serie infinita de Taylor tras un número finito de
+términos, al reemplazar una derivada por un cociente incremental de paso
+<span class="math inline">h &gt; 0</span>, al aproximar una integral
+mediante una suma finita de áreas o al detener un método iterativo antes
+de alcanzar el límite teórico. Representa la discrepancia que existiría
+incluso si el computador ejecutara aritmética real exacta sin
+redondeos.</p></li>
+<li><p><strong>Error de redondeo:</strong> Proviene de la imposibilidad
+de representar el continuo infinito de los números reales <span
+class="math inline">\mathbb{R}</span> dentro de una memoria digital
+finita. Números irracionales como <span class="math inline">\pi</span> o
+racionales con expansión binaria periódica como <span
+class="math inline">1/10</span> deben aproximarse mediante el conjunto
+discreto de números de máquina <span
+class="math inline">\mathbb{F}</span> usando una mantisa de <span
+class="math inline">t</span> dígitos en base <span
+class="math inline">\beta</span>, incurriendo en una perturbación
+relativa acotada por la unidad de redondeo <span
+class="math inline">\mu</span> (o épsilon de máquina <span
+class="math inline">\epsilon_{\text{mach}}</span>) en cada operación
+elemental.</p></li>
+</ul>
+<p>Para ilustrar cómo coexisten las cuatro fuentes en un mismo problema,
+basta calcular el volumen <span class="math inline">V = \frac{4}{3}\pi
+r^3</span> o el área superficial <span class="math inline">A = 4\pi
+r^2</span> de la Tierra. Asumir que el planeta es una esfera introduce
+un error de modelado; emplear <span class="math inline">r \approx
+6370\text{ km}</span> incorpora errores de medición empírica y cálculos
+geodésicos previos; reemplazar <span class="math inline">\pi</span> por
+una expansión finita como <span class="math inline">3.14159</span>
+introduce error de truncamiento; y ejecutar las multiplicaciones en los
+registros del procesador añade errores de redondeo.</p>
+<h2  id="métricas-de-error-precisión-y-cifras-significativas">3. Métricas
+de Error, Precisión y Cifras Significativas</h2>
+<p>Una vez identificadas las fuentes de aproximación, surge la necesidad
+de cuantificar su magnitud. Medir únicamente la diferencia bruta entre
+el valor calculado y el valor verdadero resulta insuficiente cuando se
+comparan fenómenos de escalas dispares, pues una misma desviación física
+puede ser despreciable en astronomía y catastrófica en física
+atómica.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 2:</strong> Error Absoluto y Error
+Relativo</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">x \in \mathbb{R}</span> el valor
+verdadero de una cantidad y sea <span class="math inline">\hat{x} \in
+\mathbb{R}</span> una aproximación de <span
+class="math inline">x</span>. Se definen:</p>
+<ol type="1">
+<li>El <strong>error absoluto</strong> como la magnitud de la
+discrepancia directa:</li>
+</ol>
+<p><span class="math display">E_{\text{abs}} = \vert{}\hat{x} -
+x\vert{}</span></p>
+<ol type="1">
+<li>El <strong>error relativo</strong> como la razón entre el error
+absoluto y la magnitud del valor verdadero, siempre que <span
+class="math inline">x \neq 0</span>:</li>
+</ol>
+<p><span class="math display">E_{\text{rel}} = \frac{\vert{}\hat{x} -
+x\vert{}}{\vert{}x\vert{}} \quad (x \neq 0)</span></p>
+<p>Multiplicando <span class="math inline">E_{\text{rel}}</span> por
+<span class="math inline">100</span> se obtiene el <strong>error
+porcentual</strong>. De manera equivalente, la relación entre el valor
+aproximado y el verdadero se expresa como <span
+class="math inline">\hat{x} = x(1 + \delta)</span>, donde <span
+class="math inline">\vert{}\delta\vert{} = E_{\text{rel}}</span>.</p>
+  </div>
+</div>
+<p>El error absoluto mide «cuántas unidades me equivoqué» en las mismas
+unidades físicas de la magnitud estudiada, mientras que el error
+relativo mide «qué fracción del tamaño total representa mi
+equivocación». En la práctica casi nunca conocemos el valor verdadero
+<span class="math inline">x</span>, por lo que se trabaja con cotas
+superiores del error o se normaliza el error relativo respecto al valor
+aproximado <span class="math inline">\vert{}\hat{x}\vert{}</span>.</p>
+<h3  id="regímenes-de-validez-y-falla-de-cada-métrica">3.1. Regímenes de
+Validez y Falla de Cada Métrica</h3>
+<p>Ninguna de las dos métricas es universalmente superior; cada una
+falla en un régimen específico de escala:</p>
+<ul>
+<li><p><strong>¿Cuándo falla el error absoluto?:</strong> Pierde
+capacidad diagnóstica en magnitudes muy grandes o muy pequeñas. Si <span
+class="math inline">x = 10^{-9}</span> y <span
+class="math inline">\hat{x} = 2 \times 10^{-9}</span>, el error absoluto
+es <span class="math inline">10^{-9}</span> (aparentemente minúsculo),
+pero el error relativo es <span class="math inline">1</span> (<span
+class="math inline">100\%</span>), indicando que la aproximación no
+contiene ningún dígito correcto.</p></li>
+<li><p><strong>¿Cuándo falla el error relativo?:</strong> Se indefine
+matemáticamente cuando <span class="math inline">x = 0</span> y pierde
+significado práctico cuando <span class="math inline">x</span> está muy
+próximo a cero (por ejemplo, al aproximar la raíz de una función donde
+<span class="math inline">f(x^*) = 0</span>). Cuando una cantidad sufre
+underflow y la máquina la aproxima por <span class="math inline">\hat{x}
+= 0</span>, el error relativo es <span
+class="math inline">\frac{\vert{}0 - x\vert{}}{\vert{}x\vert{}} =
+1</span> (<span class="math inline">100\%</span>) sin importar cuán
+pequeño sea <span class="math inline">\vert{}x\vert{}</span>, por lo que
+cerca del cero se debe recurrir al error absoluto o a métricas
+híbridas.</p></li>
+</ul>
+<h3  id="precisión-frente-a-exactitud-y-dígitos-correctos">3.2. Precisión
+frente a Exactitud y Dígitos Correctos</h3>
+<p>Es común confundir los términos «precisión» y «exactitud», pero en
+Cálculo Científico designan propiedades ortogonales. La precisión
+refiere al número de dígitos con los que se expresa o almacena una
+cantidad, mientras que la exactitud refiere al número de dígitos
+significativos correctos que esa aproximación comparte con el valor
+verdadero. Por ejemplo, el número <span
+class="math inline">3.252603764690804</span> posee una alta precisión de
+<span class="math inline">16</span> cifras decimales, pero es sumamente
+inexacto como aproximación de <span class="math inline">\pi \approx
+3.141592653589793</span>, pues solo acierta el primer dígito.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 3:</strong> Dígitos Significativos y
+Dígitos Correctos</span>
+  </div>
+  <div class="callout-content">
+<p>Los <strong>dígitos significativos</strong> de un número son todos
+los dígitos hacia la derecha empezando con el primer dígito distinto de
+cero. Por otro lado se dice que una aproximación <span
+class="math inline">\hat{x}</span> posee <span
+class="math inline">p</span> <strong>dígitos correctos (o
+exactos)</strong> respecto al valor verdadero <span
+class="math inline">x</span> en base <span
+class="math inline">\beta</span> si <span class="math inline">p</span>
+es el entero no negativo más grande tal que:</p>
+<p><span class="math display">\vert{}\hat{x} - x\vert{} \le \frac{1}{2}
+\beta^{1 - p}</span></p>
+<p>En aritmética decimal (<span class="math inline">\beta = 10</span>),
+una aproximación con un error relativo de orden <span
+class="math inline">E_{\text{rel}} \approx 10^{-p}</span> posee
+aproximadamente <span class="math inline">p</span> dígitos decimales
+significativos correctos.</p>
+  </div>
+</div>
+<p>Los dígitos significativos cuentan cuánta información no nula exhibe
+el número escrito (por ejemplo, <span class="math inline">0.0231</span>
+tiene <span class="math inline">3</span> dígitos significativos porque
+los ceros a la izquierda solo fijan la posición de la coma), mientras
+que los dígitos correctos miden cuántas de esas cifras son
+verdaderamente fiables antes de que aparezca el ruido del error. Así,
+<span class="math inline">\hat{x} = 0.823</span> aproxima a <span
+class="math inline">x = 0.827</span> con <span class="math inline">p =
+2</span> dígitos decimales correctos, ya que <span
+class="math inline">\vert{}0.823 - 0.827\vert{} = 0.004 \le \frac{1}{2}
+\times 10^{1-2} = 0.005</span>. En cambio, <span
+class="math inline">\hat{x} = 0.11</span> tiene <span
+class="math inline">p = 0</span> dígitos correctos respecto a <span
+class="math inline">x = 0.17</span>, pues <span
+class="math inline">\vert{}0.11 - 0.17\vert{} = 0.06 &gt;
+0.05</span>.</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 27%" />
+<col style="width: 31%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th>Métrica / Concepto</th>
+<th>Expresión Matemática</th>
+<th>Qué Cuantifica</th>
+<th>Limitación Crítica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Error Relativo</strong></td>
+<td><span class="math inline">E_{\text{rel}} = \frac{\vert{}\hat{x} -
+x\vert{}}{\vert{}x\vert{}}</span></td>
+<td>Proporción de error respecto al tamaño real (<span
+class="math inline">E_{\text{rel}} \approx 10^{-p}</span>).</td>
+<td>Indefinido si <span class="math inline">x = 0</span> y distorsionado
+cuando <span class="math inline">x \approx 0</span>.</td>
+</tr>
+<tr>
+<td><strong>Dígitos Correctos (<span
+class="math inline">p</span>)</strong></td>
+<td><span class="math inline">\vert{}\hat{x} - x\vert{} \le
+\frac{1}{2}\beta^{1-p}</span></td>
+<td>Número de cifras líderes fiables libres de error de
+aproximación.</td>
+<td>Requiere conocer la base <span class="math inline">\beta</span> y
+acotar la magnitud absoluta del error.</td>
+</tr>
+</tbody>
+</table>
+<h2  id="análisis-de-la-estabilidad-y-condicionamiento">4. Análisis de la
+Estabilidad y Condicionamiento</h2>
+<p>Cuando un algoritmo ejecuta millones de operaciones en punto
+flotante, intentar rastrear cómo se acumula el error en cada paso
+individual hasta llegar al resultado final resulta inviable y produce
+cotas tan pesimistas que carecen de utilidad práctica. En la década de
+1960, el matemático británico James H. Wilkinson resolvió este cuello de
+botella invirtiendo la dirección del análisis: en lugar de preguntar
+cuán lejos está la respuesta calculada de la solución exacta, propuso
+averiguar qué tan cercano es el problema que la máquina resolvió
+exactamente respecto al problema original.</p>
+<h3  id="error-hacia-adelante-vs.-error-hacia-atrás">4.1. Error Hacia
+Adelante vs. Error Hacia Atrás</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 4:</strong> Error Hacia Adelante y Error
+Hacia Atrás</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">y = f(x)</span> el problema matemático
+exacto y sea <span class="math inline">\hat{y} = \hat{f}(x)</span> el
+resultado devuelto por un algoritmo numérico para el dato de entrada
+<span class="math inline">x</span>:</p>
+<ol type="1">
+<li>El <strong>error hacia adelante</strong> es la discrepancia entre la
+salida calculada y la salida exacta en el espacio de llegada:</li>
+</ol>
+<p><span class="math display">\Delta y = \hat{y} - y = \hat{f}(x) -
+f(x)</span></p>
+<ol type="1">
+<li>El <strong>error hacia atrás</strong> es la perturbación <span
+class="math inline">\Delta x = \hat{x} - x</span> en el espacio de
+partida tal que la salida calculada <span
+class="math inline">\hat{y}</span> coincide con la <strong>solución
+exacta</strong> del problema original evaluado en el dato perturbado
+<span class="math inline">\hat{x}</span>:</li>
+</ol>
+<p><span class="math display">f(\hat{x}) = \hat{y} \iff f(x + \Delta x)
+= \hat{f}(x)</span></p>
+  </div>
+</div>
+<p>El operador exacto <span class="math inline">f</span> proyecta el
+punto <span class="math inline">x</span> del dominio sobre el punto
+<span class="math inline">y = f(x)</span> del codominio, mientras que el
+algoritmo <span class="math inline">\hat{f}</span> desvía ese mismo
+punto <span class="math inline">x</span> hacia <span
+class="math inline">\hat{y} = \hat{f}(x)</span>. La distancia vertical
+<span class="math inline">\vert{}\hat{y} - y\vert{}</span> en el eje de
+salida mide el error hacia adelante. El análisis hacia atrás proyecta
+<span class="math inline">\hat{y}</span> de regreso al dominio mediante
+la relación inversa para localizar el punto <span
+class="math inline">\hat{x}</span> que produce exactamente <span
+class="math inline">\hat{y}</span> bajo la función exacta <span
+class="math inline">f</span>; la distancia horizontal <span
+class="math inline">\vert{}\hat{x} - x\vert{}</span> en el eje de
+entrada mide el error hacia atrás.</p>
+<figure class="article-figure">
+<img src="/images/notes/CALCULO 1-1 Teoría de Errores y Estabilidad Numérica - Esquema de Error Hacia Adelante y Atrás.webp" alt="Esquema de Error Hacia Adelante y Atrás" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Esquema de Error Hacia Adelante y Atrás
+</figcaption>
+</figure>
+<p>El análisis hacia atrás cambia la pregunta de «¿cuánto se equivocó mi
+respuesta?» por «¿de qué problema ligeramente modificado hemos
+encontrado la respuesta exacta?». Si los datos de entrada reales ya
+contienen una incertidumbre experimental del <span
+class="math inline">1\%</span> y nuestro algoritmo entrega la respuesta
+exacta de un problema cuyos datos difieren en apenas <span
+class="math inline">10^{-14}\%</span> de los originales, la respuesta
+calculada es indistinguible de la verdad física y no puede reprochársele
+nada al algoritmo.</p>
+<h3  id="estabilidad-numérica-y-estabilidad-en-sentido-inverso">4.2.
+Estabilidad Numérica y Estabilidad en Sentido Inverso</h3>
+<p>El concepto de error hacia atrás proporciona el criterio para juzgar
+la calidad de un algoritmo, independientemente de cuán difícil sea el
+problema que intenta resolver.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 5:</strong> Estabilidad en Sentido
+Inverso</span>
+  </div>
+  <div class="callout-content">
+<p>Un algoritmo numérico <span class="math inline">\hat{f}</span> es
+<strong>estable en sentido inverso</strong> si, para todo dato de
+entrada <span class="math inline">x</span> en su dominio, produce una
+salida <span class="math inline">\hat{y} = \hat{f}(x)</span> que
+coincide con la solución exacta <span
+class="math inline">f(\hat{x})</span> de un problema ligeramente
+perturbado <span class="math inline">\hat{x} = x + \Delta x</span>,
+donde la magnitud relativa de la perturbación satisface:</p>
+<p><span class="math display">\frac{\|\Delta x\|}{\|x\|} =
+O(\epsilon_{\text{mach}})</span></p>
+<p>es decir, es comparable a la unidad de redondeo de la máquina.</p>
+  </div>
+</div>
+<p>Cuando se afirma que un algoritmo es numéricamente estable, se hace
+referencia precisamente a la estabilidad en sentido inverso. Un
+algoritmo estable no amplifica los errores internos generados durante su
+ejecución más allá del efecto que tendría una perturbación diminuta (del
+orden de la precisión de máquina) en los datos originales. Por el
+contrario, un algoritmo inestable toma pequeños errores de redondeo
+intermedios y los magnifica paso a paso hasta corromper la solución
+incluso cuando el problema original es sencillo.</p>
+<p>Por ejemplo, en una cocina industrial donde se siguen diez pasos para
+preparar una mezcla, un procedimiento estable es aquel en el que un
+ligero error de <span class="math inline">1\text{ g}</span> al pesar la
+harina en el paso inicial no altera la textura final del producto; un
+procedimiento inestable sería aquel donde esa variación de <span
+class="math inline">1\text{ g}</span> desencadena una reacción en cadena
+que arruina toda la cocción. En aritmética de punto flotante IEEE 754,
+las operaciones elementales <span class="math inline">+, -, \times,
+/</span> son estables en sentido inverso, pues <span
+class="math inline">\text{fl}(x + y) = (x + y)(1 + \delta) = x(1 +
+\delta) + y(1 + \delta)</span> equivale a sumar exactamente operandos
+perturbados en a lo sumo <span
+class="math inline">\epsilon_{\text{mach}}</span>.</p>
+<h3  id="sensibilidad-intrínseca-y-número-de-condición">4.3. Sensibilidad
+Intrínseca y Número de Condición</h3>
+<p>Incluso si empleamos un algoritmo perfectamente estable en sentido
+inverso, la salida <span class="math inline">\hat{y} = f(\hat{x})</span>
+puede terminar muy lejos de la solución verdadera <span
+class="math inline">y = f(x)</span> si la función <span
+class="math inline">f</span> es hipersensible a cambios en su argumento.
+Esta propiedad pertenece exclusivamente al problema matemático y recibe
+el nombre de condicionamiento.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 6:</strong> Condicionamiento de un
+Problema</span>
+  </div>
+  <div class="callout-content">
+<p>Un problema matemático <span class="math inline">y = f(x)</span> se
+denomina <strong>mal condicionado</strong> si una perturbación relativa
+pequeña en los datos de entrada <span class="math inline">x</span>
+produce un cambio relativo grande en la solución <span
+class="math inline">y</span>, con total independencia del algoritmo
+empleado para resolverlo. En caso contrario (cuando cambios relativos
+pequeños en los datos producen cambios relativos comparables en la
+solución), el problema se denomina <strong>bien
+condicionado</strong>.</p>
+  </div>
+</div>
+<h4 id="derivación-del-número-de-condición-relativo-y-absoluto">4.3.1.
+Derivación del Número de Condición Relativo y Absoluto</h4>
+<p>Para cuantificar la sensibilidad de un problema <span
+class="math inline">y = f(x)</span> donde <span
+class="math inline">f</span> es diferenciable en un entorno de <span
+class="math inline">x \neq 0</span> con <span class="math inline">f(x)
+\neq 0</span>, evaluamos el cociente entre el cambio relativo en la
+salida y el cambio relativo en la entrada ante una perturbación <span
+class="math inline">\Delta x</span>.</p>
+<ol type="1">
+<li><p>Expresamos el cambio relativo en la salida como <span
+class="math inline">\frac{|f(x + \Delta x) - f(x)|}{|f(x)|}</span> y el
+cambio relativo en la entrada como <span
+class="math inline">\frac{|\Delta x|}{|x|}</span>.</p></li>
+<li><p>Dividiendo ambas magnitudes relativas y tomando el límite cuando
+<span class="math inline">\Delta x \to 0</span>, obtenemos el número de
+condición relativo <span class="math inline">\kappa(x)</span>:</p></li>
+</ol>
+<p><span class="math display">\kappa(x) = \lim_{\Delta x \to 0}
+\frac{|f(x + \Delta x) - f(x)| / |f(x)|}{|\Delta x| / |x|} =
+\lim_{\Delta x \to 0} \left( \frac{|x|}{|f(x)|} \cdot \frac{|f(x +
+\Delta x) - f(x)|}{|\Delta x|} \right)</span></p>
+<ol start="3" type="1">
+<li>Reconociendo el límite del cociente incremental como <span
+class="math inline">|f&#39;(x)|</span>, llegamos a la fórmula
+cerrada:</li>
+</ol>
+<p><span class="math display">\kappa(x) = \frac{|x \cdot
+f&#39;(x)|}{|f(x)|}</span></p>
+<p>Cuando <span class="math inline">x = 0</span> o <span
+class="math inline">f(x) = 0</span> (como ocurre al evaluar una función
+cerca de una raíz <span class="math inline">x^*</span>), el número de
+condición relativo se indefine y se emplea el número de condición
+absoluto <span class="math inline">\kappa_{\text{abs}}(x) = \lim_{\Delta
+x \to 0} \frac{|\Delta y|}{|\Delta x|} = |f&#39;(x)|</span>. Para el
+problema inverso de hallar la raíz <span class="math inline">x^*</span>
+tal que <span class="math inline">f(x^*) = 0</span>, el número de
+condición absoluto resulta ser <span
+class="math inline">\kappa_{\text{abs}} = \frac{1}{|f&#39;(x^*)|}</span>
+siempre que <span class="math inline">f&#39;(x^*) \neq 0</span>.</p>
+<p>En el ámbito multidimensional de los sistemas de ecuaciones lineales
+<span class="math inline">Ax = b</span> (donde <span
+class="math inline">A \in \mathbb{R}^{n \times n}</span> es no
+singular), el papel de <span class="math inline">\kappa(x)</span> lo
+desempeña el número de condición matricial <span
+class="math inline">\text{Cond}(A) = \|A\| \|A^{-1}\| \ge 1</span>.
+Geométricamente, en <span class="math inline">\mathbb{R}^2</span>,
+resolver <span class="math inline">Ax = b</span> equivale a hallar la
+intersección de dos rectas. Si las rectas son casi perpendiculares
+(<span class="math inline">\text{Cond}(A) \approx 1</span>), mover
+ligeramente una de ellas desplaza muy poco el cruce (problema bien
+condicionado). Si las rectas son casi paralelas (<span
+class="math inline">\text{Cond}(A) \gg 1</span>), una inclinación
+imperceptible en una recta desplaza el punto de intersección a una
+distancia enorme (problema mal condicionado).</p>
+<p>Una analogía cotidiana inmediata del mal condicionamiento es el
+mezclador de agua caliente de una ducha antigua: cuando la válvula está
+mal condicionada, girar la perilla apenas un milímetro hace que el agua
+pase de helada a hirviendo. El efecto en la salida es desproporcionado
+respecto a la causa en la entrada.</p>
+<h4 id="la-ley-fundamental-de-exactitud-numérica">4.3.2. La Ley
+Fundamental de Exactitud Numérica</h4>
+<p>Combinando la definición del número de condición relativo con la
+relación entre error directo y error inverso (<span
+class="math inline">\Delta y = \hat{y} - y = f(\hat{x}) - f(x)</span>),
+se obtiene la ecuación maestra que gobierna la confiabilidad de todo
+cálculo científico:</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Regla General de Exactitud en
+Cálculo Científico</span>
+  </div>
+  <div class="callout-content">
+<p>Para cualquier problema numérico suficientemente suave con número de
+condición relativo <span class="math inline">\kappa(x)</span> resuelto
+mediante un algoritmo con error relativo hacia atrás <span
+class="math inline">E_{\text{rel, bwd}} = \frac{|\hat{x} -
+x|}{|x|}</span>:</p>
+<p><span class="math display">E_{\text{rel, fwd}} \approx \kappa(x)
+\times E_{\text{rel, bwd}}</span></p>
+<p>En aritmética de punto flotante de base <span
+class="math inline">10</span>, si el algoritmo es estable en sentido
+inverso (<span class="math inline">E_{\text{rel, bwd}} \approx
+\epsilon_{\text{mach}}</span>), la solución calculada pierde
+aproximadamente <span class="math inline">\log_{10}(\kappa(x))</span>
+dígitos decimales significativos respecto a la precisión de trabajo.</p>
+  </div>
+</div>
+<p>Esta relación demuestra por qué la estabilidad por sí sola no basta
+para garantizar resultados exactos. Si aplicamos un algoritmo estable
+(<span class="math inline">E_{\text{rel, bwd}} \approx 10^{-16}</span>)
+a un problema bien condicionado (<span class="math inline">\kappa
+\approx 1</span>), obtenemos una respuesta exacta (<span
+class="math inline">E_{\text{rel, fwd}} \approx 10^{-16}</span>). En
+cambio, si aplicamos el mismo algoritmo estable a un problema
+severamente mal condicionado (<span class="math inline">\kappa \approx
+10^{14}</span>), el error relativo hacia adelante ascenderá a <span
+class="math inline">10^{14} \times 10^{-16} = 10^{-2}</span>,
+destruyendo <span class="math inline">14</span> de los <span
+class="math inline">16</span> dígitos disponibles debido a la
+amplificación intrínseca del problema.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimensión de Análisis</th>
+<th>Condicionamiento del Problema</th>
+<th>Estabilidad del Algoritmo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Objeto evaluado</strong></td>
+<td>El problema matemático <span class="math inline">f(x)</span> en sí
+mismo.</td>
+<td>El procedimiento numérico <span
+class="math inline">\hat{f}(x)</span> elegido para resolverlo.</td>
+</tr>
+<tr>
+<td><strong>Fuente de perturbación</strong></td>
+<td>Perturbaciones en los datos de entrada (<span
+class="math inline">\Delta x</span>).</td>
+<td>Errores de redondeo y truncamiento internos durante la
+ejecución.</td>
+</tr>
+<tr>
+<td><strong>Independencia</strong></td>
+<td>Independiente del algoritmo y de la precisión de máquina.</td>
+<td>Depende de la secuencia de operaciones algebraicas del
+algoritmo.</td>
+</tr>
+<tr>
+<td><strong>Criterio de calidad</strong></td>
+<td><em>Bien condicionado</em> (<span class="math inline">\kappa \approx
+1</span>) vs. <em>Mal condicionado</em> (<span
+class="math inline">\kappa \gg 1</span>).</td>
+<td><em>Estable</em> (error inverso pequeño) vs. <em>Inestable</em>
+(amplifica errores).</td>
+</tr>
+</tbody>
+</table>
+<h2  id="tensión-entre-truncamiento-y-redondeo">5. Tensión entre
+Truncamiento y Redondeo</h2>
+<p>En el diseño de algoritmos rara vez es posible minimizar
+simultáneamente todas las fuentes de error. El caso más común de esta
+tensión ocurre en la diferenciación numérica, donde se aproxima la
+primera derivada de una función suave <span class="math inline">f:
+\mathbb{R} \to \mathbb{R}</span> en un punto <span
+class="math inline">x_0</span> mediante el cociente incremental hacia
+adelante con paso <span class="math inline">h &gt; 0</span>:</p>
+<p><span class="math display">f&#39;(x_0) \approx D_+(h) = \frac{f(x_0 +
+h) - f(x_0)}{h}</span></p>
+<p>Dado que la derivada analítica se define como el límite cuando <span
+class="math inline">h \to 0</span>, parecería que elegir un paso <span
+class="math inline">h</span> tan pequeño como permita el computador
+debería producir la aproximación más exacta posible. Sin embargo, al
+ejecutar esta fórmula en aritmética de punto flotante aparece un
+conflicto directo entre el error de truncamiento y el error de
+redondeo.</p>
+<p>Para cuantificar el compromiso de diseño, suponemos que <span
+class="math inline">f \in C^2</span> en un entorno de <span
+class="math inline">x_0</span> con <span
+class="math inline">|f&#39;&#39;(t)| \le M</span> y que cada evaluación
+de la función en punto flotante comete un error acotado por <span
+class="math inline">\epsilon</span> (donde <span
+class="math inline">\epsilon \approx \epsilon_{\text{mach}}
+|f(x_0)|</span> o <span class="math inline">\epsilon = \mu</span> cuando
+<span class="math inline">|f(x_0)| \approx 1</span>):</p>
+<p><strong>1. Cota del error de truncamiento:</strong></p>
+<p>Desarrollando <span class="math inline">f(x_0 + h)</span> mediante el
+Teorema de Taylor alrededor de <span class="math inline">x_0</span>
+hasta segundo orden:</p>
+<p><span class="math display">f(x_0 + h) = f(x_0) + f&#39;(x_0)h +
+\frac{f&#39;&#39;(\xi)}{2}h^2, \qquad \xi \in (x_0, x_0 + h)</span></p>
+<p>Despejando <span class="math inline">f&#39;(x_0)</span>,
+identificamos el residuo de truncamiento exacto:</p>
+<p><span class="math display">\left| \frac{f(x_0 + h) - f(x_0)}{h} -
+f&#39;(x_0) \right| = \frac{|f&#39;&#39;(\xi)|}{2}h \le
+\frac{M}{2}h</span></p>
+<p>Este término decrece linealmente con <span
+class="math inline">h</span>: cuanto menor sea el paso <span
+class="math inline">h</span>, menor será el error geométrico de
+sustituir la tangente por una secante.</p>
+<p><strong>2. Cota del error de redondeo:</strong></p>
+<p>En la máquina no evaluamos <span class="math inline">f(x_0 +
+h)</span> ni <span class="math inline">f(x_0)</span> con exactitud, sino
+valores perturbados <span class="math inline">\hat{f}(x_0 + h) = f(x_0 +
+h) + e_1</span> y <span class="math inline">\hat{f}(x_0) = f(x_0) +
+e_2</span> con <span class="math inline">|e_1|, |e_2| \le
+\epsilon</span>. Al restar dos cantidades casi iguales cuando <span
+class="math inline">h \ll 1</span>, los dígitos significativos
+principales se anulan (cancelación catastrófica) y el error residual se
+divide por el factor pequeño <span class="math inline">h</span>:</p>
+<p><span class="math display">\left| \frac{\hat{f}(x_0 + h) -
+\hat{f}(x_0)}{h} - \frac{f(x_0 + h) - f(x_0)}{h} \right| = \frac{|e_1 -
+e_2|}{h} \le \frac{2\epsilon}{h}</span></p>
+<p>Este término crece inversamente con <span
+class="math inline">h</span>: al hacer <span class="math inline">h \to
+0</span>, el error de redondeo explota hacia infinito.</p>
+<p><strong>3. Minimización de la cota del error total:</strong></p>
+<p>Sumando ambas contribuciones, el error computacional total queda
+acotado por la función <span class="math inline">\Phi(h)</span>:</p>
+<p><span class="math display">E_{\text{total}}(h) \le \Phi(h) =
+\frac{M}{2}h + \frac{2\epsilon}{h}</span></p>
+<p>Para hallar el paso óptimo <span class="math inline">h^*</span> que
+minimiza <span class="math inline">\Phi(h)</span>, derivamos respecto a
+<span class="math inline">h</span> e igualamos a cero:</p>
+<p><span class="math display">\Phi&#39;(h) = \frac{M}{2} -
+\frac{2\epsilon}{h^2} = 0 \implies (h^*)^2 = \frac{4\epsilon}{M}
+\implies h^* = 2\sqrt{\frac{\epsilon}{M}}</span></p>
+<p>Dado que <span class="math inline">\Phi&#39;&#39;(h^*) =
+\frac{4\epsilon}{(h^*)^3} &gt; 0</span>, el punto crítico es un mínimo
+global estricto. Cuando <span class="math inline">M \approx 1</span> y
+<span class="math inline">\epsilon \approx
+\epsilon_{\text{mach}}</span>, el paso óptimo escala como <span
+class="math inline">h^* \approx \sqrt{\epsilon_{\text{mach}}}</span>,
+equilibrando ambos errores y alcanzando una exactitud máxima de orden
+<span class="math inline">O(\sqrt{\epsilon_{\text{mach}}})</span> (la
+mitad de los dígitos significativos disponibles en la máquina).</p>
+<figure class="article-figure">
+<img src="/images/notes/CALCULO 1-1 Teoría de Errores y Estabilidad Numérica - Error de Diferenciación Numérica.webp" alt="Error de Diferenciación Numérica" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Error de Diferenciación Numérica
+</figcaption>
+</figure>
+<h2  id="ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</h2>
+<h3 
+id="condicionamiento-funcional-y-pérdida-de-dígitos-significativos">6.1.
+Condicionamiento Funcional y Pérdida de Dígitos Significativos</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Condicionamiento Funcional y
+Pérdida de Dígitos Significativos</span>
+  </div>
+  <div class="callout-content">
+<p>Calcule analíticamente el número de condición relativo <span
+class="math inline">\kappa(x)</span> de la función <span
+class="math inline">f(x) = \ln(x)</span> en vecindades de <span
+class="math inline">x = 1</span> (contrastándolo con el problema inverso
+de hallar la raíz <span class="math inline">\ln(x^*) = 0</span>) y de la
+operación de sustracción <span class="math inline">g(x_1, x_2) = x_1 -
+x_2</span> cuando <span class="math inline">x_1 \approx x_2</span>.
+Determine cuántos dígitos decimales significativos se pierden ante
+perturbaciones relativas de entrada de orden <span
+class="math inline">\varepsilon_{\text{in}} = 10^{-8}</span> cuando
+<span class="math inline">|x - 1| = 10^{-6}</span> o <span
+class="math inline">|x_1 - x_2| = 10^{-6}</span> con <span
+class="math inline">x_1, x_2 \approx 1</span>.</p>
+  </div>
+</div>
+<p>El objetivo de este ejercicio es demostrar cómo operaciones
+aparentemente elementales pueden volverse severamente mal condicionadas
+en regiones específicas de su dominio, sin que exista defecto alguno en
+el algoritmo utilizado. Analizaremos la sensibilidad intrínseca de ambas
+funciones y aplicaremos la regla fundamental de exactitud para
+cuantificar la destrucción de cifras significativas en datos
+experimentales de alta precisión.</p>
+<p><strong>1. Cálculo del número de condición relativo de <span
+class="math inline">f(x) = \ln(x)</span> cerca de <span
+class="math inline">x = 1</span>:</strong></p>
+<p>Aplicamos la definición del número de condición relativo utilizando
+<span class="math inline">f&#39;(x) = \frac{1}{x}</span> para <span
+class="math inline">x &gt; 0</span> y <span class="math inline">x \neq
+1</span>:</p>
+<p><span class="math display">\kappa_{\ln}(x) = \frac{|x \cdot
+f&#39;(x)|}{|f(x)|} = \frac{\left|x \cdot \frac{1}{x}\right|}{|\ln(x)|}
+= \frac{1}{|\ln(x)|}</span></p>
+<p>Al acercarnos a <span class="math inline">x = 1</span>, hacemos <span
+class="math inline">x = 1 + \delta</span> con <span
+class="math inline">|\delta| \ll 1</span> y sustituimos el desarrollo de
+Taylor <span class="math inline">\ln(1 + \delta) = \delta -
+\frac{\delta^2}{2} + O(\delta^3) \approx \delta</span>:</p>
+<p><span class="math display">\kappa_{\ln}(1 + \delta) \approx
+\frac{1}{|\delta|}</span></p>
+<p>Cuando <span class="math inline">x \to 1</span>, <span
+class="math inline">\kappa_{\ln}(x) \to +\infty</span>, lo que demuestra
+que evaluar relativamente <span class="math inline">\ln(x)</span> cerca
+de <span class="math inline">x = 1</span> es un problema mal
+condicionado porque el denominador funcional <span
+class="math inline">\ln(1) = 0</span> amplifica cualquier perturbación
+relativa en <span class="math inline">x</span>. Por el contrario, para
+el problema inverso de encontrar la raíz <span class="math inline">x^* =
+1</span> donde <span class="math inline">\ln(x^*) = 0</span>, el número
+de condición absoluto es <span class="math inline">\kappa_{\text{abs}} =
+\frac{1}{|f&#39;(1)|} = \frac{1}{1} = 1</span>, indicando que hallar la
+raíz es un problema perfectamente bien condicionado.</p>
+<p><strong>2. Cálculo del número de condición relativo de la resta <span
+class="math inline">g(x_1, x_2) = x_1 - x_2</span>:</strong></p>
+<p>Consideremos perturbaciones relativas <span
+class="math inline">\delta_1 = \frac{\Delta x_1}{x_1}</span> y <span
+class="math inline">\delta_2 = \frac{\Delta x_2}{x_2}</span> en los
+operandos con <span class="math inline">|\delta_1|, |\delta_2| \le
+\varepsilon_{\text{in}}</span> y <span class="math inline">x_1 \neq
+x_2</span>. Acotamos el error relativo en la salida <span
+class="math inline">y = x_1 - x_2</span> mediante la desigualdad
+triangular:</p>
+<p><span class="math display">\frac{|\Delta y|}{|y|} = \frac{|(x_1 +
+\Delta x_1) - (x_2 + \Delta x_2) - (x_1 - x_2)|}{|x_1 - x_2|} =
+\frac{|x_1 \delta_1 - x_2 \delta_2|}{|x_1 - x_2|} \le \frac{|x_1| +
+|x_2|}{|x_1 - x_2|} \max(|\delta_1|, |\delta_2|)</span></p>
+<p>De esta cota óptima identificamos el número de condición relativo de
+la sustracción escalar:</p>
+<p><span class="math display">\kappa_{\text{resta}}(x_1, x_2) =
+\frac{|x_1| + |x_2|}{|x_1 - x_2|}</span></p>
+<p>Cuando <span class="math inline">x_1 \approx x_2</span> con igual
+signo, el denominador <span class="math inline">|x_1 - x_2|</span>
+tiende a cero mientras el numerador permanece cercano a <span
+class="math inline">2|x_1|</span>, provocando que <span
+class="math inline">\kappa_{\text{resta}}(x_1, x_2) \gg 1</span>
+(fenómeno de cancelación catastrófica).</p>
+<p><strong>3. Cuantificación de la pérdida de dígitos significativos
+ante <span class="math inline">\varepsilon_{\text{in}} =
+10^{-8}</span>:</strong></p>
+<p>Para <span class="math inline">x = 1 + 10^{-6}</span> en <span
+class="math inline">f(x) = \ln(x)</span> (o equivalentemente <span
+class="math inline">x_1 = 1 + 10^{-6}</span> y <span
+class="math inline">x_2 = 1</span> en la resta, donde <span
+class="math inline">\kappa_{\text{resta}} = \frac{2 + 10^{-6}}{10^{-6}}
+\approx 2 \times 10^6</span>), el orden del número de condición es <span
+class="math inline">\kappa \approx 10^6</span>. Aplicando la regla
+general de exactitud:</p>
+<p><span class="math display">E_{\text{rel, fwd}} \approx \kappa \times
+\varepsilon_{\text{in}} \approx 10^6 \times 10^{-8} = 10^{-2}</span></p>
+<p>El número de dígitos decimales significativos destruidos es:</p>
+<p><span class="math display">\Delta p \approx \log_{10}(\kappa) \approx
+\log_{10}(10^6) = 6 \text{ dígitos perdidos}</span></p>
+<p>En consecuencia, aunque los datos iniciales posean <span
+class="math inline">8</span> dígitos significativos confiables, el
+resultado final conserva únicamente <span class="math inline">8 - 6 =
+2</span> dígitos significativos correctos. Si la proximidad alcanza
+<span class="math inline">|x - 1| \le 10^{-8}</span>, entonces <span
+class="math inline">\kappa \ge 10^8</span> y se pierde el <span
+class="math inline">100\%</span> de la información significativa.</p>
+<h3 
+id="equilibrio-entre-truncamiento-y-redondeo-en-derivación-numérica">6.2.
+Equilibrio entre Truncamiento y Redondeo en Derivación Numérica</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Equilibrio entre Truncamiento
+y Redondeo en Derivación Numérica</span>
+  </div>
+  <div class="callout-content">
+<p>Trace teórica y numéricamente las cotas de error de truncamiento,
+error de redondeo y error total al aproximar <span
+class="math inline">f&#39;(x_0)</span> mediante la fórmula de
+diferencias hacia adelante <span class="math inline">D_+(h) =
+\frac{f(x_0 + h) - f(x_0)}{h}</span> para <span class="math inline">f(x)
+= e^x</span> en <span class="math inline">x_0 = 0</span> utilizando
+aritmética IEEE 754 de doble precisión (<span class="math inline">\mu =
+2^{-53} \approx 1.11 \times 10^{-16}</span>), evaluando los pasos <span
+class="math inline">h \in \{10^{-1}, 10^{-4}, 10^{-8},
+10^{-15}\}</span>. Demuestre analíticamente el paso óptimo <span
+class="math inline">h^* \approx \sqrt{\epsilon_{\text{mach}}}</span>
+donde ambas contribuciones se equilibran.</p>
+  </div>
+</div>
+<p>En este caso de estudio contrastamos el comportamiento asintótico
+opuesto del error de discretización y del error por precisión finita. Al
+evaluar la cota teórica <span class="math inline">E_{\text{cota}}(h) =
+\frac{M}{2}h + \frac{2\mu}{h}</span> sobre cuatro órdenes de magnitud
+distintos del paso <span class="math inline">h</span>, visualizamos por
+qué reducir <span class="math inline">h</span> indiscriminadamente
+degrada la exactitud en lugar de mejorarla.</p>
+<p><strong>1. Determinación de los parámetros del modelo de
+error:</strong></p>
+<p>Para <span class="math inline">f(x) = e^x</span> en <span
+class="math inline">x_0 = 0</span>, el valor exacto de la derivada es
+<span class="math inline">f&#39;(0) = e^0 = 1</span>, y la segunda
+derivada satisface <span class="math inline">f&#39;&#39;(x) = e^x
+\approx 1</span> en vecindades cercanas a cero, por lo que fijamos <span
+class="math inline">M = 1</span>. En doble precisión IEEE 754 con
+redondeo al más cercano, la unidad de redondeo es <span
+class="math inline">\mu = \frac{1}{2} \cdot 2^{1-53} = 2^{-53} \approx
+1.11 \times 10^{-16}</span>, de modo que el término de cota de
+truncamiento es <span class="math inline">E_{\text{trunc}}(h) =
+0.5\,h</span> y el término de cota de redondeo es <span
+class="math inline">E_{\text{red}}(h) = \frac{2\mu}{h} \approx
+\frac{2.22 \times 10^{-16}}{h}</span>.</p>
+<p><strong>2. Traza analítica para los valores de paso <span
+class="math inline">h</span> solicitados:</strong></p>
+<p>Evaluamos ambas cotas y su suma para cada paso:</p>
+<ul>
+<li><p><strong>Para <span class="math inline">h =
+10^{-1}</span>:</strong> El error de truncamiento es <span
+class="math inline">0.5 \times 10^{-1} = 5.00 \times 10^{-2}</span> y el
+de redondeo es <span class="math inline">2.22 \times 10^{-15}</span>. El
+error total acotado es <span class="math inline">5.00 \times
+10^{-2}</span>, dominado íntegramente por la discretización gruesa
+(apenas <span class="math inline">1</span> dígito decimal
+correcto).</p></li>
+<li><p><strong>Para <span class="math inline">h =
+10^{-4}</span>:</strong> El error de truncamiento desciende a <span
+class="math inline">0.5 \times 10^{-4} = 5.00 \times 10^{-5}</span> y el
+de redondeo sube a <span class="math inline">2.22 \times
+10^{-12}</span>. El error total acotado es <span
+class="math inline">5.00 \times 10^{-5}</span>, aún gobernado por el
+truncamiento (alrededor de <span class="math inline">4</span> dígitos
+correctos).</p></li>
+<li><p><strong>Para <span class="math inline">h =
+10^{-8}</span>:</strong> El error de truncamiento cae a <span
+class="math inline">0.5 \times 10^{-8} = 5.00 \times 10^{-9}</span>,
+mientras que el error de redondeo asciende al mismo orden: <span
+class="math inline">2.22 \times 10^{-8}</span>. El error total acotado
+alcanza su mínimo de <span class="math inline">2.72 \times
+10^{-8}</span>, preservando cerca de <span class="math inline">8</span>
+dígitos decimales significativos exactos.</p></li>
+<li><p><strong>Para <span class="math inline">h =
+10^{-15}</span>:</strong> El error de truncamiento es despreciable
+(<span class="math inline">5.00 \times 10^{-16}</span>), pero la
+cancelación en <span class="math inline">e^{10^{-15}} - 1</span>
+dividida por <span class="math inline">10^{-15}</span> dispara la cota
+de redondeo hasta <span class="math inline">\frac{2.22 \times
+10^{-16}}{10^{-15}} = 2.22 \times 10^{-1}</span> (<span
+class="math inline">22.2\%</span> de error relativo), destruyendo casi
+toda la exactitud del cálculo.</p></li>
+</ul>
+<p><strong>3. Demostración analítica del punto de equilibrio <span
+class="math inline">h^*</span>:</strong></p>
+<p>Buscamos el valor <span class="math inline">h &gt; 0</span> donde
+ambas fuentes de error se compensan minimizando <span
+class="math inline">\Phi(h) = \frac{M}{2}h + \frac{2\mu}{h}</span>.
+Igualando la primera derivada de <span
+class="math inline">\Phi(h)</span> a cero:</p>
+<p><span class="math display">\frac{d\Phi}{dh} = \frac{M}{2} -
+\frac{2\mu}{h^2} = 0 \iff \frac{M}{2}h = \frac{2\mu}{h}</span></p>
+<p>Observamos que en el mínimo ambas contribuciones son exactamente
+iguales entre sí (<span class="math inline">E_{\text{trunc}}(h^*) =
+E_{\text{red}}(h^*)</span>). Despejando <span
+class="math inline">h^*</span>:</p>
+<p><span class="math display">(h^*)^2 = \frac{4\mu}{M} \implies h^* =
+2\sqrt{\frac{\mu}{M}}</span></p>
+<p>Para constantes suaves de orden unitario (<span class="math inline">M
+\approx 1</span>) y identificando <span class="math inline">\mu</span>
+con la precisión de máquina <span
+class="math inline">\epsilon_{\text{mach}}</span>, concluimos que <span
+class="math inline">h^* \approx \sqrt{\epsilon_{\text{mach}}}</span>. En
+doble precisión (<span class="math inline">\epsilon_{\text{mach}}
+\approx 1.11 \times 10^{-16}</span>), esto predice <span
+class="math inline">h^* \approx 1.05 \times 10^{-8}</span>, confirmando
+los resultados obtenidos en la traza anterior.</p>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 20%" />
+<col style="width: 19%" />
+<col style="width: 12%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th>Paso <span class="math inline">h</span></th>
+<th>Cota Truncamiento (<span
+class="math inline">\frac{M}{2}h</span>)</th>
+<th>Cota Redondeo (<span class="math inline">\frac{2\mu}{h}</span>)</th>
+<th>Cota Error Total</th>
+<th>Régimen Dominante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">10^{-1}</span></td>
+<td><span class="math inline">5.00 \times 10^{-2}</span></td>
+<td><span class="math inline">2.22 \times 10^{-15}</span></td>
+<td><span class="math inline">5.00 \times 10^{-2}</span></td>
+<td>Truncamiento (paso excesivamente grande)</td>
+</tr>
+<tr>
+<td><span class="math inline">10^{-4}</span></td>
+<td><span class="math inline">5.00 \times 10^{-5}</span></td>
+<td><span class="math inline">2.22 \times 10^{-12}</span></td>
+<td><span class="math inline">5.00 \times 10^{-5}</span></td>
+<td>Truncamiento</td>
+</tr>
+<tr>
+<td><span class="math inline">10^{-8}</span></td>
+<td><span class="math inline">5.00 \times 10^{-9}</span></td>
+<td><span class="math inline">2.22 \times 10^{-8}</span></td>
+<td><span class="math inline">2.72 \times 10^{-8}</span></td>
+<td><strong>Equilibrio óptimo</strong> (<span class="math inline">h^*
+\approx \sqrt{\epsilon_{\text{mach}}}</span>)</td>
+</tr>
+<tr>
+<td><span class="math inline">10^{-15}</span></td>
+<td><span class="math inline">5.00 \times 10^{-16}</span></td>
+<td><span class="math inline">2.22 \times 10^{-1}</span></td>
+<td><span class="math inline">2.22 \times 10^{-1}</span></td>
+<td>Redondeo / Cancelación catastrófica</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><strong>Burden, Hernández L., Faires, J. D.</strong> <em>Análisis
+numérico</em> (10.ª ed.). Cengage Learning.</li>
+<li><strong>De Boor, C.</strong> <em>A Practical Guide to Splines</em>.
+Springer-Verlag.</li>
+<li><strong>Hildebrand, F. B.</strong> <em>Introduction to Numerical
+Analysis</em>. Dover Publications.</li>
+<li><strong>Powell, M. J. D.</strong> <em>Approximation Theory and
+Methods</em>. Cambridge University Press.</li>
+<li><strong>Schultz, M. H.</strong> <em>Spline Analysis</em>.
+Prentice-Hall.</li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>
