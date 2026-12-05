@@ -139,7 +139,7 @@ En este paso se palpa el pulso, se mide el tiempo de llenado capilar, se percibe
 
 ## 2.5. Fase D: Déficit Neurológico
 
-La falta de oxígeno o la caída de la presión de [[PA 0-1 Glosario de Términos#Perfusión|perfusión]] cerebral alteran rápidamente el estado de conciencia. Para cuantificar el compromiso neurológico se utiliza una evaluación estandarizada de respuesta.
+La falta de oxígeno o la caída de la presión de perfusión cerebral alteran rápidamente el estado de conciencia. Para cuantificar el compromiso neurológico se utiliza una evaluación estandarizada de respuesta.
 
 > [!QUOTE] **Definición 5:** Escala Simplificada de Respuesta Neurológica (AVDI)
 > La **escala AVDI** es un instrumento rápido de valoración neurológica primaria que clasifica el nivel de conciencia del paciente en cuatro categorías decrecientes según el estímulo necesario para obtener una respuesta: **A** (Alerta), **V** (Verbal), **D** (Dolor) e **I** (Inconsciente).
@@ -180,7 +180,7 @@ Durante esta exploración sistemática se buscan:
 
 - **Dolor a la palpación:** Puntos de sensibilidad localizada, como la compresión suave sobre ambas crestas ilíacas para descartar inestabilidad pélvica.
 
-Si el paciente permanece estable tras superar el XABCDE, este constituye el momento idóneo para medir y registrar sus signos [[PA 0-1 Glosario de Términos#Valores Basales|vitales basales]] (pulso, presión arterial, frecuencia respiratoria, temperatura, llenado capilar y respuesta pupilar) como referencia comparativa.
+Si el paciente permanece estable tras superar el XABCDE, este constituye el momento idóneo para medir y registrar sus signos vitales basales (pulso, presión arterial, frecuencia respiratoria, temperatura, llenado capilar y respuesta pupilar) como referencia comparativa.
 
 ## 3.2. Anamnesis Estructurada mediante la Herramienta SAMPLE / AMPLIA
 
@@ -225,6 +225,5 @@ Como primer eslabón de la cadena de supervivencia, la precisión de esta evalua
 ---
 
 > [!RESOURCES] REFERENCIAS
-> 1. **Chaparro, J. (C.B 814)**. *Evaluación del Lesionado: Protocolo XABCDE para Primeros Auxilios*. Cuerpo de Bomberos Voluntarios Universitarios — Universidad Central de Venezuela (UCV), Cuartel Central Sgto. 1.º (F) Abog. Gabriel Hernández, Caracas.
-> 
-> 2. **National Association of Emergency Medical Technicians (NAEMT)**. (2023). *PHTLS: Prehospital Trauma Life Support* (10.ª ed.). Jones & Bartlett Learning.
+> - **Chaparro, J. (C.B 814)**. *Evaluación del Lesionado: Protocolo XABCDE para Primeros Auxilios*. Cuerpo de Bomberos Voluntarios Universitarios — Universidad Central de Venezuela (UCV), Cuartel Central Sgto. 1.º (F) Abog. Gabriel Hernández, Caracas.
+> - **National Association of Emergency Medical Technicians (NAEMT)**. (2023). *PHTLS: Prehospital Trauma Life Support* (10.ª ed.). Jones & Bartlett Learning.

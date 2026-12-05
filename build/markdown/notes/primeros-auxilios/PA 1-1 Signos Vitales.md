@@ -35,16 +35,9 @@ Por ejemplo, un adulto joven puede decir sentir un dolor de cabeza intenso y sen
 No todos los signos físicos poseen la misma urgencia diagnóstica. Una inflamación local en un tobillo es un signo objetivo, pero no compromete la supervivencia inmediata. Se requiere aislar un conjunto específico de mediciones que reflejen de manera directa el funcionamiento de los sistemas encargados de mantener la vida minuto a minuto.
 
 > [!QUOTE] **Definición 2:** Signos Vitales
-> Los **signos vitales** son los parámetros fisiológicos cuantificables que reflejan el estado funcional básico del organismo, regulados de forma continua por el sistema nervioso y el [[PA 0-1 Glosario de Términos#Sistema Endocrino|sistema endocrino]] para sostener la [[PA 0-1 Glosario de Términos#Homeostasis|homeostasis]].
+> Los **signos vitales** son los parámetros fisiológicos cuantificables que reflejan el estado funcional básico del organismo, regulados de forma continua por el sistema nervioso y el sistema endocrino para sostener la homeostasis.
 
-Estos indicadores actúan como un tablero de control biológico: el sistema nervioso ejecuta ajustes rápidos en cuestión de segundos (por ejemplo, acelerando el corazón ante un susto), mientras que el [[PA 0-1 Glosario de Términos#Sistema Endocrino|sistema endocrino]] modula respuestas hormonales sostenidas (como la liberación de adrenalina o la regulación metabólica). No obstante, sus valores de referencia no son constantes rígidas; se ven modificados de forma natural por la edad, el nivel de actividad física reciente, el estrés emocional y la presencia de enfermedades previas.
-
-> [!EXAMPLE] **Ejemplo 1:** Variabilidad fisiológica de los [[PA 0-1 Glosario de Términos#Valores Basales|valores basales]]
-> Un atleta en reposo absoluto presenta una frecuencia cardíaca de $58\text{ lpm}$, mientras que una persona que acaba de subir tres pisos por las escaleras registra $108\text{ lpm}$ sin presentar [[PA 0-1 Glosario de Términos#Patología|patología]] alguna.
-> 
-> - En el atleta, el entrenamiento cardiovascular crónico aumenta el volumen bombeado en cada latido, lo que permite mantener el suministro sanguíneo con menor frecuencia sin que ello represente una falla cardíaca.
-> 
-> - En la persona tras el esfuerzo físico, la demanda muscular de oxígeno activa el [[PA 0-1 Glosario de Términos#Sistema Nervioso Simpático|sistema nervioso simpático]] y eleva transitoriamente el ritmo cardíaco, retornando al rango [[PA 0-1 Glosario de Términos#Valores Basales|basal]] tras unos minutos de reposo.
+Estos indicadores actúan como un tablero de control biológico: el sistema nervioso ejecuta ajustes rápidos en cuestión de segundos (por ejemplo, acelerando el corazón ante un susto), mientras que el sistema endocrino modula respuestas hormonales sostenidas (como la liberación de adrenalina o la regulación metabólica). No obstante, sus valores de referencia no son constantes rígidas; se ven modificados de forma natural por la edad, el nivel de actividad física reciente, el estrés emocional y la presencia de enfermedades previas.
 
 # 2. Signos Vitales Primarios
 
@@ -79,7 +72,7 @@ Palpar el pulso en una sola ubicación resulta insuficiente ante traumatismos o 
 
 - **Pulso tibial posterior y pulso pedio:** Localizados detrás del maléolo interno del tobillo y en el dorso del pie, respectivamente; confirman que la circulación alcanza la periferia más alejada del corazón.
 
-> [!EXAMPLE] **Ejemplo 2:** Valoración secuencial de pulsos en un paciente politraumatizado
+> [!EXAMPLE] **Ejemplo 1:** Valoración secuencial de pulsos en un paciente politraumatizado
 > Tras una colisión vehicular, una víctima inconsciente presenta ausencia de pulso radial en la muñeca, pero al palpar la arteria carótida se detectan $124\text{ lpm}$ débiles durante $60\text{ s}$.
 > 
 > - La ausencia de pulso radial no indica paro cardíaco inmediato; señala que la perfusión periférica está severamente comprometida o bloqueada localmente.
@@ -88,10 +81,11 @@ Palpar el pulso en una sola ubicación resulta insuficiente ante traumatismos o 
 
 ## 2.2. Presión Arterial
 
-Confirmar la presencia del pulso demuestra que existe flujo sanguíneo, pero no cuantifica la tensión mecánica real con la que la sangre empuja las paredes vasculares. Si la presión dentro de las arterias y venas cae por debajo de un umbral crítico, la sangre no logra vencer la gravedad ni penetrar los [[PA 0-1 Glosario de Términos#Lecho Capilar|lechos capilares]] de órganos vitales; por el contrario, una presión excesiva amenaza con romper vasos delicados.
+Confirmar la presencia del pulso demuestra que existe flujo sanguíneo, pero no cuantifica la tensión mecánica real con la que la sangre empuja las paredes vasculares. Si la presión dentro de las arterias y venas cae por debajo de un umbral crítico, la sangre no logra vencer la gravedad ni penetrar los lechos capilares de órganos vitales; por el contrario, una presión excesiva amenaza con romper vasos delicados.
 
 > [!QUOTE] **Definición 4:** Presión Arterial
-> La **presión arterial** es la [[PA 0-1 Glosario de Términos#Fuerza Hidrostática|fuerza hidrostática]] que ejerce la sangre circulante contra las paredes internas de las arterias, determinada por la fuerza de contracción del corazón y la resistencia que ofrecen los vasos sanguíneos; en adultos, los valores normales son $100\text{--}120\text{ mmHg}$ para la presión sistólica y $60\text{--}80\text{ mmHg}$ para la presión diastólica.
+> 
+> La **presión arterial** es la fuerza hidrostática que ejerce la sangre circulante contra las paredes internas de las arterias, determinada por la fuerza de contracción del corazón y la resistencia que ofrecen los vasos sanguíneos; en adultos, los valores normales son $100\text{--}120\text{ mmHg}$ para la presión sistólica y $60\text{--}80\text{ mmHg}$ para la presión diastólica.
 
 Este parámetro se registra siempre mediante dos cifras separadas, esto ya que el ciclo cardíaco alterna dos fases mecánicas distintas:
 
@@ -99,9 +93,9 @@ Este parámetro se registra siempre mediante dos cifras separadas, esto ya que e
 
 - **La Presión Diastólica:** Es el número inferior que mide la presión residual que mantienen las paredes arteriales mientras el corazón se relaja y se llena nuevamente. 
 
-Para medirlas de forma no invasiva se emplea un esfigmomanómetro (tensiómetro) junto con un estetoscopio colocado sobre la [[PA 0-1 Glosario de Términos#Arteria Braquial|arteria braquial]], identificando los ruidos arteriales al desinflar el manguito.
+Para medirlas de forma no invasiva se emplea un esfigmomanómetro (tensiómetro) junto con un estetoscopio colocado sobre la arteria braquial, identificando los ruidos arteriales al desinflar el manguito.
 
-> [!EXAMPLE] **Ejemplo 3:** Interpretación de registros tensionales en adultos
+> [!EXAMPLE] **Ejemplo 2:** Interpretación de registros tensionales en adultos
 > Durante un control de primeros auxilios se evalúan dos pacientes: el Paciente A registra $114/74\text{ mmHg}$ y el Paciente B registra $86/54\text{ mmHg}$ tras una hemorragia moderada.
 > 
 > En el Paciente A, la presión sistólica ($114\text{ mmHg}$) se ubica dentro del intervalo $100\text{--}120\text{ mmHg}$ y la diastólica ($74\text{ mmHg}$) dentro de $60\text{--}80\text{ mmHg}$, indicando un equilibrio adecuado entre bombeo cardíaco y resistencia vascular.
@@ -233,8 +227,8 @@ La siguiente tabla resume el propósito fisiológico, los criterios de normalida
 ---
 
 > [!RESOURCES] REFERENCIAS
-> 1. **World Health Organization (WHO)**. (2013). *Pocket Book of Hospital Care for Children: Guidelines for the Management of Common Illnesses with Limited Resources*. World Health Organization. [WHO Guidelines](https://www.who.int/publications/i/item/9789241548372)
-> 2. **American Heart Association (AHA)**. (2020). *Advanced Cardiovascular Life Support (ACLS) Provider Manual*. AHA. [AHA Guidelines](https://cpr.heart.org/)
-> 3. **National Institutes of Health (NIH)**. (2023). *StatPearls: Physiology, Vital Signs*. StatPearls Publishing. [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK534240/)
-> 4. **Emergency Nurses Association (ENA)**. (2017). *Emergency Nursing Core Curriculum* (7.ª ed.). Elsevier. [ENA Publications](https://www.ena.org/)
-> 5. **Mayo Clinic**. (2022). *Vital Signs: Understand Your Body's Baselines*. Mayo Clinic Patient Care and Health Information. [Mayo Clinic Reference](https://www.mayoclinic.org/)
+> - **World Health Organization (WHO)**. (2013). *Pocket Book of Hospital Care for Children: Guidelines for the Management of Common Illnesses with Limited Resources*. World Health Organization. [WHO Guidelines](https://www.who.int/publications/i/item/9789241548372)
+> - **American Heart Association (AHA)**. (2020). *Advanced Cardiovascular Life Support (ACLS) Provider Manual*. AHA. [AHA Guidelines](https://cpr.heart.org/)
+> - **National Institutes of Health (NIH)**. (2023). *StatPearls: Physiology, Vital Signs*. StatPearls Publishing. [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK534240/)
+> - **Emergency Nurses Association (ENA)**. (2017). *Emergency Nursing Core Curriculum* (7.ª ed.). Elsevier. [ENA Publications](https://www.ena.org/)
+> - **Mayo Clinic**. (2022). *Vital Signs: Understand Your Body's Baselines*. Mayo Clinic Patient Care and Health Information. [Mayo Clinic Reference](https://www.mayoclinic.org/)
