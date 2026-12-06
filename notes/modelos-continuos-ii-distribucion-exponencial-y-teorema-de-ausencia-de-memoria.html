@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos Continuos II - Distribución Exponencial y Teorema de Ausencia de Memoria | Druxorey</title>
+  <meta name="description" content="La distribución Exponencial modela el tiempo continuo de espera entre eventos independientes que ocurren a una tasa promedio constante dentro de un proceso de Poisson. Caracterizada por una asimetría positiva y una tasa de riesgo invariable, esta variable aleatoria continua cumple el teorema de ausencia de memoria, garantizando que el historial operativo pasado no altera la probabilidad de supervivencia futura de los componentes.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#distribución-exponencial">1. Distribución Exponencial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#formulación-paramétrica-y-relación-entre-tasa-y-media">1.1.
+Formulación Paramétrica y Relación entre Tasa y Media</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-fda">1.2. Deducción de la FDA</a></li>
+<li class="toc-item"><a class="toc-link" href="#momentos-de-la-distribución-exponencial">2. Momentos de la
+Distribución Exponencial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática">2.1. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza">2.2. Deducción de la Varianza</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#cálculo-de-la-mediana-y-contrastación-de-asimetría-positiva">2.3.
+Cálculo de la Mediana y Contrastación de Asimetría Positiva</a></li>
+<li class="toc-item"><a class="toc-link" href="#teorema-de-ausencia-de-memoria">3. Teorema de Ausencia de
+Memoria</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostración-analítica-en-el-paradigma-continuo">3.1.
+Demostración Analítica en el Paradigma Continuo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#tasa-de-riesgo-constante">3.2. Tasa de Riesgo Constante</a></li>
+<li class="toc-item"><a class="toc-link" href="#síntesis-comparativa">4. Síntesis Comparativa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#asunción-exponencial-frente-al-desgaste-físico-real">4.2.
+Asunción Exponencial frente al Desgaste Físico Real</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#tiempo-de-despacho-en-una-caseta-de-peaje">5.1. Tiempo de
+Despacho en una Caseta de Peaje</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#control-de-intervalos-en-una-central-telefónica-de-emergencias">5.2.
+Control de Intervalos en una Central Telefónica de Emergencias</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Probabilidad y Estadistica</div>
+          <h1 class="article-title">Modelos Continuos II - Distribución Exponencial y Teorema de Ausencia de Memoria</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 5.2</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>distribución Exponencial</strong> modela el tiempo
+continuo de espera entre eventos independientes que ocurren a una tasa
+promedio constante dentro de un proceso de Poisson. Caracterizada por
+una <strong>asimetría positiva</strong> y una <strong>tasa de
+riesgo</strong> invariable, esta variable aleatoria continua cumple
+el <strong>teorema de ausencia de memoria</strong>, garantizando que el
+historial operativo pasado no altera la probabilidad de supervivencia
+futura de los componentes.</p>
+  </div>
+</div>
+<p>En numerosos fenómenos físicos y operativos de la vida cotidiana, la
+magnitud de interés consiste en medir con precisión el tiempo continuo
+de espera que transcurre hasta presenciar el próximo suceso: cuánto
+tiempo permanece encendida una bombilla antes de fundirse, cuántos
+minutos pasan entre la llegada de dos clientes consecutivos a una
+taquilla bancaria o cuál es el intervalo de silencio entre dos llamadas
+en una central telefónica de emergencias.</p>
+<p>Cuando se intenta describir este tipo de cronometrajes mediante
+distribuciones acotadas entre un mínimo y un máximo rígidos, surge una
+limitación inmediata: en un proceso continuo gobernado por el azar, el
+tiempo de espera no posee una barrera superior finita (<span
+class="math inline">\mathbb{R}_X = [0, \infty)</span>) y, además, las
+esperas breves suelen ser mucho más frecuentes que las esperas
+extraordinariamente prolongadas. Para resolver este problema es
+necesario construir un modelo continuo no acotado superiormente cuya
+densidad decaiga de forma natural a partir del instante inicial en
+función de la frecuencia con la que ocurren los eventos.</p>
+<h2  id="distribución-exponencial">1. Distribución Exponencial</h2>
+<p>Cuando los sucesos ocurren de manera independiente y homogénea en el
+tiempo a una tasa unitaria promedio <span class="math inline">\lambda
+&gt; 0</span>, la <a href="#1-variable-aleatoria">variable aleatoria
+continua</a> <span class="math inline">X</span> que mide el tiempo
+transcurrido desde un instante de referencia hasta la primera ocurrencia
+sigue una distribución Exponencial. Este modelo constituye la
+contraparte continua de la <a
+href="#2-distribucion-geometrica">distribución Geométrica</a> y
+representa el caso base de esperar por un único evento (<span
+class="math inline">k = 1</span>) dentro de un <a
+href="#3-distribucion-de-poisson-y-proceso-de-poisson-discreto">proceso
+de Poisson</a>.</p>
+<h3  id="formulación-paramétrica-y-relación-entre-tasa-y-media">1.1.
+Formulación Paramétrica y Relación entre Tasa y Media</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 1:</strong> Distribución
+Exponencial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una variable aleatoria
+continua. Se dice que <span class="math inline">X</span> sigue una
+<strong>distribución Exponencial</strong> con parámetro de tasa <span
+class="math inline">\lambda &gt; 0</span>, denotada como <span
+class="math inline">X \sim \mathrm{Exp}(\lambda)</span> o <span
+class="math inline">X \sim \mathrm{Exponencial}(\lambda)</span>, si
+modela el tiempo continuo de espera hasta la ocurrencia de un evento
+bajo una tasa constante.</p>
+<ul>
+<li><strong>Parámetro y recorrido:</strong> <span
+class="math inline">\lambda \in \mathbb{R}^+</span> (<span
+class="math inline">\lambda &gt; 0</span>), y recorrido infinito sobre
+el semieje real no negativo:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = [0, \infty)</span></p>
+<ul>
+<li><strong>Función de Densidad de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">f(x) = \begin{cases} \lambda e^{-\lambda
+x} &amp; \text{si } x \ge 0 \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; 0 \\ 1 - e^{-\lambda x} &amp; \text{si } x \ge
+0 \end{cases}</span></p>
+  </div>
+</div>
+<p>Imaginemos una bombilla incandescente sometida a una red eléctrica
+donde las fluctuaciones de voltaje ocurren de forma aleatoria a un ritmo
+promedio constante <span class="math inline">\lambda</span>. En este
+componente ideal, el filamento no sufre fatiga ni adelgazamiento
+progresivo por las horas acumuladas de encendido; su probabilidad de
+fundirse en el instante siguiente depende únicamente de la intensidad
+constante con la que se presentan los picos de tensión. La altura
+inicial de la curva en <span class="math inline">x = 0</span> es igual a
+<span class="math inline">\lambda</span> y, a medida que el reloj
+avanza, la densidad <span class="math inline">f(x) = \lambda e^{-\lambda
+x}</span> experimenta un decaimiento monótono cóncavo hacia arriba
+(convexo), pues <span class="math inline">f&#39;(x) = -\lambda^2
+e^{-\lambda x} &lt; 0</span> y <span class="math inline">f&#39;&#39;(x)
+= \lambda^3 e^{-\lambda x} &gt; 0</span> para todo <span
+class="math inline">x \ge 0</span>.</p>
+<p>Al plantear ejercicios con este modelo es indispensable distinguir
+dos magnitudes recíprocas que describen el mismo proceso desde
+perspectivas inversas:</p>
+<ol type="1">
+<li><p><strong>Parámetro de tasa unitaria (<span
+class="math inline">\lambda &gt; 0</span>):</strong> Indica la velocidad
+promedio o número medio de eventos que ocurren por cada unidad de tiempo
+estandarizada (por ejemplo, <span class="math inline">\lambda = 3\text{
+llamadas/hora}</span> o <span class="math inline">\lambda = 0.2\text{
+fallos/año}</span>).</p></li>
+<li><p><strong>Tiempo medio de supervivencia (<span
+class="math inline">\mu</span>):</strong> Representa el lapso promedio
+esperado que transcurre entre un evento y el siguiente, expresado en las
+mismas unidades temporales de la variable <span
+class="math inline">X</span>. Corresponde al inverso multiplicativo de
+la tasa:</p></li>
+</ol>
+<p><span class="math display">\mu = \frac{1}{\lambda} \iff \lambda =
+\frac{1}{\mu}</span></p>
+<p>Así, si en una taquilla bancaria se atiende en promedio a <span
+class="math inline">\lambda = 4\text{ clientes/hora}</span>, el tiempo
+medio de espera entre llegadas es <span class="math inline">\mu =
+\frac{1}{4} = 0.25\text{ horas}</span> (<span
+class="math inline">15\text{ minutos}</span>).</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">Convención Alternativa de Parametrización (<span
+class="math inline">\mathrm{Exp}(\mu)</span>)</span>
+  </div>
+  <div class="callout-content">
+<p>En parte de la literatura estadística, la distribución Exponencial se
+parametriza directamente mediante su media <span class="math inline">\mu
+&gt; 0</span> en lugar de su tasa <span
+class="math inline">\lambda</span>, escribiendo la función de densidad
+como <span class="math inline">f(x) = \frac{1}{\mu}e^{-x/\mu}</span>
+para <span class="math inline">x \ge 0</span>. Ambas convenciones
+describen exactamente la misma familia de curvas, pero confundir ambos
+parámetros al sustituir en una fórmula invierte el exponente. Antes de
+operar, conviene verificar si el enunciado entrega una
+<strong>frecuencia de ocurrencia</strong> por unidad de tiempo (que
+corresponde directamente a <span class="math inline">\lambda</span>) o
+un <strong>tiempo promedio</strong> de duración o espera (que
+corresponde a <span class="math inline">\mu</span> y exige calcular
+<span class="math inline">\lambda = 1/\mu</span>).</p>
+  </div>
+</div>
+<h3  id="deducción-de-la-fda">1.2. Deducción de la FDA</h3>
+<p>Para verificar que <span class="math inline">f(x) = \lambda
+e^{-\lambda x}</span> constituye una <a
+href="#2-funcion-de-densidad-de-probabilidad">función de densidad de
+probabilidad</a> legítima bajo los <a
+href="#2-la-funcion-probabilistica">axiomas de Kolmogórov</a>,
+comprobamos primero que <span class="math inline">f(x) \ge 0</span> en
+todo <span class="math inline">\mathbb{R}</span> (dado que <span
+class="math inline">\lambda &gt; 0</span> y <span
+class="math inline">e^{-\lambda x} &gt; 0</span>) y evaluamos la
+integral impropia sobre todo el soporte activo <span
+class="math inline">[0, +\infty)</span>:</p>
+<p><span class="math display">\int_{-\infty}^{+\infty} f(x)\,dx =
+\int_{0}^{+\infty} \lambda e^{-\lambda x}\,dx = \lim_{b \to +\infty}
+\int_{0}^{b} \lambda e^{-\lambda x}\,dx</span></p>
+<p>Aplicando el cambio de variable <span class="math inline">u =
+-\lambda x</span> (<span class="math inline">du = -\lambda\,dx</span>),
+la antiderivada inmediata de <span class="math inline">\lambda
+e^{-\lambda x}</span> es <span class="math inline">-e^{-\lambda
+x}</span>. Evaluando entre los límites <span
+class="math inline">0</span> y <span class="math inline">b</span> y
+tomando el límite cuando <span class="math inline">b \to
++\infty</span>:</p>
+<p><span class="math display">\int_{0}^{+\infty} \lambda e^{-\lambda
+x}\,dx = \lim_{b \to +\infty} \Big[ -e^{-\lambda x} \Big]_{0}^{b} =
+\lim_{b \to +\infty} \left( -e^{-\lambda b} + e^{0} \right) = 0 + 1 =
+1</span></p>
+<p>Con el mismo procedimiento de integración, deducimos la <a
+href="#3-funcion-de-distribucion-acumulada-fda">función de distribución
+acumulada</a> <span class="math inline">F(x) = \mathbb{P}(X \le
+x)</span> para cualquier umbral real <span class="math inline">x \ge
+0</span> integrando la densidad desde el origen temporal hasta <span
+class="math inline">x</span>:</p>
+<p><span class="math display">F(x) = \int_{-\infty}^{x} f(t)\,dt =
+\int_{0}^{x} \lambda e^{-\lambda t}\,dt = \Big[ -e^{-\lambda t}
+\Big]_{0}^{x} = -e^{-\lambda x} - \left(-e^{-\lambda \cdot 0}\right) = 1
+- e^{-\lambda x}</span></p>
+<p>Cuando <span class="math inline">x &lt; 0</span>, el integrando es
+idénticamente nulo y resulta <span class="math inline">F(x) = 0</span>;
+además, se verifica el comportamiento asintótico <span
+class="math inline">\lim_{x \to +\infty} F(x) = \lim_{x \to +\infty} (1
+- e^{-\lambda x}) = 1</span>.</p>
+<p>En aplicaciones de fiabilidad y control de calidad resulta muy
+frecuente calcular la probabilidad de que un componente sobreviva o una
+espera se prolongue <strong>más allá</strong> de un instante <span
+class="math inline">t \ge 0</span>. Esta magnitud recibe el nombre de
+<strong>función de supervivencia</strong> (o función de confiabilidad,
+denotada por <span class="math inline">S(t)</span> o <span
+class="math inline">R(t)</span>) y se obtiene aplicando la <a
+href="#2-la-funcion-probabilistica">regla del complemento</a> sobre la
+FDA:</p>
+<p><span class="math display">S(t) = R(t) = \mathbb{P}(X &gt; t) = 1 -
+F(t) = 1 - \left(1 - e^{-\lambda t}\right) = e^{-\lambda t} \quad
+(\text{para } t \ge 0)</span></p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 5-2 Modelos Continuos II - Distribución Exponencial y Teorema de Ausencia de Memoria - Distribución Exponencial.webp" alt="Distribución Exponencial y Teorema de Ausencia de Memoria - Distribución Exponencial" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribución Exponencial y Teorema de Ausencia de Memoria - Distribución
+Exponencial
+</figcaption>
+</figure>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Duración de Bombillos
+Eléctricos en una Instalación Industrial</span>
+  </div>
+  <div class="callout-content">
+<p>En una nave industrial, cada bombillo funciona de forma continua e
+ininterrumpida hasta que se quema, momento en el cual es reemplazado
+inmediatamente por otro nuevo e idéntico. La duración de cada bombillo
+sigue una distribución exponencial con una esperanza de vida de <span
+class="math inline">1\,200\text{ horas}</span> (asumiendo meses exactos
+de <span class="math inline">30\text{ días}</span>). Calcule la
+probabilidad de que un bombillo dure más de <span
+class="math inline">50\text{ días}</span>, la probabilidad de que dure
+menos de <span class="math inline">15\text{ días}</span> y la
+probabilidad de que dure entre <span class="math inline">15</span> y
+<span class="math inline">50\text{ días}</span>.</p>
+  </div>
+</div>
+<p>En este ejercicio clásico tomado de la guía del curso modelamos el
+tiempo continuo de vida útil de una luminaria sometida a una tasa
+constante de fallo. Como los datos del problema mezclan horas, días y
+meses, el primer paso indispensable consiste en unificar todas las
+magnitudes en una misma escala temporal (meses) antes de extraer la tasa
+unitaria <span class="math inline">\lambda</span>.</p>
+<p>La finalidad del ejercicio es construir el modelo exponencial
+correspondiente y emplear tanto la función de distribución acumulada
+<span class="math inline">F(x)</span> como la función de supervivencia
+<span class="math inline">S(x) = 1 - F(x)</span> para evaluar
+probabilidades sobre colas y subintervalos continuos sin necesidad de
+resolver nuevas integrales.</p>
+<ol type="1">
+<li>Convertimos la esperanza de vida de <span
+class="math inline">1\,200\text{ horas}</span> a meses (considerando
+<span class="math inline">30\text{ días/mes} \times 24\text{ horas/día}
+= 720\text{ horas/mes}</span>) y calculamos la tasa unitaria <span
+class="math inline">\lambda</span> como el inverso de dicha media para
+definir <span class="math inline">X \sim \mathrm{Exp}(\lambda =
+\frac{3}{5})</span>.</li>
+</ol>
+<p><span class="math display">\mu = \mathbb{E}[X] = \frac{1\,200}{30
+\cdot 24} = \frac{1\,200}{720} = \frac{5}{3}\text{ meses} \implies
+\lambda = \frac{1}{\mu} = \frac{3}{5}\text{ fallos/mes}</span></p>
+<ol start="2" type="1">
+<li>Expresamos el umbral de <span class="math inline">50\text{
+días}</span> en meses (<span class="math inline">50 / 30 =
+\frac{5}{3}\text{ meses}</span>) y calculamos la probabilidad de
+supervivencia <span class="math inline">\mathbb{P}(X &gt;
+\frac{5}{3})</span> evaluando <span class="math inline">S(t) =
+e^{-\lambda t}</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}\left(X &gt; \frac{5}{3}\right)
+= 1 - F\left(\frac{5}{3}\right) =
+e^{-\left(\frac{3}{5}\right)\left(\frac{5}{3}\right)} = e^{-1} \approx
+0.3679 \quad (36.79\%)</span></p>
+<ol start="3" type="1">
+<li>Convertimos el umbral de <span class="math inline">15\text{
+días}</span> a meses (<span class="math inline">15 / 30 =
+\frac{1}{2}\text{ mes}</span>) y evaluamos directamente la FDA en <span
+class="math inline">x = \frac{1}{2}</span> para hallar la probabilidad
+de que el bombillo falle antes de medio mes.</li>
+</ol>
+<p><span class="math display">\mathbb{P}\left(X &lt; \frac{1}{2}\right)
+= F\left(\frac{1}{2}\right) = 1 -
+e^{-\left(\frac{3}{5}\right)\left(\frac{1}{2}\right)} = 1 - e^{-0.3}
+\approx 1 - 0.7408 = 0.2592 \quad (25.92\%)</span></p>
+<ol start="4" type="1">
+<li>Calculamos la probabilidad de que el bombillo dure entre <span
+class="math inline">15</span> y <span class="math inline">50\text{
+días}</span> aplicando la <a
+href="#4-operatoria-de-intervalos-e-inversion-analitica">propiedad de
+intervalos continuos</a> <span class="math inline">\mathbb{P}(a \le X
+\le b) = F(b) - F(a)</span> con los valores acumulados ya
+obtenidos.</li>
+</ol>
+<p><span class="math display">\mathbb{P}\left(\frac{1}{2} \le X \le
+\frac{5}{3}\right) = F\left(\frac{5}{3}\right) -
+F\left(\frac{1}{2}\right) = \left(1 - e^{-1}\right) - \left(1 -
+e^{-0.3}\right) = e^{-0.3} - e^{-1} \approx 0.3729</span></p>
+<h2  id="momentos-de-la-distribución-exponencial">2. Momentos de la
+Distribución Exponencial</h2>
+<p>Conocer la función de densidad y la acumulada permite calcular
+cualquier probabilidad de intervalo, pero resumir el comportamiento
+global del fenómeno exige deducir sus parámetros escalares de
+localización, dispersión y asimetría. Debido a que el soporte de <span
+class="math inline">X \sim \mathrm{Exp}(\lambda)</span> se extiende
+hasta <span class="math inline">+\infty</span> y su densidad combina un
+factor polinómico con un factor exponencial, el cálculo de momentos
+requiere aplicar integración por partes sobre integrales impropias.</p>
+<h3  id="deducción-de-la-esperanza-matemática">2.1. Deducción de la
+Esperanza Matemática</h3>
+<p>Partimos de la definición formal de <a
+href="#1-esperanza-matematica">esperanza matemática</a> continua
+evaluada sobre el recorrido activo <span class="math inline">[0,
++\infty)</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \int_{-\infty}^{+\infty} x
+\cdot f(x)\,dx = \int_{0}^{+\infty} x \lambda e^{-\lambda x}\,dx =
+\lim_{b \to +\infty} \int_{0}^{b} x \lambda e^{-\lambda
+x}\,dx</span></p>
+<p>Aplicamos la fórmula de integración por partes <span
+class="math inline">\int u\,dv = uv - \int v\,du</span> seleccionando
+los siguientes factores:</p>
+<p><span class="math display">u = x \implies du = dx, \qquad dv =
+\lambda e^{-\lambda x}\,dx \implies v = -e^{-\lambda x}</span></p>
+<p>Sustituimos ambos elementos en la integral definida sobre <span
+class="math inline">[0, b]</span>:</p>
+<p><span class="math display">\int_{0}^{b} x \lambda e^{-\lambda x}\,dx
+= \Big[ -x e^{-\lambda x} \Big]_{0}^{b} - \int_{0}^{b}
+\left(-e^{-\lambda x}\right) dx = -b e^{-\lambda b} + 0 + \int_{0}^{b}
+e^{-\lambda x}\,dx</span></p>
+<p>Resolvemos la integral exponencial remanente y pasamos al límite
+cuando <span class="math inline">b \to +\infty</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \lim_{b \to +\infty}
+\left( -b e^{-\lambda b} + \left[ -\frac{1}{\lambda} e^{-\lambda x}
+\right]_{0}^{b} \right) = \lim_{b \to +\infty} \left(
+-\frac{b}{e^{\lambda b}} - \frac{1}{\lambda} e^{-\lambda b} +
+\frac{1}{\lambda} \right)</span></p>
+<p>El primer sumando presenta una indeterminación del tipo <span
+class="math inline">\frac{\infty}{\infty}</span> que resolvemos
+aplicando la regla de L’Hôpital respecto a <span
+class="math inline">b</span> (con <span class="math inline">\lambda &gt;
+0</span>):</p>
+<p><span class="math display">\lim_{b \to +\infty} \frac{b}{e^{\lambda
+b}} = \lim_{b \to +\infty} \frac{1}{\lambda e^{\lambda b}} =
+0</span></p>
+<p>Dado que <span class="math inline">\lim_{b \to +\infty} e^{-\lambda
+b} = 0</span>, se consolida la identidad fundamental entre la esperanza
+matemática y el inverso de la tasa:</p>
+<p><span class="math display">\mathbb{E}[X] = \mu = 0 - 0 +
+\frac{1}{\lambda} = \frac{1}{\lambda}</span></p>
+<h3  id="deducción-de-la-varianza">2.2. Deducción de la Varianza</h3>
+<p>Para determinar la <a
+href="#3-medidas-de-dispersion-y-escalamiento">varianza</a> aplicamos el
+teorema de König, <span class="math inline">\mathrm{Var}(X) =
+\mathbb{E}[X^2] - (\mathbb{E}[X])^2</span>, lo que exige calcular
+primero el segundo momento ordinario <span
+class="math inline">\mathbb{E}[X^2]</span>:</p>
+<p><span class="math display">\mathbb{E}[X^2] = \int_{0}^{+\infty} x^2
+\lambda e^{-\lambda x}\,dx = \lim_{b \to +\infty} \int_{0}^{b} x^2
+\lambda e^{-\lambda x}\,dx</span></p>
+<p>Aplicamos integración por partes eligiendo <span
+class="math inline">u = x^2</span> (<span class="math inline">du =
+2x\,dx</span>) y <span class="math inline">dv = \lambda e^{-\lambda
+x}\,dx</span> (<span class="math inline">v = -e^{-\lambda
+x}</span>):</p>
+<p><span class="math display">\int_{0}^{b} x^2 \lambda e^{-\lambda
+x}\,dx = \Big[ -x^2 e^{-\lambda x} \Big]_{0}^{b} - \int_{0}^{b}
+\left(-e^{-\lambda x}\right)(2x\,dx) = -b^2 e^{-\lambda b} +
+\frac{2}{\lambda} \int_{0}^{b} x \lambda e^{-\lambda x}\,dx</span></p>
+<p>Al tomar el límite cuando <span class="math inline">b \to
++\infty</span>, el primer término se anula por dominancia exponencial
+(aplicando dos veces la regla de L’Hôpital, <span
+class="math inline">\lim_{b \to +\infty} \frac{b^2}{e^{\lambda b}} =
+\lim_{b \to +\infty} \frac{2}{\lambda^2 e^{\lambda b}} = 0</span>),
+mientras que la integral restante converge exactamente a <span
+class="math inline">\mathbb{E}[X] = \frac{1}{\lambda}</span>:</p>
+<p><span class="math display">\mathbb{E}[X^2] = 0 + \frac{2}{\lambda}
+\cdot \mathbb{E}[X] = \frac{2}{\lambda}\left(\frac{1}{\lambda}\right) =
+\frac{2}{\lambda^2}</span></p>
+<p>Sustituimos <span class="math inline">\mathbb{E}[X^2] =
+\frac{2}{\lambda^2}</span> y <span class="math inline">\mathbb{E}[X] =
+\frac{1}{\lambda}</span> en la ecuación del teorema de König:</p>
+<p><span class="math display">\mathrm{Var}(X) = \mathbb{E}[X^2] -
+\big(\mathbb{E}[X]\big)^2 = \frac{2}{\lambda^2} -
+\left(\frac{1}{\lambda}\right)^2 = \frac{2}{\lambda^2} -
+\frac{1}{\lambda^2} = \frac{1}{\lambda^2}</span></p>
+<p>En consecuencia, la desviación estándar <span
+class="math inline">\sigma = \sqrt{\mathrm{Var}(X)} =
+\frac{1}{\lambda}</span> resulta numéricamente idéntica a la esperanza
+matemática del proceso.</p>
+<h3 
+id="cálculo-de-la-mediana-y-contrastación-de-asimetría-positiva">2.3.
+Cálculo de la Mediana y Contrastación de Asimetría Positiva</h3>
+<p>Para localizar el punto que divide el área total bajo la densidad en
+dos mitades exactas de probabilidad <span
+class="math inline">0.5</span>, aplicamos la definición de <a
+href="#4-medidas-de-tendencia-central-y-asimetria">mediana</a> continua
+<span class="math inline">F(m) = 0.5</span>:</p>
+<p><span class="math display">1 - e^{-\lambda m} = 0.5 \implies
+e^{-\lambda m} = 0.5 = \frac{1}{2}</span></p>
+<p>Aplicamos logaritmo natural en ambos miembros de la igualdad y
+utilizamos la identidad <span class="math inline">\ln(1/2) =
+-\ln(2)</span>:</p>
+<p><span class="math display">-\lambda m = \ln\left(\frac{1}{2}\right) =
+-\ln(2) \implies m = \frac{\ln(2)}{\lambda} \approx
+\frac{0.6931}{\lambda}</span></p>
+<p>Contrastando analíticamente las tres medidas de tendencia central de
+la distribución Exponencial para cualquier <span
+class="math inline">\lambda &gt; 0</span>:</p>
+<ol type="1">
+<li><strong>Moda (<span class="math inline">x_m</span>):</strong> Al ser
+<span class="math inline">f(x) = \lambda e^{-\lambda x}</span>
+estrictamente decreciente en <span class="math inline">[0,
+\infty)</span>, su máximo global reside en el extremo inicial <span
+class="math inline">x_m = 0</span>.</li>
+<li><strong>Mediana (<span class="math inline">m</span>):</strong> Se
+ubica en <span class="math inline">m = \frac{\ln(2)}{\lambda} \approx
+\frac{0.6931}{\lambda}</span>.</li>
+<li><strong>Media (<span class="math inline">\mu</span>):</strong> Se
+sitúa en <span class="math inline">\mu = \frac{1}{\lambda}</span>.</li>
+</ol>
+<p>Dado que <span class="math inline">0 &lt; \ln(2) \approx 0.6931 &lt;
+1</span> y dividir entre <span class="math inline">\lambda &gt; 0</span>
+preserva el sentido de las desigualdades, se cumple de manera
+universal:</p>
+<p><span class="math display">\text{Moda} = 0 &lt; \text{Mediana} =
+\frac{\ln(2)}{\lambda} &lt; \text{Media} = \frac{1}{\lambda}</span></p>
+<p>Esta ordenación estricta demuestra que toda distribución Exponencial
+presenta una marcada asimetría positiva (sesgo a la derecha): la larga
+cola superior de valores poco frecuentes actúa como brazo de palanca y
+desplaza el centro de masa <span class="math inline">\mu</span> por
+encima de la mediana. En términos prácticos, exactamente el <span
+class="math inline">50\%</span> de los componentes falla antes de
+alcanzar el <span class="math inline">69.3\%</span> de su vida media
+esperada.</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 5-2 Modelos Continuos II - Distribución Exponencial y Teorema de Ausencia de Memoria - Asimetría Exponencial y su Tendencia Central.webp" alt="Distribución Exponencial y Teorema de Ausencia de Memoria - Asimetría Exponencial y su Tendencia Central" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribución Exponencial y Teorema de Ausencia de Memoria - Asimetría
+Exponencial y su Tendencia Central
+</figcaption>
+</figure>
+<h2  id="teorema-de-ausencia-de-memoria">3. Teorema de Ausencia de
+Memoria</h2>
+<p>Una de las propiedades estructurales más notables de la distribución
+Exponencial es que el historial operativo acumulado en el pasado no
+altera en absoluto la distribución probabilística del tiempo restante en
+el futuro. Este fenómeno recibe el nombre de <strong>ausencia de
+memoria</strong> (‘memoryless’).</p>
+<h3  id="demostración-analítica-en-el-paradigma-continuo">3.1.
+Demostración Analítica en el Paradigma Continuo</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Ausencia de Memoria de la
+Distribución Exponencial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X \sim \mathrm{Exp}(\lambda)</span> con
+<span class="math inline">\lambda &gt; 0</span>. Para cualesquiera
+números reales positivos <span class="math inline">s, t \in
+\mathbb{R}^+</span> (<span class="math inline">s, t &gt; 0</span>), la
+probabilidad condicional de que la variable supere un tiempo acumulado
+<span class="math inline">s + t</span>, dado que ya ha superado el
+tiempo inicial <span class="math inline">s</span>, es exactamente igual
+a la probabilidad no condicionada de superar el lapso adicional <span
+class="math inline">t</span> desde el inicio:</p>
+<p><span class="math display">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\mathbb{P}(X &gt; t)</span></p>
+  </div>
+</div>
+<p>Imaginemos un reloj de arena ideal cuyo cuello de vidrio no sufre
+desgaste por el roce de los granos ni obstrucciones. Si observamos que
+el reloj lleva funcionando de forma continua durante un tiempo <span
+class="math inline">s</span> sin detenerse, la probabilidad de que siga
+fluyendo durante un intervalo adicional <span
+class="math inline">t</span> es idéntica a la probabilidad de que fluya
+durante ese mismo lapso <span class="math inline">t</span> cuando se
+pone en marcha por primera vez. El sistema no «recuerda» cuánto tiempo
+lleva operando ni acumula fatiga estructural.</p>
+<p>Para demostrar este teorema partimos de la definición formal de <a
+href="#1-probabilidad-condicional-y-reduccion-del-espacio-muestral">probabilidad
+condicional</a> aplicada sobre los eventos <span class="math inline">\{X
+&gt; s + t\}</span> y <span class="math inline">\{X &gt; s\}</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\frac{\mathbb{P}\big(\{X &gt; s + t\} \cap \{X &gt;
+s\}\big)}{\mathbb{P}(X &gt; s)}</span></p>
+<p>Como <span class="math inline">t &gt; 0</span>, se cumple que <span
+class="math inline">s + t &gt; s</span>, por lo que todo resultado
+perteneciente al intervalo <span class="math inline">(s + t,
++\infty)</span> pertenece automáticamente al intervalo más amplio <span
+class="math inline">(s, +\infty)</span>. Al existir la inclusión
+estricta <span class="math inline">\{X &gt; s + t\} \subset \{X &gt;
+s\}</span>, la intersección de ambos eventos se reduce al conjunto más
+restrictivo <span class="math inline">\{X &gt; s + t\}</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\frac{\mathbb{P}(X &gt; s + t)}{\mathbb{P}(X &gt; s)}</span></p>
+<p>Sustituimos tanto el numerador como el denominador mediante la
+función de supervivencia exponencial <span class="math inline">S(u) =
+\mathbb{P}(X &gt; u) = 1 - F(u) = e^{-\lambda u}</span>:</p>
+<p><span class="math display">\frac{\mathbb{P}(X &gt; s +
+t)}{\mathbb{P}(X &gt; s)} = \frac{e^{-\lambda(s + t)}}{e^{-\lambda
+s}}</span></p>
+<p>Aplicamos la propiedad de multiplicación de potencias de igual base
+en el numerador (<span class="math inline">e^{-\lambda(s + t)} =
+e^{-\lambda s - \lambda t} = e^{-\lambda s} \cdot e^{-\lambda t}</span>)
+y cancelamos el factor común <span class="math inline">e^{-\lambda s}
+&gt; 0</span>:</p>
+<p><span class="math display">\frac{e^{-\lambda s} \cdot e^{-\lambda
+t}}{e^{-\lambda s}} = e^{-\lambda t} = \mathbb{P}(X &gt; t) \quad
+\blacksquare</span></p>
+<p>Dado que <span class="math inline">X</span> es una variable aleatoria
+continua y <span class="math inline">\mathbb{P}(X = u) = 0</span> para
+todo punto aislado <span class="math inline">u</span>, la identidad es
+igualmente válida formulada con desigualdades no estrictas: <span
+class="math inline">\mathbb{P}(X \ge s + t \mid X &gt; s) = \mathbb{P}(X
+\ge t)</span></p>
+<p>La distribución Exponencial es la única distribución continua que
+posee la propiedad de ausencia de memoria; cualquier otra densidad
+continua introduce dependencia respecto al tiempo transcurrido <span
+class="math inline">s</span>.</p>
+<h3  id="tasa-de-riesgo-constante">3.2. Tasa de Riesgo Constante</h3>
+<p>En teoría de la fiabilidad se define la función de tasa de riesgo (o
+tasa instantánea de fallo, denotada por <span
+class="math inline">h(t)</span>) como la velocidad instantánea a la que
+fallan los componentes que han logrado sobrevivir hasta el instante
+<span class="math inline">t</span>:</p>
+<p><span class="math display">h(t) = \lim_{\Delta t \to 0^+}
+\frac{\mathbb{P}(t \le X &lt; t + \Delta t \mid X &gt; t)}{\Delta t} =
+\frac{f(t)}{S(t)} = \frac{f(t)}{1 - F(t)}</span></p>
+<p>Al evaluar este cociente para una variable <span
+class="math inline">X \sim \mathrm{Exp}(\lambda)</span> sustituyendo
+<span class="math inline">f(t) = \lambda e^{-\lambda t}</span> y <span
+class="math inline">S(t) = e^{-\lambda t}</span>, el término exponencial
+se cancela por completo:</p>
+<p><span class="math display">h(t) = \frac{\lambda e^{-\lambda
+t}}{e^{-\lambda t}} = \lambda \quad (\text{constante para todo } t \ge
+0)</span></p>
+<p>Este resultado explica la física profunda del modelo exponencial: la
+propensión inmediata al fallo <span class="math inline">h(t)</span> no
+crece ni disminuye con la edad <span class="math inline">t</span> del
+componente. Físicamente, un elemento cuya vida útil sigue una
+distribución exponencial <strong>no envejece</strong>; en cualquier
+instante <span class="math inline">t</span> en que siga operativo, su
+comportamiento estocástico futuro es indistinguible del de un componente
+recién salido de fábrica («como nuevo»). Los fallos no ocurren por
+desgaste interno acumulado, sino por eventos externos puramente
+aleatorios (como una sobretensión eléctrica repentina o un impacto
+fortuito) que golpean con tasa constante <span
+class="math inline">\lambda</span>.</p>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Supervivencia de un
+Transformador Eléctrico Residencial</span>
+  </div>
+  <div class="callout-content">
+<p>La vida útil de un transformador eléctrico residencial sigue una
+distribución exponencial con tiempo medio de supervivencia de <span
+class="math inline">\mu = 5\text{ años}</span> (<span
+class="math inline">\lambda = 0.2\text{ fallos/año}</span>). Si un
+transformador lleva <span class="math inline">4\text{ años}</span>
+operando de forma ininterrumpida sin averías, calcule la probabilidad de
+que supere los <span class="math inline">7\text{ años}</span> de vida
+total aplicando formalmente el teorema de ausencia de memoria.</p>
+  </div>
+</div>
+<p>En este ejercicio analizamos la fiabilidad de un componente eléctrico
+cuya tasa de fallo permanece constante a lo largo del tiempo. Dado que
+ya tenemos certeza de que el transformador ha sobrevivido los primeros
+<span class="math inline">4\text{ años}</span>, la pregunta plantea una
+probabilidad condicional sobre su horizonte de vida total.</p>
+<p>La finalidad es descomponer el tiempo total exigido (<span
+class="math inline">7\text{ años}</span>) en el tiempo ya transcurrido
+(<span class="math inline">s = 4\text{ años}</span>) más el tiempo
+adicional requerido (<span class="math inline">t = 3\text{
+años}</span>), y aplicar el teorema de ausencia de memoria para
+demostrar que los <span class="math inline">4\text{ años}</span> previos
+de operación no degradan sus probabilidades futuras de
+supervivencia.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«tiempo de vida útil del transformador en años» con distribución <span
+class="math inline">X \sim \mathrm{Exp}(\lambda = 0.2)</span>,
+verificando la relación entre la media dada y la tasa unitaria.</li>
+</ol>
+<p><span class="math display">\mu = 5\text{ años} \implies \lambda =
+\frac{1}{\mu} = \frac{1}{5} = 0.2\text{ fallos/año}</span></p>
+<ol start="2" type="1">
+<li>Expresamos la probabilidad solicitada de superar los <span
+class="math inline">7\text{ años}</span> totales sabiendo que ya superó
+los <span class="math inline">4\text{ años}</span> (<span
+class="math inline">\mathbb{P}(X &gt; 7 \mid X &gt; 4)</span>) separando
+<span class="math inline">7 = 4 + 3</span> (identificando <span
+class="math inline">s = 4\text{ años}</span> y <span
+class="math inline">t = 3\text{ años}</span>).</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 7 \mid X &gt; 4) =
+\mathbb{P}(X &gt; 4 + 3 \mid X &gt; 4)</span></p>
+<ol start="3" type="1">
+<li>Aplicamos formalmente el Teorema de Ausencia de Memoria para
+descartar los <span class="math inline">4\text{ años}</span> de servicio
+ya transcurridos y reducir el cálculo a la probabilidad de supervivencia
+de un transformador nuevo durante <span class="math inline">3\text{
+años}</span> adicionales.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 4 + 3 \mid X &gt; 4) =
+\mathbb{P}(X &gt; 3)</span></p>
+<ol start="4" type="1">
+<li>Evaluamos <span class="math inline">\mathbb{P}(X &gt; 3)</span>
+mediante la función de supervivencia <span class="math inline">S(3) =
+e^{-\lambda \cdot 3}</span>, obteniendo una probabilidad aproximada del
+<span class="math inline">54.88\%</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 3) = 1 - F(3) = e^{-0.2
+\cdot 3} = e^{-0.6} \approx 0.5488 \quad (54.88\%)</span></p>
+<h2  id="síntesis-comparativa">4. Síntesis Comparativa</h2>
+<p>La distribución Exponencial ocupa una posición central entre los
+modelos continuos no acotados debido a su vínculo directo con el proceso
+de Poisson y a sus propiedades estructurales frente a operaciones de
+mínimo y reescalamiento:</p>
+<ul>
+<li><strong>Distribución del mínimo de variables exponenciales
+independientes:</strong> Si <span class="math inline">X_1, X_2, \dots,
+X_n</span> son variables aleatorias exponenciales independientes con
+tasas individuales <span class="math inline">\lambda_1, \lambda_2,
+\dots, \lambda_n</span>, el tiempo continuo hasta que ocurra el primer
+evento o fallo entre todos ellos, definido como <span
+class="math inline">X_{\min} = \min(X_1, X_2, \dots, X_n)</span>, sigue
+también una distribución Exponencial con tasa igual a la suma de las
+tasas individuales:</li>
+</ul>
+<p><span class="math display">X_{\min} \sim
+\mathrm{Exp}\left(\sum_{i=1}^{n} \lambda_i\right)</span></p>
+<div class="code-block-wrapper">
+  <button class="copy-code-btn" type="button" data-lang="Code" title="Copiar código al portapapeles">Code</button>
+  <pre class="code-pre"><code>En cambio, el tiempo hasta el último fallo ($X_{\max} = \max(X_1, \dots, X_n)$) **no** es exponencial, y la suma de $n$ variables exponenciales independientes de igual tasa $\lambda$ sigue una distribución Gamma con parámetro de forma $n$.</code></pre>
+</div>
+<ul>
+<li><p><strong>Invarianza bajo cambio de escala positiva:</strong> Si
+<span class="math inline">X \sim \mathrm{Exp}(\lambda)</span> y <span
+class="math inline">c &gt; 0</span> es una constante real positiva (por
+ejemplo, un factor de conversión de horas a minutos), la variable
+reescalada <span class="math inline">Y = cX</span> sigue una
+distribución <span class="math inline">\mathrm{Exp}(\lambda / c)</span>,
+preservando la morfología exponencial y ajustando inversamente la
+tasa.</p></li>
+<li><p><strong>Constancia del coeficiente de variación:</strong> Para
+cualquier valor de <span class="math inline">\lambda &gt; 0</span>, la
+desviación estándar <span class="math inline">\sigma =
+\frac{1}{\lambda}</span> es numéricamente idéntica a la media <span
+class="math inline">\mu = \frac{1}{\lambda}</span>, por lo que su
+coeficiente de variación es invariante e igual a <span
+class="math inline">\mathrm{CV} = \frac{\sigma}{\mu} =
+1</span>.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Exponencial</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notación</strong></td>
+<td><span class="math inline">X \sim \mathrm{Exp}(\lambda)</span> o
+<span class="math inline">X \sim
+\mathrm{Exponencial}(\lambda)</span></td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><span class="math inline">\lambda \in \mathbb{R}^+</span> (<span
+class="math inline">\lambda &gt; 0</span>, tasa unitaria de ocurrencia;
+inverso de la media <span class="math inline">\mu =
+1/\lambda</span>)</td>
+</tr>
+<tr>
+<td><strong>Soporte (<span
+class="math inline">\mathbb{R}_X</span>)</strong></td>
+<td><span class="math inline">[0, \infty)</span></td>
+</tr>
+<tr>
+<td><strong>FDP</strong></td>
+<td><span class="math inline">f(x) = \lambda e^{-\lambda x}</span> para
+<span class="math inline">x \ge 0</span></td>
+</tr>
+<tr>
+<td><strong>FDA</strong></td>
+<td><span class="math inline">F(x) = 1 - e^{-\lambda x}</span> para
+<span class="math inline">x \ge 0</span> (Función de supervivencia:
+<span class="math inline">S(x) = 1 - F(x) = e^{-\lambda x}</span>)</td>
+</tr>
+<tr>
+<td><span class="math inline">\mathbb{E}[X]</span></td>
+<td><span class="math inline">\mu = \dfrac{1}{\lambda}</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathrm{Var}(X)</span></td>
+<td><span class="math inline">\sigma^2 =
+\dfrac{1}{\lambda^2}</span></td>
+</tr>
+<tr>
+<td><strong>Tendencia Central y Asimetría</strong></td>
+<td>Moda en <span class="math inline">x_m = 0 &lt; \text{Mediana} =
+\dfrac{\ln(2)}{\lambda} &lt; \text{Media} = \dfrac{1}{\lambda}</span>;
+asimetría positiva estricta</td>
+</tr>
+<tr>
+<td><strong>Propiedad Distintiva</strong></td>
+<td>Única distribución continua sin memoria (<span
+class="math inline">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\mathbb{P}(X &gt; t)</span>) y tasa de riesgo constante <span
+class="math inline">h(t) = \lambda</span></td>
+</tr>
+</tbody>
+</table>
+<h3  id="criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</h3>
+<p>Para reconocer que un problema exige aplicar la distribución
+Exponencial, conviene verificar tres indicadores en el planteamiento del
+enunciado:</p>
+<ul>
+<li><p><strong>Variable continua de espera hasta un único
+evento:</strong> La incógnita mide un lapso continuo de tiempo (o
+distancia) transcurrido desde un instante inicial hasta que ocurre una
+sola vez el suceso observado: «tiempo que dura una bombilla antes de
+quemarse», «tiempo entre dos llamadas consecutivas» o «duración de
+atención de un cliente en taquilla».</p></li>
+<li><p><strong>Dato expresado como tasa constante o vida media sin
+desgaste:</strong> El enunciado proporciona una frecuencia promedio
+constante de eventos por unidad de tiempo (que corresponde directamente
+a <span class="math inline">\lambda</span>) o un tiempo promedio
+esperado entre ocurrencias (que corresponde a <span
+class="math inline">\mu</span>, exigiendo calcular <span
+class="math inline">\lambda = 1/\mu</span>). También puede mencionarse
+explícitamente que los eventos siguen un proceso de Poisson o que el
+componente «no envejece».</p></li>
+<li><p><strong>Preguntas condicionadas sobre tiempo de supervivencia
+adicional:</strong> Si el problema pregunta por la probabilidad de que
+un equipo que ya lleva funcionando <span class="math inline">s</span>
+horas sobreviva al menos <span class="math inline">t</span> horas
+adicionales (<span class="math inline">\mathbb{P}(X &gt; s + t \mid X
+&gt; s)</span>), es una señal directa del teorema de ausencia de memoria
+exponencial, que reduce el cálculo a <span
+class="math inline">\mathbb{P}(X &gt; t) = e^{-\lambda
+t}</span>.</p></li>
+</ul>
+<h3  id="asunción-exponencial-frente-al-desgaste-físico-real">4.2.
+Asunción Exponencial frente al Desgaste Físico Real</h3>
+<p>En ingeniería de mantenimiento, logística y teoría de colas, modelar
+los tiempos entre fallos o entre llegadas mediante una distribución
+Exponencial ofrece una ventaja analítica decisiva: al depender de un
+único parámetro <span class="math inline">\lambda</span> y carecer de
+memoria, permite resolver sistemas complejos de líneas de espera
+mediante ecuaciones algebraicas lineales sin rastrear la antigüedad
+individual de cada elemento.</p>
+<p>Sin embargo, adoptar esta hipótesis introduce un compromiso de
+modelado importante frente al comportamiento físico real de muchos
+dispositivos:</p>
+<ul>
+<li><p><strong>Validez en fallos aleatorios externos:</strong> La
+asunción exponencial describe con gran exactitud fenómenos gobernados
+por choques externos puramente aleatorios durante la etapa de vida útil
+estable de componentes electrónicos simples, fusibles o llegadas
+independientes de usuarios a un servicio.</p></li>
+<li><p><strong>Subestimación del riesgo por desgaste y fatiga:</strong>
+En elementos mecánicos o electromecánicos sometidos a fricción, fatiga
+de materiales, corrosión o sobrecalentamiento acumulado (como
+rodamientos industriales, turbinas hidráulicas, neumáticos o motores de
+combustión), la tasa instantánea de fallo <span
+class="math inline">h(t)</span> no permanece constante, sino que crece
+aceleradamente con las horas de uso. Asimismo, si en un conjunto de
+mediciones empíricas la desviación estándar difiere drásticamente de la
+media (<span class="math inline">\sigma \neq \mu</span>), la hipótesis
+exponencial subestima o distorsiona el riesgo en etapas avanzadas del
+ciclo de vida, obligando a emplear modelos con memoria de desgaste como
+la distribución de Weibull o la distribución Gamma.</p></li>
+</ul>
+<h2  id="ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</h2>
+<h3  id="tiempo-de-despacho-en-una-caseta-de-peaje">5.1. Tiempo de
+Despacho en una Caseta de Peaje</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 3:</strong> Atención de Vehículos en una
+Caseta de Peaje</span>
+  </div>
+  <div class="callout-content">
+<p>En una estación de peaje de autopista, el tiempo que tarda un
+operador en cobrar y despachar cada vehículo sigue una distribución
+exponencial con una tasa promedio de atención de <span
+class="math inline">\lambda = 2.5\text{ vehículos/minuto}</span>.
+Calcule el tiempo medio de atención por vehículo, la mediana del tiempo
+de despacho y la probabilidad de que un vehículo tarde entre <span
+class="math inline">0.2</span> y <span class="math inline">0.8\text{
+minutos}</span> en ser atendido.</p>
+  </div>
+</div>
+<p>En este ejercicio cotidiano modelamos la duración continua de un
+servicio individual en una estación de peaje donde la velocidad promedio
+de despacho se conoce directamente como una tasa unitaria <span
+class="math inline">\lambda</span>. Al tratarse de tiempos de atención
+independientes bajo ritmo constante, la variable aleatoria sigue una
+distribución Exponencial.</p>
+<p>Lo que se busca es transformar primero la tasa de servicio en su
+tiempo promedio esperado <span class="math inline">\mu</span> y calcular
+la mediana <span class="math inline">m</span> para observar el efecto de
+la asimetría positiva, para luego determinar la probabilidad de que la
+atención caiga dentro de la franja <span class="math inline">[0.2,
+0.8]\text{ minutos}</span> mediante la diferencia de valores de la
+función de distribución acumulada.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«tiempo de atención de un vehículo en minutos» con distribución <span
+class="math inline">X \sim \mathrm{Exp}(\lambda = 2.5)</span> sobre
+<span class="math inline">\mathbb{R}_X = [0, \infty)</span>, y
+calculamos el tiempo medio esperado de atención como el inverso de la
+tasa.</li>
+</ol>
+<p><span class="math display">\mu = \mathbb{E}[X] = \frac{1}{\lambda} =
+\frac{1}{2.5} = 0.4\text{ min} \quad (24\text{ segundos})</span></p>
+<ol start="2" type="1">
+<li>Calculamos la mediana <span class="math inline">m</span> del tiempo
+de atención aplicando la fórmula <span class="math inline">m =
+\frac{\ln(2)}{\lambda}</span>, comprobando que la mitad de los vehículos
+son despachados en menos de <span class="math inline">16.64\text{
+segundos}</span>.</li>
+</ol>
+<p><span class="math display">m = \frac{\ln(2)}{2.5} \approx
+\frac{0.6931}{2.5} \approx 0.2773\text{ min} \quad (16.64\text{
+segundos})</span></p>
+<ol start="3" type="1">
+<li>Planteamos la probabilidad de que el despacho dure entre <span
+class="math inline">0.2</span> y <span class="math inline">0.8\text{
+minutos}</span> (<span class="math inline">\mathbb{P}(0.2 \le X \le
+0.8)</span>) como la diferencia <span class="math inline">F(0.8) -
+F(0.2)</span> empleando la FDA exponencial <span
+class="math inline">F(x) = 1 - e^{-2.5x}</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(0.2 \le X \le 0.8) = F(0.8) -
+F(0.2) = \left(1 - e^{-2.5 \cdot 0.8}\right) - \left(1 - e^{-2.5 \cdot
+0.2}\right) = e^{-0.5} - e^{-2.0}</span></p>
+<ol start="4" type="1">
+<li>Evaluamos numéricamente ambos términos exponenciales para obtener la
+probabilidad exacta solicitada.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(0.2 \le X \le 0.8) \approx
+0.6065 - 0.1353 = 0.4712 \quad (47.12\%)</span></p>
+<h3 
+id="control-de-intervalos-en-una-central-telefónica-de-emergencias">5.2.
+Control de Intervalos en una Central Telefónica de Emergencias</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 4:</strong> Intervalo entre Llamadas en
+una Central de Emergencias</span>
+  </div>
+  <div class="callout-content">
+<p>Una central telefónica de atención ciudadana recibe llamadas de
+manera aleatoria e independiente a una tasa constante de <span
+class="math inline">\lambda = 4\text{ llamadas/hora}</span>. Determine:
+1. La probabilidad de que transcurran más de <span
+class="math inline">20\text{ minutos}</span> entre dos llamadas
+consecutivas. 2. La probabilidad de que, habiendo transcurrido ya <span
+class="math inline">10\text{ minutos}</span> sin recibir ninguna
+llamada, la próxima llamada entre antes de cumplirse <span
+class="math inline">15\text{ minutos}</span> adicionales.</p>
+  </div>
+</div>
+<p>En este caso de estudio analizamos los intervalos de silencio entre
+llamadas entrantes en una central telefónica homogénea. Dado que la tasa
+<span class="math inline">\lambda</span> está expresada por hora
+mientras que las preguntas del enunciado vienen formuladas en minutos,
+resulta fundamental convertir todos los tiempos a fracciones de hora
+para mantener la coherencia dimensional del modelo.</p>
+<p>La finalidad es evaluar primero una probabilidad simple de
+supervivencia mediante <span class="math inline">S(t) = e^{-\lambda
+t}</span> y posteriormente combinar el teorema de ausencia de memoria
+con la regla del complemento para resolver una probabilidad condicional
+sobre el tiempo de espera adicional.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">T =</span>
+«tiempo en horas transcurrido entre dos llamadas consecutivas» con
+distribución <span class="math inline">T \sim \mathrm{Exp}(\lambda =
+4)</span>, y expresamos los <span class="math inline">20\text{
+minutos}</span> del primer inciso en horas (<span class="math inline">20
+/ 60 = \frac{1}{3}\text{ h}</span>).</li>
+</ol>
+<p><span class="math display">\mathbb{P}\left(T &gt; \frac{1}{3}\right)
+= S\left(\frac{1}{3}\right) = e^{-4 \cdot \left(\frac{1}{3}\right)} =
+e^{-4/3} \approx 0.2636 \quad (26.36\%)</span></p>
+<ol start="2" type="1">
+<li>Para el segundo inciso, convertimos tanto el tiempo ya transcurrido
+(<span class="math inline">s = 10\text{ min} = \frac{1}{6}\text{
+h}</span>) como el tiempo adicional máximo (<span class="math inline">t
+= 15\text{ min} = \frac{1}{4}\text{ h}</span>) a horas, y planteamos la
+probabilidad condicional buscada.</li>
+</ol>
+<p><span class="math display">\mathbb{P}\left(T \le \frac{1}{6} +
+\frac{1}{4} \;\middle\vert{}\; T &gt; \frac{1}{6}\right) = 1 -
+\mathbb{P}\left(T &gt; \frac{1}{6} + \frac{1}{4} \;\middle\vert{}\; T
+&gt; \frac{1}{6}\right)</span></p>
+<ol start="3" type="1">
+<li>Aplicamos el Teorema de Ausencia de Memoria para eliminar los <span
+class="math inline">10\text{ minutos}</span> iniciales de silencio y
+evaluamos la FDA exponencial en <span class="math inline">t =
+\frac{1}{4}\text{ h}</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}\left(T \le \frac{1}{6} +
+\frac{1}{4} \;\middle\vert{}\; T &gt; \frac{1}{6}\right) = 1 -
+\mathbb{P}\left(T &gt; \frac{1}{4}\right) = F\left(\frac{1}{4}\right) =
+1 - e^{-4 \cdot \left(\frac{1}{4}\right)} = 1 - e^{-1} \approx
+0.6321</span></p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><p><strong>Meyer, Paul L.</strong> <em>Probabilidad y Aplicaciones
+Estadísticas</em> (Edición revisada). Addison-Wesley
+Iberoamericana.</p></li>
+<li><p><strong>Feller, William.</strong> <em>An Introduction to
+Probability Theory and Its Applications</em>, Vol. I (3.ª ed.). John
+Wiley &amp; Sons, Inc., Nueva York, 1968. Capítulos 1, 2 y 3.</p></li>
+<li><p><strong>Riordan, John.</strong> <em>An Introduction to
+Combinatorial Analysis</em>. Dover Publications, Mineola, Nueva York,
+2002.</p></li>
+<li><p><strong>Parzen, Emanuel.</strong> <em>Modern Probability Theory
+and Its Applications</em>. John Wiley &amp; Sons, Inc., Nueva York,
+1960.</p></li>
+<li><p><strong>Lipschutz, Seymour.</strong> <em>Probabilidad</em>.
+McGraw-Hill, México, 1970.</p></li>
+<li><p><strong>Universidad Central de Venezuela (UCV), Facultad de
+Ciencias, Escuela de Computación.</strong> <em>Probabilidad y
+Estadística</em>. Caracas, Venezuela, 2023.</p></li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

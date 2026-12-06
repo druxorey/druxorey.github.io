@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos Continuos III - Distribución Gamma y la Trinidad del Proceso de Poisson | Druxorey</title>
+  <meta name="description" content="La distribución Gamma generaliza el tiempo de espera acumulado hasta registrar una cuota fija de eventos independientes bajo una tasa homogénea constante. Fundamentada en la función Gamma de Euler y conectada mediante una profunda dualidad estocástica con el proceso de Poisson, esta variable aleatoria continua permite unificar analíticamente el análisis de fiabilidad industrial y la teoría de colas.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#la-función-gamma-de-euler">1. La Función Gamma de Euler</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#definición-impropia-y-convergencia">1.1. Definición Impropia y
+Convergencia</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#propiedad-recursiva-y-equivalencia-factorial">1.2. Propiedad
+Recursiva y Equivalencia Factorial</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-gamma">2. Distribución Gamma</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#formulación-paramétrica-y-parámetros-de-forma-y-tasa">2.1.
+Formulación Paramétrica y Parámetros de Forma y Tasa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#construcción-aditiva-a-partir-de-micro-ciclos-exponenciales">2.2.
+Construcción Aditiva a partir de Micro-Ciclos Exponenciales</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-directa-de-la-esperanza-matemática-y-la-varianza">2.3.
+Deducción Directa de la Esperanza Matemática y la Varianza</a></li>
+<li class="toc-item"><a class="toc-link" href="#la-trinidad-del-proceso-estocástico-de-poisson">3. La Trinidad
+del Proceso Estocástico de Poisson</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#los-tres-prismas-del-proceso-de-poisson">3.1. Los Tres Prismas
+del Proceso de Poisson</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#dualidad-estocástica-entre-tiempo-continuo-y-conteo-discreto">3.2.
+Dualidad Estocástica entre Tiempo Continuo y Conteo Discreto</a></li>
+<li class="toc-item"><a class="toc-link" href="#síntesis-comparativa">4. Síntesis Comparativa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#compromisos-de-modelado-y-cálculo-trade-offs">4.2. Compromisos
+de Modelado y Cálculo (‘Trade-offs’)</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#reemplazo-continuo-de-bombillos-en-una-instalación-industrial">5.1.
+Reemplazo Continuo de Bombillos en una Instalación Industrial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#tolerancia-a-fallos-en-un-sistema-de-iluminación-de-emergencia">5.2.
+Tolerancia a Fallos en un Sistema de Iluminación de Emergencia</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#tiempo-total-en-un-circuito-secuencial-de-revisión-vehicular">5.3.
+Tiempo Total en un Circuito Secuencial de Revisión Vehicular</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Probabilidad y Estadistica</div>
+          <h1 class="article-title">Modelos Continuos III - Distribución Gamma y la Trinidad del Proceso de Poisson</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 5.3</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>distribución Gamma</strong> generaliza el tiempo de espera
+acumulado hasta registrar una cuota fija de eventos independientes bajo
+una tasa homogénea constante. Fundamentada en la <strong>función Gamma
+de Euler</strong> y conectada mediante una profunda <strong>dualidad
+estocástica</strong> con el <strong>proceso de Poisson</strong>, esta
+variable aleatoria continua permite unificar analíticamente el análisis
+de fiabilidad industrial y la teoría de colas.</p>
+  </div>
+</div>
+<p>Cuando el horizonte de observación se extiende hasta acumular una
+cuota fija de <span class="math inline">k</span> eventos sucesivos, el
+decaimiento monótono de la curva exponencial deja de describir el
+fenómeno, pues resulta cada vez más improbable que una serie completa de
+<span class="math inline">k</span> sucesos ocurra de manera casi
+instantánea alrededor de <span class="math inline">x = 0</span>. Para
+modelar esta acumulación temporal y conectar de forma unificada los
+cronómetros continuos con los conteos discretos de la <a
+href="#3-distribucion-de-poisson-y-proceso-de-poisson-discreto">distribución
+de Poisson</a>, es necesario construir primero la extensión analítica
+del factorial sobre los números reales y formular a partir de ella la
+distribución Gamma.</p>
+<h2  id="la-función-gamma-de-euler">1. La Función Gamma de Euler</h2>
+<p>En el ámbito discreto, el conteo de arreglos y la normalización de
+distribuciones dependen del factorial ordinario <span
+class="math inline">n! = n(n - 1)\cdots 1</span>, definido
+exclusivamente para números enteros no negativos. Al trasladar el
+análisis de tiempos de espera al dominio de los números reales
+positivos, surge la necesidad de disponer de una función continua que
+preserve la estructura multiplicativa del factorial y garantice que las
+curvas de densidad encierren un área total igual a la unidad. Esta
+herramienta analítica es la <strong>función Gamma</strong>, introducida
+por Leonhard Euler.</p>
+<h3  id="definición-impropia-y-convergencia">1.1. Definición Impropia y
+Convergencia</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 1:</strong> Función Gamma de Euler
+(<span class="math inline">\Gamma(\alpha)</span>)</span>
+  </div>
+  <div class="callout-content">
+<p>Para cualquier número real estrictamente positivo <span
+class="math inline">\alpha &gt; 0</span>, la <strong>función
+Gamma</strong>, denotada por <span
+class="math inline">\Gamma(\alpha)</span>, se define mediante la
+siguiente integral impropia de primera especie:</p>
+<p><span class="math display">\Gamma(\alpha) = \int_{0}^{+\infty}
+t^{\alpha - 1} e^{-t} \, dt</span></p>
+<p>En parte de la bibliografía del curso, esta integral se expresa de
+manera equivalente desplazando el exponente en una unidad como <span
+class="math inline">\Gamma(s + 1) = \int_{0}^{+\infty} x^{s} e^{-x} \,
+dx</span> para <span class="math inline">s &gt; -1</span>.</p>
+  </div>
+</div>
+<p>Para comprender el comportamiento de esta integral, basta observar la
+competencia entre los dos factores que componen su integrando a lo largo
+del semieje <span class="math inline">t \in (0, +\infty)</span>:</p>
+<ol type="1">
+<li><p><strong>Comportamiento cerca del origen (<span
+class="math inline">t \to 0^+</span>):</strong> Cuando <span
+class="math inline">0 &lt; \alpha &lt; 1</span>, el exponente <span
+class="math inline">\alpha - 1</span> es negativo, por lo que <span
+class="math inline">t^{\alpha - 1}</span> crece sin cota al acercarse a
+cero; sin embargo, al ser <span class="math inline">\alpha &gt;
+0</span>, la integral impropia en el extremo inferior converge
+siempre.</p></li>
+<li><p><strong>Comportamiento hacia el infinito (<span
+class="math inline">t \to +\infty</span>):</strong> Aunque la potencia
+<span class="math inline">t^{\alpha - 1}</span> crece indefinidamente
+cuando <span class="math inline">\alpha &gt; 1</span>, el factor
+exponencial <span class="math inline">e^{-t}</span> actúa como un
+amortiguador que decae mucho más rápido de lo que cualquier polinomio
+puede crecer, asegurando que el área encerrada bajo la curva sea siempre
+finita para todo <span class="math inline">\alpha \in
+\mathbb{R}^+</span>.</p></li>
+</ol>
+<h3  id="propiedad-recursiva-y-equivalencia-factorial">1.2. Propiedad
+Recursiva y Equivalencia Factorial</h3>
+<p>La utilidad operativa de la función Gamma reside en que satisface una
+ecuación funcional de recurrencia idéntica a la regla de descomposición
+del factorial ordinario.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Propiedad Recursiva y
+Equivalencia Factorial de <span
+class="math inline">\Gamma(\alpha)</span></span>
+  </div>
+  <div class="callout-content">
+<p>Para todo número real <span class="math inline">\alpha &gt; 0</span>,
+la función Gamma satisface la relación de recurrencia: <span
+class="math display">\Gamma(\alpha + 1) =
+\alpha\,\Gamma(\alpha)</span></p>
+<p>En particular, cuando el argumento es un número entero positivo <span
+class="math inline">k \in \mathbb{Z}^+</span>, la función Gamma colapsa
+exactamente en el factorial desplazado: <span
+class="math display">\Gamma(k) = (k - 1)! \qquad \big(\text{o
+equivalentemente, } \Gamma(s + 1) = s! \text{ para } s \in
+\mathbb{Z}_{\ge 0}\big)</span></p>
+  </div>
+</div>
+<p>Para demostrar esta propiedad partimos de la definición integral
+evaluada en <span class="math inline">\alpha + 1</span>:</p>
+<p><span class="math display">\Gamma(\alpha + 1) = \int_{0}^{+\infty}
+t^{(\alpha + 1) - 1} e^{-t} \, dt = \int_{0}^{+\infty} t^{\alpha} e^{-t}
+\, dt = \lim_{b \to +\infty} \int_{0}^{b} t^{\alpha} e^{-t} \,
+dt</span></p>
+<p>Aplicamos la fórmula de integración por partes <span
+class="math inline">\int u\,dv = uv - \int v\,du</span> eligiendo:</p>
+<p><span class="math display">u = t^{\alpha} \implies du =
+\alpha\,t^{\alpha - 1} \, dt, \qquad dv = e^{-t} \, dt \implies v =
+-e^{-t}</span></p>
+<p>Sustituimos ambos términos en la integral definida sobre <span
+class="math inline">[0, b]</span>:</p>
+<p><span class="math display">\int_{0}^{b} t^{\alpha} e^{-t} \, dt =
+\Big[ -t^{\alpha} e^{-t} \Big]_{0}^{b} - \int_{0}^{b}
+\left(-e^{-t}\right)\left(\alpha\,t^{\alpha - 1} \, dt\right) =
+-b^{\alpha} e^{-b} + 0^{\alpha} e^{0} + \alpha \int_{0}^{b} t^{\alpha -
+1} e^{-t} \, dt</span></p>
+<p>Al tomar el límite cuando <span class="math inline">b \to
++\infty</span>, el término <span class="math inline">b^{\alpha} e^{-b} =
+\frac{b^{\alpha}}{e^{b}}</span> tiende a cero por dominancia exponencial
+(aplicando sucesivamente la regla de L’Hôpital), mientras que <span
+class="math inline">0^{\alpha} = 0</span> dado que <span
+class="math inline">\alpha &gt; 0</span>. La integral restante converge
+por definición a <span class="math inline">\Gamma(\alpha)</span>:</p>
+<p><span class="math display">\Gamma(\alpha + 1) = 0 + \alpha
+\int_{0}^{+\infty} t^{\alpha - 1} e^{-t} \, dt = \alpha\,\Gamma(\alpha)
+\quad \blacksquare</span></p>
+<p>Calculamos ahora el caso base para <span class="math inline">\alpha =
+1</span> integrando directamente la exponencial pura:</p>
+<p><span class="math display">\Gamma(1) = \int_{0}^{+\infty} t^{1 - 1}
+e^{-t} \, dt = \int_{0}^{+\infty} e^{-t} \, dt = \lim_{b \to +\infty}
+\Big[ -e^{-t} \Big]_{0}^{b} = 0 - (-1) = 1</span></p>
+<p>Aplicando reiteradamente la propiedad recursiva <span
+class="math inline">\Gamma(k) = (k - 1)\Gamma(k - 1)</span> sobre un
+entero positivo <span class="math inline">k \ge 1</span>, encadenamos el
+producto descendente hasta alcanzar <span class="math inline">\Gamma(1)
+= 1</span>:</p>
+<p><span class="math display">\Gamma(k) = (k - 1)\Gamma(k -
+1)</span></p>
+<p><span class="math display">\Gamma(k) = (k - 1)(k - 2)\Gamma(k - 2) =
+\dots = (k - 1)(k - 2)\cdots(2)(1)\Gamma(1) = (k - 1)!</span></p>
+<p>Evaluando la integral mediante coordenadas polares en el plano se
+obtiene además el valor clásico <span class="math inline">\Gamma(1/2) =
+\sqrt{\pi}</span>, lo que permite evaluar <span
+class="math inline">\Gamma(\alpha)</span> para cualquier semientero
+positivo.</p>
+<h2  id="distribución-gamma">2. Distribución Gamma</h2>
+<p>Mientras que la distribución Exponencial mide el tiempo de espera
+hasta la primera ocurrencia, la distribución Gamma generaliza este
+cronómetro continuo para modelar el tiempo total que transcurre hasta
+registrar una cuota arbitraria de eventos sucesivos bajo una tasa
+homogénea constante.</p>
+<h3  id="formulación-paramétrica-y-parámetros-de-forma-y-tasa">2.1.
+Formulación Paramétrica y Parámetros de Forma y Tasa</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 2:</strong> Distribución Gamma</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una <a
+href="#1-variable-aleatoria">variable aleatoria continua</a>. Se dice
+que <span class="math inline">X</span> sigue una <strong>distribución
+Gamma</strong> con parámetro de forma <span class="math inline">\alpha
+&gt; 0</span> y parámetro de tasa <span class="math inline">\lambda &gt;
+0</span>, denotada como <span class="math inline">X \sim
+\mathrm{Gamma}(\alpha, \lambda)</span> o <span class="math inline">X
+\sim \mathrm{Gamma}(\alpha; \lambda)</span>, si su función de densidad
+de probabilidad está normalizada por <span
+class="math inline">\Gamma(\alpha)</span>.</p>
+<ul>
+<li><strong>Parámetros y recorrido:</strong> <span
+class="math inline">\alpha \in \mathbb{R}^+</span> (<strong>parámetro de
+forma</strong>, frecuentemente denotado como el entero <span
+class="math inline">k \in \mathbb{Z}^+</span> cuando representa un
+conteo de eventos) y <span class="math inline">\lambda \in
+\mathbb{R}^+</span> (<strong>parámetro de tasa</strong> unitaria de
+ocurrencia). El recorrido abarca el semieje real positivo:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = (0, \infty) \quad
+\big(\text{o } [0, \infty) \text{ según si se incluye el origen de
+medida nula}\big)</span></p>
+<ul>
+<li><strong>Función de Densidad de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">f(x) = \begin{cases}
+\dfrac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda x}
+&amp; \text{si } x &gt; 0 \\ 0 &amp; \text{si } x \le 0
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA) para Parámetros de
+Forma Enteros (<span class="math inline">\alpha = k \in
+\mathbb{Z}^+</span>):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x \le 0 \\ 1 - e^{-\lambda x}
+\displaystyle\sum_{i=0}^{k-1} \frac{(\lambda x)^i}{i!} &amp; \text{si }
+x &gt; 0 \end{cases}</span></p>
+  </div>
+</div>
+<p>Imaginemos un depósito de agua que se llena mediante gotas que caen
+de forma independiente a un ritmo promedio constante de <span
+class="math inline">\lambda</span> gotas por minuto. El parámetro de
+forma <span class="math inline">\alpha</span> (o <span
+class="math inline">k</span>) indica cuántas gotas deben acumularse en
+el recipiente para alcanzar la marca deseada, mientras que el parámetro
+<span class="math inline">\lambda</span> regula la velocidad del goteo.
+Si la meta es esperar una sola gota (<span class="math inline">\alpha =
+1</span>), como <span class="math inline">\Gamma(1) = 1</span> y <span
+class="math inline">x^0 = 1</span>, la densidad se simplifica
+exactamente a <span class="math inline">f(x) = \lambda e^{-\lambda
+x}</span>, demostrando que la distribución Exponencial es el caso
+particular <span class="math inline">\mathrm{Exp}(\lambda) \equiv
+\mathrm{Gamma}(1, \lambda)</span>.</p>
+<p>La validez de <span class="math inline">f(x)</span> como <a
+href="#2-funcion-de-densidad-de-probabilidad">función de densidad de
+probabilidad</a> legítima bajo los <a
+href="#2-la-funcion-probabilistica">axiomas de Kolmogórov</a> se
+comprueba de inmediato efectuando el cambio de variable adimensional
+<span class="math inline">t = \lambda x</span> (<span
+class="math inline">x = t/\lambda</span>, <span class="math inline">dx =
+dt/\lambda</span>) en la integral de normalización sobre <span
+class="math inline">(0, +\infty)</span>:</p>
+<p><span class="math display">\int_{-\infty}^{+\infty} f(x)\,dx =
+\int_{0}^{+\infty} \frac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha -
+1} e^{-\lambda x}\,dx = \frac{\lambda^{\alpha}}{\Gamma(\alpha)}
+\int_{0}^{+\infty} \left(\frac{t}{\lambda}\right)^{\alpha - 1} e^{-t}
+\frac{dt}{\lambda}</span></p>
+<p><span class="math display">\int_{-\infty}^{+\infty} f(x)\,dx =
+\frac{1}{\Gamma(\alpha)} \int_{0}^{+\infty} t^{\alpha - 1} e^{-t}\,dt =
+\frac{\Gamma(\alpha)}{\Gamma(\alpha)} = 1</span></p>
+<p>Por otro lado, cuando <span class="math inline">\alpha</span> no es
+un número entero, la integral indefinida <span
+class="math inline">\int_0^x f(t)\,dt</span> define la función Gamma
+incompleta y carece de expresión cerrada en términos de funciones
+elementales. En cambio, cuando <span class="math inline">\alpha = k \in
+\mathbb{Z}^+</span> (caso conocido en la literatura como distribución de
+Erlang), la integración por partes repetida produce la suma finita
+exacta indicada en la FDA.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text"><strong>Convención Alternativa de Parametrización (<span
+class="math inline">\mathrm{Gamma}(\alpha, \beta)</span> con Parámetro
+de Escala)</strong></span>
+  </div>
+  <div class="callout-content">
+<p>En parte de la literatura estadística (como en los textos de Wackerly
+o Meyer), la distribución Gamma se parametriza mediante el
+<strong>parámetro de escala</strong> <span class="math inline">\beta =
+\frac{1}{\lambda} &gt; 0</span> (que representa el tiempo medio entre
+eventos individuales) en lugar de la tasa <span
+class="math inline">\lambda</span>. Bajo esa convención alternativa, la
+densidad se escribe como <span class="math inline">f(x) =
+\frac{1}{\Gamma(\alpha)\beta^{\alpha}} x^{\alpha - 1}
+e^{-x/\beta}</span> para <span class="math inline">x &gt; 0</span>, la
+esperanza vale <span class="math inline">\mathbb{E}[X] =
+\alpha\beta</span> y la varianza vale <span
+class="math inline">\mathrm{Var}(X) = \alpha\beta^2</span>. Antes de
+evaluar cualquier fórmula, es indispensable verificar si el enunciado
+entrega una <strong>tasa de ocurrencia</strong> <span
+class="math inline">\lambda</span> (eventos por unidad de tiempo) o un
+<strong>tiempo medio inter-evento</strong> <span
+class="math inline">\beta = \mu_0 = 1/\lambda</span>.</p>
+  </div>
+</div>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 5-3 Modelos Continuos III - Distribución Gamma y la Trinidad del Proceso de Poisson - FDP y FDA de la Distribución Gamma.webp" alt="Distribución Gamma y la Trinidad del Proceso de Poisson - FDP y FDA de la Distribución Gamma" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribución Gamma y la Trinidad del Proceso de Poisson - FDP y FDA de
+la Distribución Gamma
+</figcaption>
+</figure>
+<h3 
+id="construcción-aditiva-a-partir-de-micro-ciclos-exponenciales">2.2.
+Construcción Aditiva a partir de Micro-Ciclos Exponenciales</h3>
+<p>Cuando el parámetro de forma es un entero positivo <span
+class="math inline">k \in \mathbb{Z}^+</span>, la variable aleatoria
+Gamma admite una interpretación física transparente como la suma de
+tiempos intermedios independientes entre sucesos consecutivos.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 2:</strong> Descomposición Convolutiva de
+<span class="math inline">\mathrm{Gamma}(k, \lambda)</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sean <span class="math inline">Y_1, Y_2, \dots, Y_k</span> variables
+aleatorias independientes e idénticamente distribuidas (i.i.d.) tales
+que cada <span class="math inline">Y_i \sim \mathrm{Exp}(\lambda)</span>
+representa el tiempo continuo transcurrido entre el evento <span
+class="math inline">(i - 1)</span>-ésimo y el <span
+class="math inline">i</span>-ésimo evento. Entonces, el tiempo total
+acumulado <span class="math inline">X</span> hasta registrar el <span
+class="math inline">k</span>-ésimo evento sigue una distribución Gamma
+con parámetros <span class="math inline">k</span> y <span
+class="math inline">\lambda</span>: <span class="math display">X =
+\sum_{i=1}^{k} Y_i = Y_1 + Y_2 + \dots + Y_k \sim \mathrm{Gamma}(k,
+\lambda)</span></p>
+  </div>
+</div>
+<p>Imaginemos una fila de atención en una taquilla bancaria donde un
+cliente observa que hay <span class="math inline">k - 1</span> personas
+delante de él y una siendo atendida en ese instante (<span
+class="math inline">k</span> servicios en total). Debido a la propiedad
+de <a href="#3-teorema-de-ausencia-de-memoria-y-tasa-de-riesgo">ausencia
+de memoria</a> de la distribución Exponencial, el tiempo restante para
+terminar con la persona actual (<span class="math inline">Y_1</span>) y
+los tiempos de atención de cada una de las personas siguientes (<span
+class="math inline">Y_2, \dots, Y_k</span>) son variables exponenciales
+independientes con idéntica tasa <span
+class="math inline">\lambda</span>. El tiempo total que deberá esperar
+nuestro cliente hasta ser despachado es exactamente la suma <span
+class="math inline">X = Y_1 + Y_2 + \dots + Y_k \sim \mathrm{Gamma}(k,
+\lambda)</span>.</p>
+<h3  id="deducción-directa-de-la-esperanza-matemática-y-la-varianza">2.3.
+Deducción Directa de la Esperanza Matemática y la Varianza</h3>
+<p>Gracias a la representación aditiva <span class="math inline">X =
+\sum_{i=1}^{k} Y_i</span>, podemos deducir el centro de masa y la
+dispersión de la distribución Gamma de manera inmediata sin necesidad de
+integrar potencias impropias.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 3:</strong> Esperanza Matemática y Varianza
+de la Distribución Gamma</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X \sim \mathrm{Gamma}(k,
+\lambda)</span> con <span class="math inline">k \in \mathbb{Z}^+</span>
+y <span class="math inline">\lambda &gt; 0</span> (o en general <span
+class="math inline">X \sim \mathrm{Gamma}(\alpha, \lambda)</span> con
+<span class="math inline">\alpha &gt; 0</span>). Su <a
+href="#1-esperanza-matematica">esperanza matemática</a> y su <a
+href="#3-medidas-de-dispersion-y-escalamiento">varianza</a> están dadas
+por:</p>
+<p><span class="math display">\mathbb{E}[X] = \frac{k}{\lambda}, \qquad
+\mathrm{Var}(X) = \frac{k}{\lambda^2}</span></p>
+<p>En términos del parámetro de forma general <span
+class="math inline">\alpha &gt; 0</span>, se cumple <span
+class="math inline">\mathbb{E}[X] = \dfrac{\alpha}{\lambda}</span> y
+<span class="math inline">\mathrm{Var}(X) =
+\dfrac{\alpha}{\lambda^2}</span>, con desviación estándar <span
+class="math inline">\sigma = \dfrac{\sqrt{\alpha}}{\lambda}</span>.</p>
+  </div>
+</div>
+<ol type="1">
+<li><strong>Deducción de la Esperanza Matemática:</strong> Expresamos
+<span class="math inline">X</span> como suma de <span
+class="math inline">k</span> micro-ciclos exponenciales <span
+class="math inline">Y_i \sim \mathrm{Exp}(\lambda)</span> y aplicamos la
+propiedad de linealidad de la esperanza matemática (la cual distribuye
+siempre sobre sumas finitas):</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] =
+\mathbb{E}\left[\sum_{i=1}^{k} Y_i\right] = \sum_{i=1}^{k}
+\mathbb{E}[Y_i]</span></p>
+<p>Sustituimos la media individual de cada variable exponencial (<span
+class="math inline">\mathbb{E}[Y_i] = \frac{1}{\lambda}</span>) dentro
+de la sumatoria de <span class="math inline">k</span> términos
+idénticos:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{i=1}^{k}
+\frac{1}{\lambda} = \underbrace{\frac{1}{\lambda} + \frac{1}{\lambda} +
+\dots + \frac{1}{\lambda}}_{k \text{ veces}} =
+\frac{k}{\lambda}</span></p>
+<ol start="2" type="1">
+<li><strong>Deducción de la Varianza:</strong> Aplicamos el operador
+varianza sobre la suma <span class="math inline">X = \sum_{i=1}^{k}
+Y_i</span>. Dado que los intervalos <span class="math inline">Y_1,
+\dots, Y_k</span> son estocásticamente independientes entre sí (<a
+href="#2-independencia-estadistica">independencia estadística</a>),
+todas las covarianzas cruzadas se anulan (<span
+class="math inline">\mathrm{Cov}(Y_i, Y_j) = 0</span> para todo <span
+class="math inline">i \neq j</span>), por lo que la varianza de la suma
+equivale exactamente a la suma de las varianzas individuales:</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) =
+\mathrm{Var}\left(\sum_{i=1}^{k} Y_i\right) = \sum_{i=1}^{k}
+\mathrm{Var}(Y_i)</span></p>
+<p>Sustituimos la varianza individual de cada etapa exponencial (<span
+class="math inline">\mathrm{Var}(Y_i) = \frac{1}{\lambda^2}</span>) y
+sumamos los <span class="math inline">k</span> términos constantes:</p>
+<p><span class="math display">\mathrm{Var}(X) = \sum_{i=1}^{k}
+\frac{1}{\lambda^2} = \underbrace{\frac{1}{\lambda^2} +
+\frac{1}{\lambda^2} + \dots + \frac{1}{\lambda^2}}_{k \text{ veces}} =
+\frac{k}{\lambda^2} \quad \blacksquare</span></p>
+<p>Para un parámetro real arbitrario <span class="math inline">\alpha
+&gt; 0</span>, el mismo resultado se verifica directamente mediante
+integración usando <span class="math inline">\Gamma(\alpha + 1) =
+\alpha\,\Gamma(\alpha)</span> y <span class="math inline">\Gamma(\alpha
++ 2) = (\alpha + 1)\alpha\,\Gamma(\alpha)</span>.</p>
+<h2  id="la-trinidad-del-proceso-estocástico-de-poisson">3. La Trinidad
+del Proceso Estocástico de Poisson</h2>
+<p>Un Proceso de Poisson homogéneo de tasa unitaria <span
+class="math inline">\lambda &gt; 0</span> describe una sucesión continua
+de eventos independientes que ocurren a lo largo del tiempo (como
+llamadas entrantes a una central telefónica, llegadas de clientes a una
+tienda o fallos aleatorios de luminarias en una planta industrial). La
+riqueza teórica de este proceso radica en que un mismo fenómeno
+estocástico puede observarse desde tres prismas matemáticos
+complementarios, unificando el dominio discreto del conteo con el
+dominio continuo del tiempo.</p>
+<h3  id="los-tres-prismas-del-proceso-de-poisson">3.1. Los Tres Prismas
+del Proceso de Poisson</h3>
+<p>Supongamos que los eventos ocurren de manera independiente a una tasa
+promedio constante de <span class="math inline">\lambda</span> sucesos
+por unidad de tiempo, generando tiempos inter-evento i.i.d. <span
+class="math inline">Y_1, Y_2, \dots, Y_k \sim
+\mathrm{Exp}(\lambda)</span>:</p>
+<ol type="1">
+<li><p><strong>Conteo en Intervalo Ciego (<span class="math inline">W
+\sim \mathrm{Poisson}(\lambda T)</span>):</strong> Si fijamos de
+antemano una ventana temporal rígida <span class="math inline">[0,
+T]</span> de longitud <span class="math inline">T &gt; 0</span> y
+contabilizamos cuántos eventos ocurren dentro de ese lapso sin registrar
+sus instantes exactos, la variable discreta <span class="math inline">W
+=</span> «número total de ocurrencias en <span class="math inline">[0,
+T]</span>» sigue una distribución <span
+class="math inline">\mathrm{Poisson}(\lambda T)</span> con media <span
+class="math inline">\mathbb{E}[W] = \lambda T</span>.</p></li>
+<li><p><strong>Tiempo de Primer Arribo (<span class="math inline">Y_1
+\sim \mathrm{Exp}(\lambda)</span>):</strong> Si encendemos un cronómetro
+continuo en <span class="math inline">t = 0</span> y lo detenemos en el
+instante exacto en que se produce la primera ocurrencia, el tiempo
+transcurrido <span class="math inline">Y_1</span> sigue una distribución
+<span class="math inline">\mathrm{Exp}(\lambda)</span> con media <span
+class="math inline">\mathbb{E}[Y_1] = \frac{1}{\lambda}</span>.</p></li>
+<li><p><strong>Tiempo Acumulado hasta el <span
+class="math inline">k</span>-ésimo Arribo (<span class="math inline">X
+\sim \mathrm{Gamma}(k, \lambda)</span>):</strong> Si el sistema requiere
+acumular una cuota predeterminada de <span class="math inline">k</span>
+ocurrencias antes de completar su ciclo o agotar sus unidades de
+respaldo, el tiempo continuo total <span class="math inline">X =
+\sum_{i=1}^k Y_i</span> sigue una distribución <span
+class="math inline">\mathrm{Gamma}(k, \lambda)</span> con media <span
+class="math inline">\mathbb{E}[X] = \frac{k}{\lambda}</span>.</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Prisma del Proceso de Poisson</strong></th>
+<th><strong>Variable Aleatoria</strong></th>
+<th><strong>Soporte</strong></th>
+<th><strong>Modelo Matemático</strong></th>
+<th><strong>Relación Física Cotidiana</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conteo en Intervalo Ciego</strong></td>
+<td><span class="math inline">W = \text{Eventos en } [0, T]</span></td>
+<td><span class="math inline">\{0, 1, 2, \dots\}</span></td>
+<td><span class="math inline">\mathrm{Poisson}(\lambda T)</span></td>
+<td>Cantidad de llamadas recibidas en una central durante un turno de
+<span class="math inline">T</span> horas.</td>
+</tr>
+<tr>
+<td><strong>Tiempo de Primer Arribo</strong></td>
+<td><span class="math inline">Y_1 = \text{Espera al 1er
+evento}</span></td>
+<td><span class="math inline">[0, \infty)</span></td>
+<td><span class="math inline">\mathrm{Exp}(\lambda)</span></td>
+<td>Tiempo continuo hasta que se funde la primera bombilla en una
+instalación.</td>
+</tr>
+<tr>
+<td><strong>Tiempo de Colapso por Cuota</strong></td>
+<td><span class="math inline">X = \text{Espera a } k\text{
+eventos}</span></td>
+<td><span class="math inline">[0, \infty)</span></td>
+<td><span class="math inline">\mathrm{Gamma}(k, \lambda)</span></td>
+<td>Tiempo total hasta que se agotan <span class="math inline">k</span>
+bombillos de repuesto consecutivos.</td>
+</tr>
+</tbody>
+</table>
+<h3 
+id="dualidad-estocástica-entre-tiempo-continuo-y-conteo-discreto">3.2.
+Dualidad Estocástica entre Tiempo Continuo y Conteo Discreto</h3>
+<p>Los tres prismas anteriores no son modelos aislados, sino caras
+equivalentes del mismo experimento aleatorio. En particular, la frontera
+temporal <span class="math inline">T</span> y la cuota entera de eventos
+<span class="math inline">k</span> establecen una equivalencia lógica
+exacta entre el evento continuo de supervivencia de una variable Gamma y
+el evento discreto de déficit en una variable de Poisson.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 4:</strong> Dualidad Estocástica entre Gamma
+y Poisson</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X \sim \mathrm{Gamma}(k,
+\lambda)</span> el tiempo continuo transcurrido hasta el <span
+class="math inline">k</span>-ésimo evento de un proceso de Poisson con
+tasa <span class="math inline">\lambda &gt; 0</span>, y sea <span
+class="math inline">W \sim \mathrm{Poisson}(\lambda T)</span> el conteo
+discreto de eventos ocurridos en el intervalo <span
+class="math inline">[0, T]</span>. Para todo tiempo <span
+class="math inline">T &gt; 0</span> y todo entero <span
+class="math inline">k \in \mathbb{Z}^+</span>, los eventos <span
+class="math inline">\{X &gt; T\}</span> y <span class="math inline">\{W
+&lt; k\}</span> son lógicamente idénticos: <span
+class="math display">\{X &gt; T\} \iff \{W &lt; k\} \iff \{W \le k -
+1\}</span></p>
+<p>En consecuencia, sus probabilidades coinciden exactamente:</p>
+<p><span class="math display">\mathbb{P}(X &gt; T) = 1 -
+F_{\mathrm{Gamma}}(T) = \mathbb{P}(W &lt; k) = \sum_{i=0}^{k-1}
+\frac{e^{-\lambda T} (\lambda T)^i}{i!}</span></p>
+<p>De forma complementaria, afirmar que el <span
+class="math inline">k</span>-ésimo evento ocurre a más tardar en el
+instante <span class="math inline">T</span> equivale a que ocurran al
+menos <span class="math inline">k</span> eventos en <span
+class="math inline">[0, T]</span>: <span
+class="math inline">\mathbb{P}(X \le T) = F_{\mathrm{Gamma}}(T) =
+\mathbb{P}(W \ge k) = 1 - \sum_{i=0}^{k-1} \frac{e^{-\lambda T} (\lambda
+T)^i}{i!}</span>.</p>
+  </div>
+</div>
+<p>La equivalencia lógica es transparente: decir que el <span
+class="math inline">k</span>-ésimo suceso tarda <strong>más</strong> de
+<span class="math inline">T</span> unidades de tiempo en aparecer (<span
+class="math inline">\{X &gt; T\}</span>) significa exactamente que, al
+cumplirse el instante <span class="math inline">T</span>, todavía no se
+había alcanzado la cuota de <span class="math inline">k</span>
+ocurrencias, es decir, que en el intervalo <span class="math inline">[0,
+T]</span> ocurrieron estrictamente menos de <span
+class="math inline">k</span> eventos (<span class="math inline">\{W &lt;
+k\}</span>). En el caso base <span class="math inline">k = 1</span>,
+esta identidad se reduce a <span class="math inline">\{Y_1 &gt; T\} \iff
+\{W = 0\}</span>, confirmando que la probabilidad de que el primer
+evento ocurra después de <span class="math inline">T</span> (<span
+class="math inline">e^{-\lambda T}</span>) es idéntica a la probabilidad
+de registrar cero eventos en <span class="math inline">[0, T]</span>
+(<span class="math inline">\frac{e^{-\lambda T}(\lambda T)^0}{0!} =
+e^{-\lambda T}</span>).</p>
+<p>Para demostrar analíticamente esta identidad a partir de la integral
+de supervivencia de <span class="math inline">X \sim \mathrm{Gamma}(k,
+\lambda)</span>, partimos de la definición de probabilidad continua
+sobre la cola derecha <span class="math inline">(T, +\infty)</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; T) = \int_{T}^{+\infty}
+f_X(x)\,dx = \int_{T}^{+\infty} \frac{\lambda^{k}}{(k - 1)!} x^{k - 1}
+e^{-\lambda x} \, dx</span></p>
+<p>Efectuamos el cambio de variable escalar <span class="math inline">u
+= \lambda x</span> (<span class="math inline">du = \lambda\,dx</span>),
+lo que transforma el límite inferior <span class="math inline">x =
+T</span> en <span class="math inline">u = \lambda T</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; T) = \frac{1}{(k - 1)!}
+\int_{\lambda T}^{+\infty} u^{k - 1} e^{-u} \, du</span></p>
+<p>Aplicamos integración por partes sobre <span
+class="math inline">\int_{\lambda T}^{+\infty} u^{k - 1} e^{-u} \,
+du</span> eligiendo <span class="math inline">v = u^{k - 1}</span>
+(<span class="math inline">dv = (k - 1)u^{k - 2}\,du</span>) y <span
+class="math inline">dw = e^{-u}\,du</span> (<span class="math inline">w
+= -e^{-u}</span>):</p>
+<p><span class="math display">\int_{\lambda T}^{+\infty} u^{k - 1}
+e^{-u} \, du = \lim_{b \to +\infty} \Big[ -u^{k - 1} e^{-u}
+\Big]_{\lambda T}^{b} + (k - 1) \int_{\lambda T}^{+\infty} u^{k - 2}
+e^{-u} \, du = (\lambda T)^{k - 1} e^{-\lambda T} + (k - 1)
+\int_{\lambda T}^{+\infty} u^{k - 2} e^{-u} \, du</span></p>
+<p>Dividiendo ambos miembros de la igualdad entre <span
+class="math inline">(k - 1)!</span> y simplificando <span
+class="math inline">\frac{k - 1}{(k - 1)!} = \frac{1}{(k -
+2)!}</span>:</p>
+<p><span class="math display">\frac{1}{(k - 1)!} \int_{\lambda
+T}^{+\infty} u^{k - 1} e^{-u} \, du = \frac{e^{-\lambda T} (\lambda
+T)^{k - 1}}{(k - 1)!} + \frac{1}{(k - 2)!} \int_{\lambda T}^{+\infty}
+u^{k - 2} e^{-u} \, du</span></p>
+<p>Iterando este mismo paso de integración por partes <span
+class="math inline">k - 1</span> veces sucesivas, el exponente de <span
+class="math inline">u</span> desciende unidad por unidad hasta alcanzar
+la integral elemental <span class="math inline">\int_{\lambda
+T}^{+\infty} e^{-u}\,du = e^{-\lambda T} = \frac{e^{-\lambda T}(\lambda
+T)^0}{0!}</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; T) = \frac{e^{-\lambda
+T} (\lambda T)^{k - 1}}{(k - 1)!} + \frac{e^{-\lambda T} (\lambda T)^{k
+- 2}}{(k - 2)!} + \dots + \frac{e^{-\lambda T} (\lambda T)^{1}}{1!} +
+\frac{e^{-\lambda T} (\lambda T)^{0}}{0!}</span></p>
+<p>Reordenando los <span class="math inline">k</span> sumandos desde
+<span class="math inline">i = 0</span> hasta <span class="math inline">i
+= k - 1</span>, reconocemos exactamente la suma de las masas puntuales
+de <span class="math inline">W \sim \mathrm{Poisson}(\lambda
+T)</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; T) = \sum_{i=0}^{k-1}
+\frac{e^{-\lambda T} (\lambda T)^i}{i!} = \mathbb{P}(W \le k - 1) =
+\mathbb{P}(W &lt; k) \quad \blacksquare</span></p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 5-3 Modelos Continuos III - Distribución Gamma y la Trinidad del Proceso de Poisson - Dualidad Estocástica entre la Gamma y la Poisson.webp" alt="Distribución Gamma y la Trinidad del Proceso de Poisson - Dualidad Estocástica entre la Gamma y la Poisson" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribución Gamma y la Trinidad del Proceso de Poisson - Dualidad
+Estocástica entre la Gamma y la Poisson
+</figcaption>
+</figure>
+<h2  id="síntesis-comparativa">4. Síntesis Comparativa</h2>
+<p>La distribución Gamma constituye la piedra angular de los modelos
+continuos de tiempo acumulado y engloba como casos particulares a varias
+familias fundamentales de la estadística teórica y aplicada:</p>
+<ul>
+<li><p><strong>Jerarquía de casos particulares:</strong></p>
+<ul>
+<li><p>Cuando el parámetro de forma vale <span
+class="math inline">\alpha = 1</span>, se cumple <span
+class="math inline">\Gamma(1) = 1</span> y la distribución Gamma colapsa
+exactamente en la distribución Exponencial: <span
+class="math inline">\mathrm{Gamma}(1, \lambda) \equiv
+\mathrm{Exp}(\lambda)</span>.</p></li>
+<li><p>Cuando el parámetro de forma es un entero positivo <span
+class="math inline">\alpha = k \in \mathbb{Z}^+</span>, recibe el nombre
+de <strong>distribución de Erlang</strong> (<span
+class="math inline">\mathrm{Erlang}(k, \lambda)</span>), admite
+interpretación exacta como suma de <span class="math inline">k</span>
+tiempos exponenciales i.i.d. y posee una FDA cerrada finita.</p></li>
+<li><p>Cuando <span class="math inline">\alpha = \nu/2</span> (con <span
+class="math inline">\nu \in \mathbb{Z}^+</span>) y <span
+class="math inline">\lambda = 1/2</span>, la distribución Gamma coincide
+exactamente con la <strong>distribución Chi-cuadrado</strong> con <span
+class="math inline">\nu</span> grados de libertad: <span
+class="math inline">\mathrm{Gamma}(\nu/2, 1/2) \equiv
+\chi^2_{\nu}</span>.</p></li>
+</ul></li>
+<li><p><strong>Propiedad reproductiva bajo tasa común e invarianza de
+escala:</strong> Si <span class="math inline">X_1 \sim
+\mathrm{Gamma}(\alpha_1, \lambda)</span> y <span class="math inline">X_2
+\sim \mathrm{Gamma}(\alpha_2, \lambda)</span> son variables
+independientes con la misma tasa <span
+class="math inline">\lambda</span>, su suma conserva la familia Gamma
+sumando sus parámetros de forma: <span class="math inline">X_1 + X_2
+\sim \mathrm{Gamma}(\alpha_1 + \alpha_2, \lambda)</span>. Además, para
+cualquier constante positiva <span class="math inline">c &gt; 0</span>,
+se cumple <span class="math inline">cX_1 \sim \mathrm{Gamma}(\alpha_1,
+\lambda / c)</span>.</p></li>
+<li><p><strong>Localización exacta de la moda:</strong> Cuando <span
+class="math inline">\alpha &gt; 1</span>, la función de densidad parte
+de <span class="math inline">f(0) = 0</span>, asciende hasta un máximo
+interior único ubicado en <span class="math inline">x_m = \frac{\alpha -
+1}{\lambda}</span> y luego decae hacia cero; cuando <span
+class="math inline">0 &lt; \alpha \le 1</span>, la curva es
+estrictamente decreciente con máximo en el origen.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Gamma</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notación</strong></td>
+<td><span class="math inline">X \sim \mathrm{Gamma}(\alpha,
+\lambda)</span> o <span class="math inline">X \sim \mathrm{Gamma}(k;
+\lambda)</span> (Erlang cuando <span class="math inline">\alpha = k \in
+\mathbb{Z}^+</span>)</td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><span class="math inline">\alpha \in \mathbb{R}^+</span> (parámetro
+de forma; <span class="math inline">k \in \mathbb{Z}^+</span> para
+conteo de eventos), <span class="math inline">\; \lambda \in
+\mathbb{R}^+</span> (tasa unitaria; <span class="math inline">\beta =
+1/\lambda</span> escala)</td>
+</tr>
+<tr>
+<td><strong>Soporte (<span
+class="math inline">\mathbb{R}_X</span>)</strong></td>
+<td><span class="math inline">(0, \infty)</span> (o <span
+class="math inline">[0, \infty)</span>)</td>
+</tr>
+<tr>
+<td><strong>FDP</strong></td>
+<td><span class="math inline">f(x) =
+\dfrac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda
+x}</span> para <span class="math inline">x &gt; 0</span></td>
+</tr>
+<tr>
+<td><strong>FDA</strong></td>
+<td>Para <span class="math inline">\alpha = k \in \mathbb{Z}^+</span>:
+<span class="math inline">\; F(x) = 1 - e^{-\lambda x}
+\displaystyle\sum_{i=0}^{k-1} \dfrac{(\lambda x)^i}{i!}</span> para
+<span class="math inline">x &gt; 0</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathbb{E}[X]</span></td>
+<td><span class="math inline">\dfrac{\alpha}{\lambda}</span> <span
+class="math inline">\quad \left(\text{o } \dfrac{k}{\lambda} \text{ para
+} \alpha = k\right)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathrm{Var}(X)</span></td>
+<td><span class="math inline">\dfrac{\alpha}{\lambda^2}</span> <span
+class="math inline">\quad \left(\text{o } \dfrac{k}{\lambda^2} \text{
+para } \alpha = k\right)</span></td>
+</tr>
+<tr>
+<td><strong>Tendencia Central y Asimetría</strong></td>
+<td>Moda en <span class="math inline">x_m = \dfrac{\alpha -
+1}{\lambda}</span> si <span class="math inline">\alpha &gt; 1</span>
+(<span class="math inline">0</span> si <span class="math inline">\alpha
+\le 1</span>); asimetría positiva con sesgo <span
+class="math inline">\gamma_1 = \dfrac{2}{\sqrt{\alpha}}</span></td>
+</tr>
+<tr>
+<td><strong>Propiedad Distintiva</strong></td>
+<td>Suma de <span class="math inline">k</span> variables <span
+class="math inline">\mathrm{Exp}(\lambda)</span> i.i.d.; dualidad exacta
+con Poisson (<span class="math inline">\{X &gt; T\} \iff \{W &lt;
+k\}</span>)</td>
+</tr>
+</tbody>
+</table>
+<h3  id="criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</h3>
+<p>Para identificar que un problema debe resolverse mediante la
+distribución Gamma y no confundirla con la Exponencial o la Poisson,
+conviene revisar tres pistas en el enunciado:</p>
+<ul>
+<li><p><strong>Tiempo continuo acumulado hasta completar una cuota de
+<span class="math inline">k</span> eventos:</strong> A diferencia de la
+Exponencial (que mide la espera hasta el <strong>primer</strong>
+suceso), la Gamma mide el tiempo continuo total transcurrido hasta que
+ocurren <strong><span class="math inline">k</span> sucesos
+consecutivos</strong> (<span class="math inline">k \ge 2</span>) bajo
+una tasa constante <span class="math inline">\lambda</span>. Se detecta
+en frases como «duración conjunta de <span class="math inline">k</span>
+bombillos consecutivos», «tiempo hasta que ocurra el <span
+class="math inline">k</span>-ésimo fallo que colapsa el sistema» o
+«tiempo total para atender a <span class="math inline">k</span> clientes
+en secuencia».</p></li>
+<li><p><strong>Suma de etapas exponenciales idénticas:</strong> Cuando
+un proceso se divide en <span class="math inline">k</span> fases
+secuenciales e independientes cuya duración individual sigue una
+distribución Exponencial con exactamente la misma media <span
+class="math inline">\mu_0 = 1/\lambda</span>, el tiempo total de
+recorrido sigue automáticamente <span
+class="math inline">\mathrm{Gamma}(k, \lambda)</span>.</p></li>
+<li><p><strong>Enunciado dado directamente con función Gamma o
+parámetros de forma y escala:</strong> Si el problema especifica una
+variable continua positiva con parámetro de forma <span
+class="math inline">\alpha</span> (entero o fraccionario) y parámetro de
+tasa <span class="math inline">\lambda</span> (o escala <span
+class="math inline">\beta = 1/\lambda</span>), se aplica directamente la
+formulación general de la distribución Gamma.</p></li>
+</ul>
+<h3  id="compromisos-de-modelado-y-cálculo-trade-offs">4.2. Compromisos
+de Modelado y Cálculo (‘Trade-offs’)</h3>
+<p>La equivalencia entre la cola de la distribución Gamma y la acumulada
+de Poisson, junto con su comportamiento asintótico, ofrece herramientas
+operativas decisivas en la resolución de problemas reales:</p>
+<ul>
+<li><p><strong>Integración analítica de la FDA de Gamma frente al conteo
+poissoniano:</strong> Evaluar directamente <span
+class="math inline">\mathbb{P}(X \le T)</span> o <span
+class="math inline">\mathbb{P}(X &gt; T)</span> para una variable <span
+class="math inline">X \sim \mathrm{Gamma}(k, \lambda)</span> con un
+parámetro de forma grande (por ejemplo, <span class="math inline">k =
+8</span>) mediante cálculo integral obliga a ejecutar integración por
+partes <span class="math inline">k - 1 = 7</span> veces consecutivas, un
+procedimiento extenso y propenso a errores aritméticos. Trasladar el
+problema al dominio discreto mediante la dualidad <span
+class="math inline">\{X &gt; T\} \iff \{W &lt; k\}</span> elimina el
+cálculo integral y permite obtener el resultado exacto evaluando una
+sumatoria finita de <span class="math inline">k</span> términos en
+complejidad lineal <span class="math inline">O(k)</span>.</p></li>
+<li><p><strong>Validez de la tasa homogénea frente al envejecimiento de
+equipos:</strong> Asumir que el tiempo hasta el <span
+class="math inline">k</span>-ésimo evento sigue una distribución <span
+class="math inline">\mathrm{Gamma}(k, \lambda)</span> exige que cada
+etapa o unidad de respaldo posea una tasa instantánea de fallo constante
+<span class="math inline">\lambda</span> sin deterioro acumulativo.
+Cuando los repuestos almacenados o las etapas de un proceso sufren
+desgaste progresivo por el paso del tiempo, la tasa deja de ser
+homogénea y el modelo Gamma puro subestima los fallos tardíos.</p></li>
+<li><p><strong>Convergencia asintótica hacia la distribución
+Normal:</strong> A medida que crece el parámetro de forma <span
+class="math inline">\alpha</span> (en la práctica cuando <span
+class="math inline">\alpha \ge 30</span>), el coeficiente de asimetría
+<span class="math inline">\gamma_1 = \frac{2}{\sqrt{\alpha}}</span>
+tiende a cero y la curva Gamma pierde su sesgo positivo, pudiendo
+aproximarse mediante una distribución Normal <span
+class="math inline">\mathcal{N}\left(\mu = \frac{\alpha}{\lambda}, \,
+\sigma^2 = \frac{\alpha}{\lambda^2}\right)</span>.</p></li>
+</ul>
+<h2  id="ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</h2>
+<h3 
+id="reemplazo-continuo-de-bombillos-en-una-instalación-industrial">5.1.
+Reemplazo Continuo de Bombillos en una Instalación Industrial</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Duración Acumulada de Dos
+Bombillos Consecutivos</span>
+  </div>
+  <div class="callout-content">
+<p>En una nave industrial, cada bombillo funciona de manera continua e
+ininterrumpida hasta que se quema, siendo reemplazado inmediatamente por
+otro nuevo e idéntico. La duración de cada bombillo sigue una
+distribución exponencial con una esperanza de vida de <span
+class="math inline">1\,200\text{ horas}</span> (asumiendo meses exactos
+de <span class="math inline">30\text{ días}</span>). Sea <span
+class="math inline">W</span> la duración conjunta (en meses) de <span
+class="math inline">2</span> bombillos consecutivos. Determine la
+distribución de <span class="math inline">W</span>, su tiempo medio
+esperado de duración, la probabilidad de que ambos bombillos duren en
+total más de <span class="math inline">3\text{ meses}</span> y verifique
+la dualidad entre el tiempo de supervivencia de un solo bombillo más
+allá de <span class="math inline">5\text{ meses}</span> y el conteo de
+bombillos reemplazados en ese lapso.</p>
+  </div>
+</div>
+<p>En este ejercicio clásico de la guía del curso extendemos el análisis
+de un único bombillo exponencial hacia la duración acumulada de dos
+unidades consecutivas. Dado que cada bombillo se reemplaza al instante
+de fundirse y su vida útil es independiente de la anterior con media
+<span class="math inline">\mu = 1\,200\text{ horas}</span>, la duración
+total de dos bombillos corresponde a la suma de dos variables
+exponenciales idénticas.</p>
+<p>La finalidad es homogeneizar primero las unidades temporales en meses
+para obtener la tasa unitaria <span class="math inline">\lambda</span>,
+identificar el modelo Gamma resultante para <span class="math inline">k
+= 2</span>, evaluar la probabilidad de supervivencia conjunta más allá
+de <span class="math inline">3\text{ meses}</span> mediante la suma de
+Poisson asociada y comprobar explícitamente la equivalencia lógica entre
+la cola continua y el conteo nulo de eventos en <span
+class="math inline">5\text{ meses}</span>.</p>
+<ol type="1">
+<li>Convertimos la esperanza de vida de un bombillo de <span
+class="math inline">1\,200\text{ horas}</span> a meses (<span
+class="math inline">30\text{ días/mes} \times 24\text{ horas/día} =
+720\text{ horas/mes}</span>) y obtenemos la tasa unitaria de fallo <span
+class="math inline">\lambda</span> como su inverso multiplicativo.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[Y_i] = \frac{1\,200}{30 \cdot
+24} = \frac{1\,200}{720} = \frac{5}{3}\text{ meses} \implies \lambda =
+\frac{1}{\mathbb{E}[Y_i]} = \frac{3}{5}\text{ bombillos/mes}</span></p>
+<ol start="2" type="1">
+<li>Definimos <span class="math inline">W = Y_1 + Y_2</span> como la
+suma de las duraciones independientes de <span class="math inline">k =
+2</span> bombillos consecutivos con <span class="math inline">Y_i \sim
+\mathrm{Exp}(\frac{3}{5})</span>, establecemos el modelo <span
+class="math inline">W \sim \mathrm{Gamma}\left(k = 2; \lambda =
+\frac{3}{5}\right)</span> y calculamos su tiempo medio esperado.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[W] = \frac{k}{\lambda} =
+\frac{2}{\frac{3}{5}} = \frac{10}{3} \approx 3.3333\text{
+meses}</span></p>
+<ol start="3" type="1">
+<li>Planteamos la probabilidad de que los <span
+class="math inline">2</span> bombillos duren más de <span
+class="math inline">T = 3\text{ meses}</span> (<span
+class="math inline">\mathbb{P}(W &gt; 3)</span>) aplicando la dualidad
+estocástica con <span class="math inline">k = 2</span> y parámetro <span
+class="math inline">\lambda T = \left(\frac{3}{5}\right)(3) =
+\frac{9}{5} = 1.8</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(W &gt; 3) = 1 - F_W(3) =
+\sum_{i=0}^{2 - 1} \frac{e^{-9/5}\left(\frac{9}{5}\right)^i}{i!} =
+e^{-9/5}\left(1 + \frac{9}{5}\right) = \frac{14}{5}e^{-1.8} \approx
+0.4628 \quad (46.28\%)</span></p>
+<ol start="4" type="1">
+<li>Verificamos finalmente la dualidad estocástica en el horizonte <span
+class="math inline">T = 5\text{ meses}</span> para <span
+class="math inline">k = 1</span>: la probabilidad de que el primer
+bombillo dure más de <span class="math inline">5\text{ meses}</span>
+(<span class="math inline">Y_1 &gt; 5</span>) coincide exactamente con
+la probabilidad de que el conteo de bombillos quemados <span
+class="math inline">N \sim \mathrm{Poisson}\left(\lambda T = \frac{3}{5}
+\cdot 5 = 3\right)</span> sea igual a cero (<span class="math inline">N
+= 0</span>).</li>
+</ol>
+<p><span class="math display">\mathbb{P}(Y_1 &gt; 5) =
+e^{-\left(\frac{3}{5}\right)(5)} = e^{-3} \approx 0.0498, \qquad
+\mathbb{P}(N = 0) = \frac{e^{-3} \cdot 3^0}{0!} = e^{-3} \approx
+0.0498</span></p>
+<h3 
+id="tolerancia-a-fallos-en-un-sistema-de-iluminación-de-emergencia">5.2.
+Tolerancia a Fallos en un Sistema de Iluminación de Emergencia</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Supervivencia de un Sistema
+con Cuatro Unidades de Respaldo</span>
+  </div>
+  <div class="callout-content">
+<p>Un sistema de iluminación de emergencia en una planta industrial
+opera con una luminaria principal y cuenta con un inventario de <span
+class="math inline">4</span> luminarias de repuesto idénticas que entran
+en servicio inmediatamente cada vez que falla la unidad activa, por lo
+que el sistema tolera hasta <span class="math inline">4</span> fallos
+antes de quedar fuera de servicio (<span class="math inline">k =
+5</span> fallos provocan la detención total). Los fallos ocurren de
+manera independiente a una tasa constante de <span
+class="math inline">\lambda = 0.5\text{ fallos/año}</span>. Calcule el
+tiempo medio esperado hasta la detención total del sistema y la
+probabilidad de que opere sin interrupción durante más de <span
+class="math inline">6\text{ años}</span> utilizando la dualidad con la
+distribución de Poisson.</p>
+  </div>
+</div>
+<p>En este caso de estudio modelamos la fiabilidad de un sistema con
+redundancia secuencial pasiva, donde cada fallo consume una unidad
+disponible hasta agotar las cinco luminarias (la principal más cuatro
+repuestos). Dado que los tiempos entre fallos consecutivos son
+exponenciales e independientes con tasa <span
+class="math inline">\lambda = 0.5\text{ fallos/año}</span>, el tiempo
+continuo acumulado hasta el quinto fallo sigue una distribución
+Gamma.</p>
+<p>Lo que se busca es calcular primero el horizonte promedio de
+operación total del conjunto mediante la esperanza de la distribución
+Gamma, y luego evaluar la probabilidad de supervivencia más allá de
+<span class="math inline">T = 6\text{ años}</span> transformando la
+desigualdad continua <span class="math inline">\{X &gt; 6\}</span> en la
+suma discreta equivalente <span class="math inline">\{W &lt; 5\}</span>
+sobre un conteo de Poisson.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«tiempo continuo en años hasta ocurrir el <span
+class="math inline">5.\text{º}</span> fallo», identificamos los
+parámetros <span class="math inline">k = 5</span> y <span
+class="math inline">\lambda = 0.5\text{ fallos/año}</span> del modelo
+<span class="math inline">X \sim \mathrm{Gamma}(k = 5; \lambda =
+0.5)</span>, y calculamos el tiempo medio esperado hasta la detención
+del sistema.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{k}{\lambda} =
+\frac{5}{0.5} = 10\text{ años}</span></p>
+<ol start="2" type="1">
+<li>Aplicamos el principio de dualidad estocástica para traducir el
+evento continuo <span class="math inline">\{X &gt; 6\}</span> («el
+quinto fallo ocurre después de <span class="math inline">6\text{
+años}</span>») al evento discreto equivalente <span
+class="math inline">\{W &lt; 5\} \iff \{W \le 4\}</span> («ocurren a lo
+sumo <span class="math inline">4</span> fallos en el intervalo <span
+class="math inline">[0, 6]\text{ años}</span>»), donde <span
+class="math inline">W \sim \mathrm{Poisson}(\lambda T)</span> con
+parámetro <span class="math inline">\lambda T = (0.5)(6) =
+3</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 6) = \mathbb{P}(W &lt;
+5) = \mathbb{P}(W \le 4) = \sum_{i=0}^{4} \frac{e^{-3} \cdot
+3^i}{i!}</span></p>
+<ol start="3" type="1">
+<li>Desarrollamos y sumamos los cinco primeros términos factoriales de
+la distribución <span class="math inline">\mathrm{Poisson}(3)</span>
+desde <span class="math inline">i = 0</span> hasta <span
+class="math inline">i = 4</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 6) =
+e^{-3}\left(\frac{3^0}{0!} + \frac{3^1}{1!} + \frac{3^2}{2!} +
+\frac{3^3}{3!} + \frac{3^4}{4!}\right) = e^{-3}\left(1 + 3 + 4.5 + 4.5 +
+3.375\right) = 16.375\,e^{-3}</span></p>
+<ol start="4" type="1">
+<li>Evaluamos numéricamente el producto exponencial (<span
+class="math inline">e^{-3} \approx 0.049787</span>) para obtener la
+probabilidad exacta de que el sistema sobreviva más de <span
+class="math inline">6\text{ años}</span> sin quedar fuera de
+servicio.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 6) \approx
+(16.375)(0.049787) \approx 0.8153 \quad (81.53\%)</span></p>
+<h3 
+id="tiempo-total-en-un-circuito-secuencial-de-revisión-vehicular">5.3.
+Tiempo Total en un Circuito Secuencial de Revisión Vehicular</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 3:</strong> Duración Acumulada en una
+Línea de Inspección de Tres Etapas</span>
+  </div>
+  <div class="callout-content">
+<p>Un centro de revisión técnica vehicular consta de <span
+class="math inline">3</span> estaciones secuenciales e independientes
+(inspección visual, prueba de frenos y medición de emisiones). El tiempo
+de atención en cada estación sigue una distribución exponencial con una
+media de <span class="math inline">10\text{ minutos}</span> por
+vehículo. Determine la distribución exacta del tiempo total de
+inspección <span class="math inline">X</span>, calcule su desviación
+estándar y halle la probabilidad de que un vehículo demore más de <span
+class="math inline">45\text{ minutos}</span> en completar las tres
+etapas.</p>
+  </div>
+</div>
+<p>En este ejercicio cotidiano analizamos un proceso de servicio
+dividido en tres fases consecutivas e independientes que comparten
+exactamente la misma duración promedio. Al tratarse de la suma de tres
+tiempos exponenciales independientes e idénticamente distribuidos, la
+variable aleatoria que mide la duración total del recorrido sigue una
+distribución Gamma con parámetro de forma entero <span
+class="math inline">k = 3</span>.</p>
+<p>La finalidad es convertir primero la media de atención de cada
+estación en su tasa unitaria <span class="math inline">\lambda</span>,
+formular el modelo Gamma resultante, calcular su desviación estándar
+mediante la propiedad aditiva de varianzas independientes y evaluar la
+probabilidad de exceder los <span class="math inline">45\text{
+minutos}</span> aplicando la dualidad estocástica con Poisson.</p>
+<ol type="1">
+<li>Transformamos el tiempo medio de cada estación (<span
+class="math inline">\mu_i = 10\text{ minutos}</span>) en la tasa
+unitaria de servicio <span class="math inline">\lambda</span>, e
+identificamos que la suma <span class="math inline">X = Y_1 + Y_2 +
+Y_3</span> de las <span class="math inline">k = 3</span> etapas
+independientes sigue una distribución <span class="math inline">X \sim
+\mathrm{Gamma}(k = 3; \lambda = 0.1)</span>.</li>
+</ol>
+<p><span class="math display">\mu_i = 10\text{ min} \implies \lambda =
+\frac{1}{\mu_i} = \frac{1}{10} = 0.1\text{ etapas/min} \implies X \sim
+\mathrm{Gamma}(3; 0.1)</span></p>
+<ol start="2" type="1">
+<li>Calculamos la esperanza matemática <span
+class="math inline">\mathbb{E}[X]</span>, la varianza <span
+class="math inline">\mathrm{Var}(X)</span> y la desviación estándar
+<span class="math inline">\sigma</span> del tiempo total de revisión
+empleando las fórmulas cerradas de la distribución Gamma.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{k}{\lambda} =
+\frac{3}{0.1} = 30\text{ min}, \qquad \mathrm{Var}(X) =
+\frac{k}{\lambda^2} = \frac{3}{(0.1)^2} = 300\text{ min}^2 \implies
+\sigma = \sqrt{300} = 10\sqrt{3} \approx 17.3205\text{ min}</span></p>
+<ol start="3" type="1">
+<li>Planteamos la probabilidad de que la inspección completa tarde más
+de <span class="math inline">T = 45\text{ minutos}</span> (<span
+class="math inline">\mathbb{P}(X &gt; 45)</span>) utilizando la dualidad
+con <span class="math inline">W \sim \mathrm{Poisson}(\lambda T)</span>,
+donde <span class="math inline">\lambda T = (0.1)(45) = 4.5</span> y la
+suma se extiende hasta <span class="math inline">k - 1 = 2</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 45) = \mathbb{P}(W &lt;
+3) = \mathbb{P}(W \le 2) = \sum_{i=0}^{2} \frac{e^{-4.5} (4.5)^i}{i!} =
+e^{-4.5}\left(\frac{(4.5)^0}{0!} + \frac{(4.5)^1}{1!} +
+\frac{(4.5)^2}{2!}\right)</span></p>
+<ol start="4" type="1">
+<li>Desarrollamos los tres términos de la sumatoria y multiplicamos por
+<span class="math inline">e^{-4.5} \approx 0.011109</span> para obtener
+la probabilidad exacta solicitada.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 45) = e^{-4.5}\left(1 +
+4.5 + 10.125\right) = 15.625\,e^{-4.5} \approx (15.625)(0.011109)
+\approx 0.1736 \quad (17.36\%)</span></p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><p><strong>Meyer, Paul L.</strong> <em>Probabilidad y Aplicaciones
+Estadísticas</em> (Edición revisada). Addison-Wesley
+Iberoamericana.</p></li>
+<li><p><strong>Feller, William.</strong> <em>An Introduction to
+Probability Theory and Its Applications</em>, Vol. I (3.ª ed.). John
+Wiley &amp; Sons, Inc., Nueva York, 1968. Capítulos 1, 2 y 3.</p></li>
+<li><p><strong>Riordan, John.</strong> <em>An Introduction to
+Combinatorial Analysis</em>. Dover Publications, Mineola, Nueva York,
+2002.</p></li>
+<li><p><strong>Parzen, Emanuel.</strong> <em>Modern Probability Theory
+and Its Applications</em>. John Wiley &amp; Sons, Inc., Nueva York,
+1960.</p></li>
+<li><p><strong>Lipschutz, Seymour.</strong> <em>Probabilidad</em>.
+McGraw-Hill, México, 1970.</p></li>
+<li><p><strong>Universidad Central de Venezuela (UCV), Facultad de
+Ciencias, Escuela de Computación.</strong> <em>Probabilidad y
+Estadística</em>. Caracas, Venezuela, 2023.</p></li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

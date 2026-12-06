@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial | Druxorey</title>
+  <meta name="description" content="La distribución Uniforme Discreta, la distribución de Bernoulli y la distribución Binomial constituyen las familias paramétricas fundamentales para modelar fenómenos estocásticos de naturaleza discreta. Mediante el análisis de la esperanza matemática, la varianza y las secuencias de ensayos independientes, estas herramientas probabilísticas permiten cuantificar la incertidumbre y el comportamiento de eventos aleatorios en múltiples aplicaciones científicas y de ingeniería.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#distribución-uniforme-discreta">1. Distribución Uniforme
+Discreta</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#formulación-paramétrica">1.1. Formulación Paramétrica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática">1.2. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza">1.3. Deducción de la Varianza</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-de-bernoulli">2. Distribución de Bernoulli</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#el-ensayo-binario-elemental">2.1. El Ensayo Binario
+Elemental</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática-1">2.2. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza-1">2.3. Deducción de la Varianza</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#varianza-máxima-y-peor-caso-estocástico">2.4. Varianza Máxima y
+Peor Caso Estocástico</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-binomial">3. Distribución Binomial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#secuencia-de-ensayos-independientes">3.1. Secuencia de Ensayos
+Independientes</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática-2">3.2. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza-2">3.3. Deducción de la Varianza</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#morfología-de-la-distribución-binomial-según-q">3.3. Morfología
+de la Distribución Binomial según q</a></li>
+<li class="toc-item"><a class="toc-link" href="#síntesis-comparativa">4. Síntesis Comparativa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#consideraciones-computacionales-y-límites-de-aplicación">4.2.
+Consideraciones Computacionales y Límites de Aplicación</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-analítica-de-balanceo-uniforme">5.1. Deducción
+Analítica de Balanceo Uniforme</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#control-de-redundancia-en-transmisión-de-paquetes">5.2. Control
+de Redundancia en Transmisión de Paquetes</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Probabilidad y Estadistica</div>
+          <h1 class="article-title">Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 4.1</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>distribución Uniforme Discreta</strong>,
+la <strong>distribución de Bernoulli</strong> y la <strong>distribución
+Binomial</strong> constituyen las familias paramétricas fundamentales
+para modelar fenómenos estocásticos de naturaleza discreta. Mediante el
+análisis de la <strong>esperanza matemática</strong>,
+la <strong>varianza</strong> y las secuencias de ensayos independientes,
+estas herramientas probabilísticas permiten cuantificar la incertidumbre
+y el comportamiento de eventos aleatorios en múltiples aplicaciones
+científicas y de ingeniería.</p>
+  </div>
+</div>
+<p>En la observación de fenómenos sujetos al azar, múltiples situaciones
+cotidianas y experimentos científicos se comportan de formas similares.
+Lanzar un dado, verificar si un artículo fabricado cumple los estándares
+de calidad o contar cuántos lanzamientos libres encesta un jugador de
+baloncesto en una serie de intentos responden a mecanismos
+probabilísticos recurrentes. Construir desde cero la tabla de
+probabilidades para cada caso nuevo resultaría lento y propenso a
+errores cuando el número de resultados posibles crece. Para resolver
+esta dificultad, la teoría de la probabilidad agrupa los experimentos
+que comparten una misma lógica generativa en familias paramétricas bien
+caracterizadas.</p>
+<h2  id="distribución-uniforme-discreta">1. Distribución Uniforme
+Discreta</h2>
+<p>Cuando un experimento aleatorio selecciona un elemento dentro de un
+rango acotado de números enteros sin favorecer a ninguno en particular,
+nos encontramos frente al equivalente directo del <a
+href="#3-enfoques-metodologicos-de-asignacion-probabilistica">modelo
+clásico de Laplace</a>. En lugar de calcular cocientes de cardinalidades
+en cada ocasión, toda la estructura del fenómeno queda determinada por
+los dos extremos enteros que delimitan el intervalo de resultados
+posibles.</p>
+<h3  id="formulación-paramétrica">1.1. Formulación Paramétrica</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 1:</strong> Distribución Uniforme
+Discreta</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una <a
+href="#1-variable-aleatoria">variable aleatoria discreta</a>. Se dice
+que <span class="math inline">X</span> sigue una <strong>distribución
+Uniforme Discreta</strong> con parámetros enteros <span
+class="math inline">a</span> y <span class="math inline">b</span>
+(sujetos a <span class="math inline">a \le b</span>), denotada como
+<span class="math inline">X \sim \mathrm{DUnif}(a; b)</span>, si asume
+cada valor entero en el intervalo cerrado <span class="math inline">[a,
+b]</span> con idéntica probabilidad.</p>
+<ul>
+<li><strong>Parámetros y recorrido:</strong> <span
+class="math inline">a, b \in \mathbb{Z}</span> con <span
+class="math inline">a \le b</span>, y recorrido finito:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = \{a, a + 1, a + 2, \dots,
+b\}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x) = \begin{cases} \dfrac{1}{b - a + 1}
+&amp; \text{si } x \in \{a, a + 1, \dots, b\} \\ 0 &amp; \text{en otro
+caso} \end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; a \\ \dfrac{\lfloor x \rfloor - a + 1}{b - a +
+1} &amp; \text{si } a \le x &lt; b \\ 1 &amp; \text{si } x \ge b
+\end{cases}</span></p>
+<p>donde <span class="math inline">\lfloor x \rfloor</span> representa
+la función parte entera (piso) de <span class="math inline">x</span>
+(denotada también como <span class="math inline">[x]</span> en parte de
+la literatura del curso).</p>
+  </div>
+</div>
+<p>Esta distribución funciona exactamente como un bombo de rifa
+tradicional que contiene boletos numerados de forma correlativa desde
+<span class="math inline">a</span> hasta <span
+class="math inline">b</span>, todos del mismo tamaño y peso. Al extraer
+un boleto, ningún número tiene ventaja física sobre otro: cada boleto
+concentra exactamente una fracción idéntica de la masa total de
+probabilidad.</p>
+<p>La deducción de su <a
+href="#2-funcion-de-densidad-de-probabilidad">función de masa de
+probabilidad</a> parte del axioma de normalización de los <a
+href="#2-la-funcion-probabilistica">axiomas de Kolmogórov</a>, que exige
+que la suma de todas las probabilidades sea igual a <span
+class="math inline">1</span>. Como entre <span
+class="math inline">a</span> y <span class="math inline">b</span>
+inclusive existen exactamente <span class="math inline">b - a + 1</span>
+números enteros, repartir la unidad en partes iguales asigna a cada
+punto el peso constante <span class="math inline">p(x) = \frac{1}{b - a
++ 1}</span>.</p>
+<p>Por su parte, la <a
+href="#3-funcion-de-distribucion-acumulada-fda">función de distribución
+acumulada</a> <span class="math inline">F(x) = \mathbb{P}(X \le
+x)</span> suma las probabilidades puntuales desde el límite inferior
+<span class="math inline">a</span> hasta el mayor entero que no supera
+el punto de corte <span class="math inline">x</span>, es decir, <span
+class="math inline">\lfloor x \rfloor</span>:</p>
+<p><span class="math display">F(x) = \sum_{t=a}^{\lfloor x \rfloor} p(t)
+= \sum_{t=a}^{\lfloor x \rfloor} \frac{1}{b - a + 1} = \frac{1}{b - a +
+1} \sum_{t=a}^{\lfloor x \rfloor} 1 = \frac{\lfloor x \rfloor - a + 1}{b
+- a + 1}</span></p>
+<p>A medida que <span class="math inline">x</span> avanza sobre la recta
+real, <span class="math inline">F(x)</span> permanece constante entre
+enteros consecutivos y sube mediante peldaños verticales uniformes de
+altura <span class="math inline">\frac{1}{b - a + 1}</span> en cada
+entero del soporte hasta alcanzar el valor <span
+class="math inline">1</span> en <span class="math inline">x =
+b</span>.</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-1 Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la Distribución Uniforme Discreta.webp" alt="Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la Distribución Uniforme Discreta" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la
+Distribución Uniforme Discreta
+</figcaption>
+</figure>
+<h3  id="deducción-de-la-esperanza-matemática">1.2. Deducción de la
+Esperanza Matemática</h3>
+<p>Para localizar el centro de equilibrio de una variable aleatoria
+<span class="math inline">X \sim \mathrm{DUnif}(a; b)</span>, partimos
+de la definición formal de <a href="#1-esperanza-matematica">esperanza
+matemática</a> discreta evaluada sobre el soporte finito <span
+class="math inline">\{a, a + 1, \dots, b\}</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{x=a}^{b} x \cdot
+p(x)</span></p>
+<p>Sustituimos la función de masa constante <span
+class="math inline">p(x) = \frac{1}{b - a + 1}</span> y, dado que este
+factor no depende del índice <span class="math inline">x</span>, lo
+extraemos fuera de la sumatoria por linealidad:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{x=a}^{b} x
+\left(\frac{1}{b - a + 1}\right) = \frac{1}{b - a + 1} \sum_{x=a}^{b}
+x</span></p>
+<p>La sumatoria interna corresponde a una progresión aritmética de <span
+class="math inline">N = b - a + 1</span> enteros consecutivos desde
+<span class="math inline">a</span> hasta <span
+class="math inline">b</span>, cuya suma equivale a multiplicar el número
+de términos por el promedio entre el primer y el último término:</p>
+<p><span class="math display">\sum_{x=a}^{b} x = \frac{(b - a + 1)(a +
+b)}{2}</span></p>
+<p>Al sustituir esta identidad en la expresión de la esperanza y
+cancelar el factor de conteo <span class="math inline">(b - a +
+1)</span> presente tanto en el numerador como en el denominador,
+obtenemos:</p>
+<p><span class="math display">\mathbb{E}[X] = \frac{1}{b - a + 1} \cdot
+\frac{(b - a + 1)(a + b)}{2} = \frac{a + b}{2}</span></p>
+<p>En consecuencia, el valor esperado de una distribución uniforme
+discreta recae exactamente en el punto medio aritmético del intervalo
+entero:</p>
+<p><span class="math display">\mathbb{E}[X] = \frac{a + b}{2}</span></p>
+<h3  id="deducción-de-la-varianza">1.3. Deducción de la Varianza</h3>
+<p>Para deducir la <a
+href="#3-medidas-de-dispersion-y-escalamiento">varianza</a> sin
+arrastrar desarrollos binomiales extensos en <span
+class="math inline">a</span> y <span class="math inline">b</span>,
+aprovechamos la invarianza de la dispersión ante traslaciones lineales.
+Definimos una variable auxiliar desplazada <span class="math inline">Y =
+X - a + 1</span>, cuyo recorrido queda centrado desde <span
+class="math inline">1</span> hasta <span class="math inline">N = b - a +
+1</span> con idéntica probabilidad <span class="math inline">p(y) =
+\frac{1}{N}</span> y la misma dispersión (<span
+class="math inline">\mathrm{Var}(X) = \mathrm{Var}(Y)</span>).</p>
+<p>Aplicamos el <a href="#3-2-teorema-de-konig">teorema de König</a>
+sobre la variable auxiliar <span class="math inline">Y</span>:</p>
+<p><span class="math display">\mathrm{Var}(Y) = \mathbb{E}[Y^2] -
+\big(\mathbb{E}[Y]\big)^2</span></p>
+<p>Calculamos en primer lugar el primer momento ordinario <span
+class="math inline">\mathbb{E}[Y]</span> aplicando la identidad de la
+suma de los primeros <span class="math inline">N</span> enteros
+positivos:</p>
+<p><span class="math display">\mathbb{E}[Y] = \sum_{y=1}^{N} y \cdot
+\frac{1}{N} = \frac{1}{N} \sum_{y=1}^{N} y = \frac{1}{N} \left[\frac{N(N
++ 1)}{2}\right] = \frac{N + 1}{2}</span></p>
+<p>Calculamos a continuación el segundo momento ordinario <span
+class="math inline">\mathbb{E}[Y^2]</span> recurriendo a la fórmula de
+la suma de los primeros <span class="math inline">N</span>
+cuadrados:</p>
+<p><span class="math display">\mathbb{E}[Y^2] = \sum_{y=1}^{N} y^2 \cdot
+\frac{1}{N} = \frac{1}{N} \sum_{y=1}^{N} y^2 = \frac{1}{N}
+\left[\frac{N(N + 1)(2N + 1)}{6}\right] = \frac{(N + 1)(2N +
+1)}{6}</span></p>
+<p>Sustituimos ambos momentos ordinarios en la ecuación del teorema de
+König y homogeneizamos los denominadores a <span
+class="math inline">12</span>:</p>
+<p><span class="math display">\mathrm{Var}(Y) = \frac{(N + 1)(2N +
+1)}{6} - \left(\frac{N + 1}{2}\right)^2 = \frac{2(N + 1)(2N + 1) - 3(N +
+1)^2}{12}</span></p>
+<p>Extraemos el factor común <span class="math inline">(N + 1)</span> en
+el numerador, simplificamos los términos lineales interiores (<span
+class="math inline">4N + 2 - 3N - 3 = N - 1</span>) y aplicamos
+diferencia de cuadrados:</p>
+<p><span class="math display">\mathrm{Var}(Y) = (N + 1)\left[\frac{2(2N
++ 1) - 3(N + 1)}{12}\right] = \frac{(N + 1)(N - 1)}{12} = \frac{N^2 -
+1}{12}</span></p>
+<p>Finalmente, restituimos la equivalencia original <span
+class="math inline">N = b - a + 1</span> y la igualdad <span
+class="math inline">\mathrm{Var}(X) = \mathrm{Var}(Y)</span>, obteniendo
+la fórmula cerrada de la varianza para la distribución Uniforme
+Discreta:</p>
+<p><span class="math display">\mathrm{Var}(X) = \frac{(b - a + 1)^2 -
+1}{12}</span></p>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Lanzamiento de un Dado
+Equilibrado de Seis Caras</span>
+  </div>
+  <div class="callout-content">
+<p>Se lanza un dado cúbico equilibrado cuyas caras están numeradas
+consecutivamente del <span class="math inline">1</span> al <span
+class="math inline">6</span>. Sea <span class="math inline">X</span> la
+variable aleatoria que registra el número obtenido en la cara superior.
+Determine la probabilidad de obtener un resultado menor o igual a <span
+class="math inline">4</span>, así como el valor esperado <span
+class="math inline">\mathbb{E}[X]</span> y la varianza <span
+class="math inline">\mathrm{Var}(X)</span> del lanzamiento.</p>
+  </div>
+</div>
+<p>En este experimento cotidiano la simetría física del dado garantiza
+que ninguna cara tiene preferencia sobre otra, lo que permite modelar el
+resultado directamente mediante una distribución uniforme discreta. Lo
+que se busca es identificar los parámetros enteros que delimitan las
+caras del dado, calcular la probabilidad acumulada hasta un umbral
+específico usando la FDA y evaluar tanto el centro de equilibrio como la
+dispersión cuadrática de los resultados.</p>
+<ol type="1">
+<li>Identificamos los parámetros inferior y superior del soporte (<span
+class="math inline">a = 1</span> y <span class="math inline">b =
+6</span>), verificamos que <span class="math inline">X \sim
+\mathrm{DUnif}(1; 6)</span> y determinamos el número total de resultados
+equiprobables.</li>
+</ol>
+<p><span class="math display">a = 1, \quad b = 6 \implies N = b - a + 1
+= 6 - 1 + 1 = 6</span></p>
+<ol start="2" type="1">
+<li>Evaluamos la función de distribución acumulada en <span
+class="math inline">x = 4</span> para hallar la probabilidad <span
+class="math inline">\mathbb{P}(X \le 4)</span> de obtener a lo sumo
+cuatro puntos.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X \le 4) = F(4) = \frac{\lfloor
+4 \rfloor - 1 + 1}{6} = \frac{4}{6} = \frac{2}{3} \approx
+0.6667</span></p>
+<ol start="3" type="1">
+<li>Calculamos la esperanza matemática como el punto medio entre los
+extremos del intervalo entero.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{a + b}{2} = \frac{1
++ 6}{2} = \frac{7}{2} = 3.5</span></p>
+<ol start="4" type="1">
+<li>Sustituimos el tamaño del soporte <span class="math inline">N =
+6</span> en la fórmula de la varianza para cuantificar la dispersión
+alrededor de la media.</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) = \frac{(6 - 1 + 1)^2 -
+1}{12} = \frac{36 - 1}{12} = \frac{35}{12} \approx 2.9167</span></p>
+<h2  id="distribución-de-bernoulli">2. Distribución de Bernoulli</h2>
+<p>La distribución Uniforme Discreta exige que todos los resultados
+posibles compartan exactamente el mismo peso probabilístico. Sin
+embargo, en la inmensa mayoría de los fenómenos reales los resultados
+son asimétricos y el análisis se reduce a clasificar un único ensayo en
+dos desenlaces mutuamente excluyentes: la ocurrencia de un «éxito» o un
+«fracaso». Para modelar esta unidad atómica de decisión binaria se
+introduce la distribución de Bernoulli.</p>
+<h3  id="el-ensayo-binario-elemental">2.1. El Ensayo Binario
+Elemental</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 2:</strong> Distribución de
+Bernoulli</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">Y</span> una variable aleatoria
+discreta que representa el resultado de un único ensayo con dos
+desenlaces antagónicos posibles («éxito» codificado como <span
+class="math inline">1</span> y «fracaso» codificado como <span
+class="math inline">0</span>). Se dice que <span
+class="math inline">Y</span> sigue una <strong>distribución de
+Bernoulli</strong> con parámetro <span class="math inline">q</span>,
+denotada como <span class="math inline">Y \sim
+\mathrm{Bernoulli}(q)</span>, si su probabilidad de éxito es <span
+class="math inline">q \in (0, 1)</span>.</p>
+<ul>
+<li><strong>Parámetro y recorrido:</strong> <span class="math inline">q
+\in (0, 1)</span>, y recorrido binario indicador:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_Y = \{0, 1\}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(y) = \begin{cases} q^y (1 - q)^{1 - y}
+&amp; \text{si } y \in \{0, 1\} \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(y) = \mathbb{P}(Y \le y) = \begin{cases}
+0 &amp; \text{si } y &lt; 0 \\ 1 - q &amp; \text{si } 0 \le y &lt; 1 \\
+1 &amp; \text{si } y \ge 1 \end{cases}</span></p>
+  </div>
+</div>
+<p>Una variable de Bernoulli funciona como una variable indicadora o
+interruptor numérico asociado a cualquier evento <span
+class="math inline">A</span> de un experimento. Si al lanzar un dado
+equilibrado decidimos observar únicamente si sale un seis («éxito»,
+<span class="math inline">Y = 1</span>, con probabilidad <span
+class="math inline">q = \frac{1}{6}</span>) o si sale cualquier otro
+número («fracaso», <span class="math inline">Y = 0</span>, con
+probabilidad <span class="math inline">1 - q = \frac{5}{6}</span>),
+hemos reducido un experimento de seis caras a un ensayo elemental de
+Bernoulli.</p>
+<p>La expresión <span class="math inline">p(y) = q^y (1 - q)^{1 -
+y}</span> compacta ambos casos en una sola fórmula algebraica sin
+necesidad de llaves condicionales dentro del soporte: al evaluar <span
+class="math inline">y = 1</span>, el exponente del fracaso se anula
+(<span class="math inline">p(1) = q^1 (1 - q)^0 = q</span>); al evaluar
+<span class="math inline">y = 0</span>, el exponente del éxito se anula
+(<span class="math inline">p(0) = q^0 (1 - q)^1 = 1 - q</span>).</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-1 Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la Distribución de Bernoulli.webp" alt="Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la Distribución de Bernoulli" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la
+Distribución de Bernoulli
+</figcaption>
+</figure>
+<h3  id="deducción-de-la-esperanza-matemática-1">2.2. Deducción de la
+Esperanza Matemática</h3>
+<p>Para determinar el centro de equilibrio de un ensayo binario
+elemental <span class="math inline">Y \sim \mathrm{Bernoulli}(q)</span>,
+partimos de la definición formal de esperanza matemática discreta
+evaluada sobre el recorrido binario <span
+class="math inline">\mathbb{R}_Y = \{0, 1\}</span>:</p>
+<p><span class="math display">\mathbb{E}[Y] = \sum_{y \in \{0, 1\}} y
+\cdot p(y)</span></p>
+<p>Expandimos explícitamente la sumatoria para los dos únicos valores
+admisibles del soporte (<span class="math inline">y = 0</span> para el
+fracaso y <span class="math inline">y = 1</span> para el éxito):</p>
+<p><span class="math display">\mathbb{E}[Y] = 0 \cdot p(0) + 1 \cdot
+p(1)</span></p>
+<p>Sustituimos las probabilidades puntuales correspondientes a cada
+desenlace, <span class="math inline">p(0) = 1 - q</span> y <span
+class="math inline">p(1) = q</span>, y simplificamos los productos
+resultantes:</p>
+<p><span class="math display">\mathbb{E}[Y] = 0 \cdot (1 - q) + 1 \cdot
+q = 0 + q</span></p>
+<p>En consecuencia, la esperanza matemática de una variable de Bernoulli
+coincide directamente con su probabilidad de éxito:</p>
+<p><span class="math display">\mathbb{E}[Y] = q</span></p>
+<h3  id="deducción-de-la-varianza-1">2.3. Deducción de la Varianza</h3>
+<p>Para cuantificar la dispersión cuadrática alrededor de la media <span
+class="math inline">q</span> en un ensayo individual de Bernoulli,
+aplicamos el teorema de König, que expresa la varianza como la
+diferencia entre el segundo momento ordinario y el cuadrado de la
+esperanza:</p>
+<p><span class="math display">\mathrm{Var}(Y) = \mathbb{E}[Y^2] -
+\big(\mathbb{E}[Y]\big)^2</span></p>
+<p>Calculamos en primer lugar el segundo momento ordinario <span
+class="math inline">\mathbb{E}[Y^2]</span> desarrollando la sumatoria
+sobre el recorrido <span class="math inline">\mathbb{R}_Y = \{0,
+1\}</span>:</p>
+<p><span class="math display">\mathbb{E}[Y^2] = \sum_{y \in \{0, 1\}}
+y^2 \cdot p(y) = 0^2 \cdot p(0) + 1^2 \cdot p(1)</span></p>
+<p>Observamos que los elementos del soporte binario satisfacen la
+propiedad idempotente <span class="math inline">y^2 = y</span> (puesto
+que <span class="math inline">0^2 = 0</span> y <span
+class="math inline">1^2 = 1</span>). Al sustituir <span
+class="math inline">p(0) = 1 - q</span> y <span class="math inline">p(1)
+= q</span>, comprobamos que el segundo momento ordinario resulta
+numéricamente idéntico a la esperanza matemática:</p>
+<p><span class="math display">\mathbb{E}[Y^2] = 0 \cdot (1 - q) + 1
+\cdot q = q</span></p>
+<p>Reemplazamos ahora los valores obtenidos <span
+class="math inline">\mathbb{E}[Y^2] = q</span> y <span
+class="math inline">\mathbb{E}[Y] = q</span> dentro de la ecuación del
+teorema de König:</p>
+<p><span class="math display">\mathrm{Var}(Y) = q - q^2</span></p>
+<p>Finalmente, factorizamos el término común <span
+class="math inline">q</span> para expresar la dispersión como el
+producto entre la probabilidad de éxito y la probabilidad de fracaso,
+obteniendo la fórmula cerrada de la varianza para la distribución de
+Bernoulli:</p>
+<p><span class="math display">\mathrm{Var}(Y) = q(1 - q)</span></p>
+<h3  id="varianza-máxima-y-peor-caso-estocástico">2.4. Varianza Máxima y
+Peor Caso Estocástico</h3>
+<p>La varianza <span class="math inline">\mathrm{Var}(Y) = q(1 -
+q)</span> cuantifica el grado de imprevisibilidad de un ensayo binario.
+Cuando <span class="math inline">q</span> se acerca a <span
+class="math inline">0</span> o a <span class="math inline">1</span>, el
+resultado es casi determinista y la dispersión tiende a cero. Para
+determinar en qué punto la incertidumbre alcanza su valor extremo,
+definimos la función <span class="math inline">V(q) = q(1 - q) = q -
+q^2</span> sobre <span class="math inline">q \in (0, 1)</span> y
+hallamos su punto crítico mediante diferenciación:</p>
+<p><span class="math display">\frac{dV(q)}{dq} = 1 - 2q = 0 \implies q =
+\frac{1}{2} = 0.5</span></p>
+<p>La segunda derivada <span class="math inline">\frac{d^2V(q)}{dq^2} =
+-2 &lt; 0</span> confirma que la curva es estrictamente cóncava y
+alcanza un máximo global absoluto en <span class="math inline">q =
+0.5</span>, donde la varianza vale:</p>
+<p><span class="math display">V_{\max} = \mathrm{Var}(Y)\Big\vert{}_{q =
+0.5} = 0.5(1 - 0.5) = 0.25</span></p>
+<p>Este comportamiento establece un compromiso fundamental en ingeniería
+de sistemas y auditoría de seguridad: cuando se diseña un protocolo de
+verificación, un filtro de detección o una reserva de capacidad sin
+conocer la probabilidad basal de vulnerabilidad o corrupción de un
+canal, asumir <span class="math inline">q = 0.5</span> garantiza
+dimensionar el sistema para el peor escenario de variabilidad
+estocástica posible. De este modo, las cotas de error y los márgenes de
+tolerancia nunca quedarán subestimados frente a cualquier tasa real
+desconocida.</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-1 Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial - Varianza Máxima de la Bernoulli.webp" alt="Distribuciones Uniforme Discreta, Bernoulli y Binomial - Varianza Máxima de la Bernoulli" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Discreta, Bernoulli y Binomial - Varianza Máxima
+de la Bernoulli
+</figcaption>
+</figure>
+<h2  id="distribución-binomial">3. Distribución Binomial</h2>
+<p>Un ensayo de Bernoulli aislado describe una única observación
+binaria. Sin embargo, en los procesos experimentales y productivos rara
+vez se evalúa un solo elemento: lo habitual es repetir exactamente el
+mismo ensayo binario un número fijo <span class="math inline">n</span>
+de veces bajo condiciones idénticas y contabilizar cuántos éxitos se
+acumulan en total. Esta agregación de ensayos independientes da origen a
+la distribución Binomial.</p>
+<h3  id="secuencia-de-ensayos-independientes">3.1. Secuencia de Ensayos
+Independientes</h3>
+<p>Para que el conteo total de éxitos siga estrictamente una
+distribución Binomial, el experimento compuesto debe satisfacer cuatro
+condiciones estructurales:</p>
+<ol type="1">
+<li>El número total de ensayos <span class="math inline">n</span> está
+fijado de antemano.</li>
+<li>Cada ensayo admite únicamente dos resultados posibles («éxito» o
+«fracaso»).</li>
+<li>Los <span class="math inline">n</span> ensayos son mutuamente
+independientes (el resultado de un intento no altera las probabilidades
+de los restantes, lo cual ocurre en muestreos con reemplazo o sobre
+poblaciones muy grandes).</li>
+<li>La probabilidad de éxito <span class="math inline">q</span>
+permanece constante en todos los ensayos.</li>
+</ol>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 3:</strong> Distribución
+Binomial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> la variable aleatoria discreta
+que contabiliza el número total de éxitos obtenidos al realizar <span
+class="math inline">n</span> ensayos de Bernoulli independientes e
+idénticamente distribuidos con probabilidad de éxito <span
+class="math inline">q \in (0, 1)</span>. Se dice que <span
+class="math inline">X</span> sigue una <strong>distribución
+Binomial</strong> con parámetros <span class="math inline">n</span> y
+<span class="math inline">q</span>, denotada como <span
+class="math inline">X \sim \mathrm{Binomial}(n; q)</span>.</p>
+<ul>
+<li><strong>Parámetros y recorrido:</strong> <span class="math inline">n
+\in \mathbb{N}</span> y <span class="math inline">q \in (0, 1)</span>,
+con recorrido entero acotado:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = \{0, 1, 2, \dots,
+n\}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x) = \begin{cases} \dbinom{n}{x} q^x (1
+- q)^{n - x} &amp; \text{si } x \in \{0, 1, \dots, n\} \\ 0 &amp;
+\text{en otro caso} \end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; 0 \\ \displaystyle\sum_{t=0}^{\lfloor x
+\rfloor} \dbinom{n}{t} q^t (1 - q)^{n - t} &amp; \text{si } 0 \le x &lt;
+n \\ 1 &amp; \text{si } x \ge n \end{cases}</span></p>
+  </div>
+</div>
+<p>Imaginemos una línea de inspección de arandelas metálicas donde cada
+pieza fabricada puede salir conforme («éxito») con probabilidad
+constante <span class="math inline">q</span> o defectuosa («fracaso»)
+con probabilidad <span class="math inline">1 - q</span>, sin que el
+estado de una pieza influya en la siguiente. Si tomamos una caja de
+<span class="math inline">n</span> arandelas y contamos cuántas resultan
+conformes sin importar en qué orden salieron de la máquina, ese conteo
+sigue exactamente una distribución Binomial.</p>
+<p>La estructura de su FDP surge directamente de combinar la <a
+href="#2-independencia-estadistica">independencia estadística</a> con el
+conteo sin orden mediante el <a
+href="#2-selecciones-sin-orden-y-estructura-de-los-coeficientes-binomiales">coeficiente
+binomial</a>:</p>
+<ol type="1">
+<li><p><strong>Probabilidad de una secuencia específica:</strong> Para
+obtener exactamente <span class="math inline">x</span> éxitos y <span
+class="math inline">n - x</span> fracasos en un orden particular (por
+ejemplo, todos los éxitos seguidos de todos los fracasos), multiplicamos
+las probabilidades individuales gracias a la independencia entre
+ensayos, obteniendo <span class="math inline">q^x (1 - q)^{n -
+x}</span>.</p></li>
+<li><p><strong>Multiplicidad de ordenamientos:</strong> Como la variable
+<span class="math inline">X</span> solo cuenta el total de éxitos sin
+distinguir en qué posiciones ocurrieron, debemos sumar todas las
+secuencias posibles con <span class="math inline">x</span> éxitos y
+<span class="math inline">n - x</span> fracasos. La cantidad de formas
+distintas de elegir qué <span class="math inline">x</span> ensayos de
+los <span class="math inline">n</span> disponibles resultan exitosos
+está dada por <span class="math inline">\binom{n}{x} = \frac{n!}{x!(n -
+x)!}</span>. Al ser secuencias mutuamente excluyentes, multiplicar ambos
+factores entrega la probabilidad total <span
+class="math inline">p(x)</span>.</p></li>
+</ol>
+<p>Asimismo, la validez de <span class="math inline">p(x)</span> como
+función de masa legítima queda garantizada por el <a
+href="#2-selecciones-sin-orden-y-estructura-de-los-coeficientes-binomiales">teorema
+del binomio de Newton</a>, puesto que la suma sobre todo el recorrido
+colapsa a la unidad:</p>
+<p><span class="math display">\sum_{x=0}^{n} p(x) = \sum_{x=0}^{n}
+\binom{n}{x} q^x (1 - q)^{n - x} = \big(q + (1 - q)\big)^n = 1^n =
+1</span></p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-1 Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la Distribución Binomial.webp" alt="Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la Distribución Binomial" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Discreta, Bernoulli y Binomial - FDP y FDA de la
+Distribución Binomial
+</figcaption>
+</figure>
+<h3  id="deducción-de-la-esperanza-matemática-2">3.2. Deducción de la
+Esperanza Matemática</h3>
+<p>Para hallar el número promedio esperado de éxitos de una variable
+<span class="math inline">X \sim \mathrm{Binomial}(n; q)</span>,
+evitaríamos un desarrollo algebraico extenso si intentáramos evaluar
+directamente la sumatoria factorial <span
+class="math inline">\sum_{x=0}^{n} x \binom{n}{x} q^x (1 - q)^{n -
+x}</span>. En su lugar, descomponemos la variable binomial en sus
+ensayos binarios elementales.</p>
+<p>Representamos <span class="math inline">X</span> como la suma aditiva
+de <span class="math inline">n</span> variables indicadoras de Bernoulli
+independientes e idénticamente distribuidas (i.i.d.), donde <span
+class="math inline">Y_i = 1</span> si el <span
+class="math inline">i</span>-ésimo ensayo resulta exitoso y <span
+class="math inline">Y_i = 0</span> si resulta en fracaso:</p>
+<p><span class="math display">X = \sum_{i=1}^{n} Y_i, \quad \text{donde
+} Y_i \sim \mathrm{Bernoulli}(q) \text{ i.i.d.}</span></p>
+<p>Aplicamos el operador de esperanza matemática a ambos lados de la
+igualdad:</p>
+<p><span class="math display">\mathbb{E}[X] =
+\mathbb{E}\left[\sum_{i=1}^{n} Y_i\right]</span></p>
+<p>Utilizamos la propiedad de linealidad de la esperanza, la cual
+permite intercambiar el operador esperanza con la sumatoria finita sin
+requerir supuestos adicionales:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{i=1}^{n}
+\mathbb{E}[Y_i]</span></p>
+<p>Sustituimos el valor esperado individual de cada ensayo de Bernoulli
+(<span class="math inline">\mathbb{E}[Y_i] = q</span>, deducido
+previamente) dentro de la sumatoria:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{i=1}^{n} q =
+\underbrace{q + q + \dots + q}_{n \text{ veces}}</span></p>
+<p>Al agrupar los <span class="math inline">n</span> sumandos idénticos,
+obtenemos la fórmula cerrada de la esperanza matemática para la
+distribución Binomial:</p>
+<p><span class="math display">\mathbb{E}[X] = nq</span></p>
+<h3  id="deducción-de-la-varianza-2">3.3. Deducción de la Varianza</h3>
+<p>Para determinar la dispersión cuadrática total del conteo de éxitos
+alrededor de su media <span class="math inline">nq</span>, aprovechamos
+nuevamente la descomposición aditiva de <span class="math inline">X \sim
+\mathrm{Binomial}(n; q)</span> como la suma de <span
+class="math inline">n</span> ensayos elementales independientes <span
+class="math inline">Y_i \sim \mathrm{Bernoulli}(q)</span>.</p>
+<p>Partimos de la representación aditiva y aplicamos el operador
+varianza en ambos miembros de la igualdad:</p>
+<p><span class="math display">\mathrm{Var}(X) =
+\mathrm{Var}\left(\sum_{i=1}^{n} Y_i\right)</span></p>
+<p>En general, la varianza de una suma de variables aleatorias incorpora
+las covarianzas entre todos los pares posibles (<span
+class="math inline">\mathrm{Var}(\sum Y_i) = \sum \mathrm{Var}(Y_i) +
+2\sum_{i &lt; j} \mathrm{Cov}(Y_i, Y_j)</span>). Sin embargo, como los
+<span class="math inline">n</span> ensayos de Bernoulli son
+estocásticamente independientes por definición, todas las covarianzas
+cruzadas entre ensayos distintos se anulan (<span
+class="math inline">\mathrm{Cov}(Y_i, Y_j) = 0</span> para todo <span
+class="math inline">i \neq j</span>), por lo que la varianza de la suma
+equivale exactamente a la suma de las varianzas individuales:</p>
+<p><span class="math display">\mathrm{Var}(X) = \sum_{i=1}^{n}
+\mathrm{Var}(Y_i)</span></p>
+<p>Sustituimos la varianza individual de cada ensayo de Bernoulli (<span
+class="math inline">\mathrm{Var}(Y_i) = q(1 - q)</span>, deducida en la
+sección anterior) dentro de la sumatoria:</p>
+<p><span class="math display">\mathrm{Var}(X) = \sum_{i=1}^{n} q(1 - q)
+= \underbrace{q(1 - q) + q(1 - q) + \dots + q(1 - q)}_{n \text{
+veces}}</span></p>
+<p>Al sumar los <span class="math inline">n</span> términos constantes
+idénticos, obtenemos la expresión cerrada de la varianza para la
+distribución Binomial:</p>
+<p><span class="math display">\mathrm{Var}(X) = nq(1 - q)</span></p>
+<h3  id="morfología-de-la-distribución-binomial-según-q">3.3. Morfología
+de la Distribución Binomial según <span
+class="math inline">q</span></h3>
+<p>Para un número fijo de ensayos <span class="math inline">n</span>, la
+silueta geométrica y la <a
+href="#4-medidas-de-tendencia-central-y-asimetria">asimetría</a> de la
+función de masa binomial dependen directamente de la posición del
+parámetro <span class="math inline">q</span> respecto al punto de
+equilibrio <span class="math inline">0.5</span>:</p>
+<ul>
+<li><p><strong>Asimetría positiva o sesgo a la derecha (<span
+class="math inline">q &lt; 0.5</span>):</strong> Cuando la probabilidad
+de éxito es baja, la mayor parte de la masa probabilística se concentra
+en valores pequeños cercanos a <span class="math inline">0</span>,
+mientras que la función extiende una cola descendente hacia los valores
+grandes de <span class="math inline">x</span>.</p></li>
+<li><p><strong>Simetría perfecta (<span class="math inline">q =
+0.5</span>):</strong> Cuando el éxito y el fracaso son equiprobables, la
+distribución es completamente simétrica alrededor de su media <span
+class="math inline">\mu = \frac{n}{2}</span>, cumpliéndose <span
+class="math inline">p(x) = p(n - x)</span> para todo <span
+class="math inline">x \in \{0, 1, \dots, n\}</span>.</p></li>
+<li><p><strong>Asimetría negativa o sesgo a la izquierda (<span
+class="math inline">q &gt; 0.5</span>):</strong> Cuando la probabilidad
+de éxito es alta, la masa de probabilidad se agrupa cerca del extremo
+superior <span class="math inline">n</span> y proyecta una cola alargada
+hacia los valores pequeños del recorrido.</p></li>
+</ul>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-1 Modelos Discretos I - Distribuciones Uniforme Discreta, Bernoulli y Binomial - Comparación de la Asimetria Binomial.webp" alt="Distribuciones Uniforme Discreta, Bernoulli y Binomial - Comparación de la Asimetria Binomial" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Discreta, Bernoulli y Binomial - Comparación de
+la Asimetria Binomial
+</figcaption>
+</figure>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Rendimiento al Bate en un
+Juego de Béisbol</span>
+  </div>
+  <div class="callout-content">
+<p>En un partido de béisbol, un bateador posee un promedio de bateo
+histórico (‘Record Average’) de <span class="math inline">200</span>, lo
+que significa que logra conectar un «hit» en una fracción <span
+class="math inline">q = \frac{200}{1000} = 0.20</span> de sus turnos al
+bate, asumiendo ensayos independientes con probabilidad constante. Si el
+jugador consume exactamente <span class="math inline">n = 4</span>
+turnos al bate durante el encuentro, calcule el número esperado de hits
+<span class="math inline">\mathbb{E}[Y]</span> y la probabilidad de que
+conecte <span class="math inline">2</span> o más hits.</p>
+  </div>
+</div>
+<p>En este problema cotidiano extraído de la estadística deportiva
+modelamos cada turno al bate como un ensayo binario independiente donde
+conectar un hit representa el «éxito» (<span class="math inline">q =
+0.20</span>) y salir «out» representa el «fracaso» (<span
+class="math inline">1 - q = 0.80</span>). Dado que el número de turnos
+está fijado de antemano en <span class="math inline">n = 4</span>, la
+cantidad total de hits sigue una distribución Binomial.</p>
+<p>Lo que se busca es determinar primero el promedio teórico de hits en
+los cuatro turnos y luego calcular la probabilidad acumulada <span
+class="math inline">\mathbb{P}(Y \ge 2)</span> aplicando la <a
+href="#2-la-funcion-probabilistica">regla del complemento</a> para
+evitar sumar tres términos binomiales por separado.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">Y =</span>
+«cantidad de hits conectados en <span class="math inline">4</span>
+turnos al bate», establecemos el modelo <span class="math inline">Y \sim
+\mathrm{Binomial}(n = 4; q = 0.20)</span> sobre el recorrido <span
+class="math inline">\mathbb{R}_Y = \{0, 1, 2, 3, 4\}</span> y calculamos
+su esperanza matemática.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[Y] = nq = 4 \cdot (0.20) =
+0.80\text{ hits}</span></p>
+<ol start="2" type="1">
+<li>Expresamos el evento de conectar <span class="math inline">2</span>
+o más hits mediante su complemento (<span
+class="math inline">\mathbb{P}(Y \ge 2) = 1 - \mathbb{P}(Y \le
+1)</span>), descomponiendo <span class="math inline">\mathbb{P}(Y \le
+1)</span> como la suma de las probabilidades puntuales en <span
+class="math inline">y = 0</span> y <span class="math inline">y =
+1</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(Y \ge 2) = 1 - \mathbb{P}(Y \le
+1) = 1 - \big[p(0) + p(1)\big]</span></p>
+<ol start="3" type="1">
+<li>Evaluamos la FDP binomial en <span class="math inline">y = 0</span>
+y <span class="math inline">y = 1</span> sustituyendo <span
+class="math inline">n = 4</span>, <span class="math inline">q =
+0.20</span> y <span class="math inline">1 - q = 0.80</span>.</li>
+</ol>
+<p><span class="math display">p(0) = \binom{4}{0}(0.20)^0(0.80)^4 = 1
+\cdot 1 \cdot 0.4096 = 0.4096</span></p>
+<p><span class="math display">p(1) = \binom{4}{1}(0.20)^1(0.80)^3 = 4
+\cdot (0.20) \cdot (0.512) = 0.4096</span></p>
+<ol start="4" type="1">
+<li>Restamos ambas probabilidades puntuales de la unidad para obtener la
+probabilidad exacta de lograr al menos dos hits en el partido.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(Y \ge 2) = 1 - (0.4096 +
+0.4096) = 1 - 0.8192 = 0.1808 \quad (18.08\%)</span></p>
+<h2  id="síntesis-comparativa">4. Síntesis Comparativa</h2>
+<p>Aunque las distribuciones Uniforme Discreta, de Bernoulli y Binomial
+parten de supuestos distintos sobre la simetría y la repetición de los
+experimentos, mantienen vínculos algebraicos directos que permiten
+transformar unas en otras:</p>
+<ul>
+<li><p><strong>Reducción de la Binomial a un único ensayo:</strong>
+Cuando el horizonte de repeticiones se fija en <span
+class="math inline">n = 1</span>, la distribución Binomial colapsa
+exactamente en un ensayo elemental de Bernoulli: <span
+class="math inline">\mathrm{Binomial}(1; q) \equiv
+\mathrm{Bernoulli}(q)</span>.</p></li>
+<li><p><strong>Equivalencia entre Uniforme Discreta y Bernoulli
+equilibrada:</strong> Cuando una variable uniforme discreta se define
+sobre el soporte binario <span class="math inline">\{0, 1\}</span>, cada
+desenlace recibe peso <span class="math inline">\frac{1}{1 - 0 + 1} =
+\frac{1}{2}</span>, coincidiendo con <span
+class="math inline">\mathrm{DUnif}(0; 1) \equiv
+\mathrm{Bernoulli}(0.5)</span>. En el caso límite degenerado donde <span
+class="math inline">a = b</span>, toda la masa de probabilidad se
+concentra en un único punto (<span class="math inline">\mathbb{P}(X = a)
+= 1</span>) y la varianza se anula (<span
+class="math inline">\mathrm{Var}(X) = 0</span>).</p></li>
+<li><p><strong>Propiedad reproductiva de la Binomial bajo tasa
+común:</strong> Si <span class="math inline">X_1 \sim
+\mathrm{Binomial}(n_1; q)</span> y <span class="math inline">X_2 \sim
+\mathrm{Binomial}(n_2; q)</span> son variables aleatorias independientes
+con la misma probabilidad de éxito <span class="math inline">q</span>,
+su suma sigue también una distribución Binomial: <span
+class="math inline">X_1 + X_2 \sim \mathrm{Binomial}(n_1 + n_2;
+q)</span>. Si las probabilidades de éxito difieren (<span
+class="math inline">q_1 \neq q_2</span>), la suma deja de ser
+binomial.</p></li>
+<li><p><strong>Simetría complementaria entre éxitos y fracasos:</strong>
+Si <span class="math inline">X \sim \mathrm{Binomial}(n; q)</span>
+contabiliza los éxitos en <span class="math inline">n</span> ensayos, la
+variable complementaria de fracasos <span class="math inline">Y = n -
+X</span> sigue una distribución <span
+class="math inline">\mathrm{Binomial}(n; 1 - q)</span>, lo que permite
+invertir colas mediante <span class="math inline">\mathbb{P}(X \ge k) =
+\mathbb{P}(Y \le n - k)</span>.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 24%" />
+<col style="width: 27%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Uniforme Discreta</strong></th>
+<th><strong>Bernoulli</strong></th>
+<th><strong>Binomial</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notación</strong></td>
+<td><span class="math inline">X \sim \mathrm{DUnif}(a; b)</span></td>
+<td><span class="math inline">Y \sim \mathrm{Bernoulli}(q)</span></td>
+<td><span class="math inline">X \sim \mathrm{Binomial}(n; q)</span></td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><span class="math inline">a, b \in \mathbb{Z}</span> con <span
+class="math inline">a \le b</span></td>
+<td><span class="math inline">q \in (0, 1)</span></td>
+<td><span class="math inline">n \in \mathbb{N}, \; q \in (0,
+1)</span></td>
+</tr>
+<tr>
+<td><strong>Soporte (<span
+class="math inline">\mathbb{R}_X</span>)</strong></td>
+<td><span class="math inline">\{a, a + 1, \dots, b\}</span></td>
+<td><span class="math inline">\{0, 1\}</span></td>
+<td><span class="math inline">\{0, 1, 2, \dots, n\}</span></td>
+</tr>
+<tr>
+<td><strong>FDP</strong></td>
+<td><span class="math inline">p(x) = \dfrac{1}{b - a + 1}</span></td>
+<td><span class="math inline">p(y) = q^y (1 - q)^{1 - y}</span></td>
+<td><span class="math inline">p(x) = \dbinom{n}{x} q^x (1 - q)^{n -
+x}</span></td>
+</tr>
+<tr>
+<td><strong>FDA</strong></td>
+<td><span class="math inline">F(x) = \dfrac{\lfloor x \rfloor - a + 1}{b
+- a + 1}</span> para <span class="math inline">a \le x &lt;
+b</span></td>
+<td><span class="math inline">F(y) = \begin{cases} 0 &amp; y &lt; 0 \\ 1
+- q &amp; 0 \le y &lt; 1 \\ 1 &amp; y \ge 1 \end{cases}</span></td>
+<td><span class="math inline">F(x) = \displaystyle\sum_{t=0}^{\lfloor x
+\rfloor} \dbinom{n}{t} q^t (1 - q)^{n - t}</span> para <span
+class="math inline">0 \le x &lt; n</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathbb{E}[X]</span></td>
+<td><span class="math inline">\dfrac{a + b}{2}</span></td>
+<td><span class="math inline">q</span></td>
+<td><span class="math inline">nq</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathrm{Var}(X)</span>)</td>
+<td><span class="math inline">\dfrac{(b - a + 1)^2 - 1}{12}</span></td>
+<td><span class="math inline">q(1 - q)</span></td>
+<td><span class="math inline">nq(1 - q)</span></td>
+</tr>
+<tr>
+<td><strong>Tendencia Central y Asimetría</strong></td>
+<td>Simétrica; no posee moda única (todos los puntos son
+equiprobables)</td>
+<td>Moda en <span class="math inline">1</span> si <span
+class="math inline">q &gt; 0.5</span>, en <span
+class="math inline">0</span> si <span class="math inline">q &lt;
+0.5</span>; asimétrica salvo <span class="math inline">q =
+0.5</span></td>
+<td>Moda en <span class="math inline">\lfloor (n + 1)q \rfloor</span>;
+sesgo positivo (<span class="math inline">q &lt; 0.5</span>), simétrica
+(<span class="math inline">q = 0.5</span>) o negativo (<span
+class="math inline">q &gt; 0.5</span>)</td>
+</tr>
+<tr>
+<td><strong>Propiedad Distintiva</strong></td>
+<td>Equiprobabilidad absoluta; equivalente discreto de la regla de
+Laplace</td>
+<td>Unidad atómica binaria; varianza máxima en <span
+class="math inline">q = 0.5</span> (<span class="math inline">V_{\max} =
+0.25</span>)</td>
+<td>Suma de <span class="math inline">n</span> ensayos de Bernoulli
+i.i.d. con probabilidad constante</td>
+</tr>
+</tbody>
+</table>
+<h3  id="criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</h3>
+<p>Para identificar qué distribución corresponde al enunciado de un
+problema, se debe analizar la naturaleza del experimento y la pregunta
+formulada:</p>
+<ul>
+<li><p><strong>Distribución Uniforme Discreta:</strong> Se selecciona
+cuando el problema describe la extracción o elección aleatoria de un
+número entero dentro de un rango cerrado <span class="math inline">[a,
+b]</span> donde ningún resultado tiene ventaja física o probabilística
+sobre otro. Frases típicas incluyen «se elige un número entero al azar
+entre <span class="math inline">a</span> y <span
+class="math inline">b</span>», «se lanza un dado equilibrado de <span
+class="math inline">N</span> caras» o «cada boleto numerado tiene
+exactamente la misma probabilidad de ser extraído».</p></li>
+<li><p><strong>Distribución de Bernoulli:</strong> Se selecciona cuando
+el experimento consiste en realizar una única prueba que se clasifica de
+forma dicotómica («éxito» o «fracaso», «defectuoso» o «conforme», «sí» o
+«no») con una probabilidad conocida <span class="math inline">q</span>.
+Se detecta cuando el enunciado evalúa un solo artículo, un único
+lanzamiento o el estado binario de un componente aislado.</p></li>
+<li><p><strong>Distribución Binomial:</strong> Se selecciona cuando se
+repite un mismo ensayo binario un número fijo y conocido <span
+class="math inline">n</span> de veces bajo condiciones idénticas e
+independientes, y la variable aleatoria pregunta «cuántos éxitos se
+obtienen en total» sin importar el orden en que aparezcan. Sus señales
+clave son: <span class="math inline">n</span> fijado de antemano,
+independencia entre intentos (muestreo con reemplazo o sobre lotes muy
+grandes) y probabilidad de éxito <span class="math inline">q</span>
+constante en cada repetición.</p></li>
+</ul>
+<h3  id="consideraciones-computacionales-y-límites-de-aplicación">4.2.
+Consideraciones Computacionales y Límites de Aplicación</h3>
+<p>Al evaluar probabilidades binomiales manualmente o mediante software,
+conviene tener presentes dos aspectos operativos adicionales:</p>
+<ul>
+<li><p><strong>Recurrencia de cálculo puntual y localización de la
+moda:</strong> Para evitar evaluar factoriales repetidos al construir
+una tabla de probabilidades binomiales, cada término sucesivo se obtiene
+a partir del anterior mediante la relación recursiva <span
+class="math inline">p(x + 1) = \frac{n - x}{x + 1} \cdot \frac{q}{1 - q}
+\, p(x)</span>, partiendo de <span class="math inline">p(0) = (1 -
+q)^n</span>. Asimismo, si <span class="math inline">(n + 1)q</span> es
+un número entero, la distribución es bimodal con máximos iguales en
+<span class="math inline">x_1 = (n + 1)q - 1</span> y <span
+class="math inline">x_2 = (n + 1)q</span>; si no es entero, la moda
+única reside en <span class="math inline">\lfloor (n + 1)q
+\rfloor</span>.</p></li>
+<li><p><strong>Frontera de validez frente al muestreo sin
+reemplazo:</strong> Si el enunciado indica que se extraen <span
+class="math inline">n</span> elementos <strong>sin reposición</strong>
+de una población finita de tamaño <span class="math inline">N</span>,
+los ensayos dejan de ser independientes porque <span
+class="math inline">q</span> varía tras cada extracción. La distribución
+Binomial solo resulta válida como aproximación aceptable cuando la
+fracción muestreada no supera el <span class="math inline">5\%</span> de
+la población (<span class="math inline">n/N \le 0.05</span>); de lo
+contrario, el modelo binomial sobreestima la varianza real del
+experimento.</p></li>
+</ul>
+<h2  id="ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</h2>
+<h3  id="deducción-analítica-de-balanceo-uniforme">5.1. Deducción
+Analítica de Balanceo Uniforme</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 3:</strong> Asignación Equiprobable en un
+Clúster de Servidores</span>
+  </div>
+  <div class="callout-content">
+<p>Un balanceador de carga elige aleatoriamente un servidor numerado del
+<span class="math inline">10</span> al <span
+class="math inline">25</span>. Determine analíticamente la esperanza, la
+varianza y la probabilidad de que el servidor elegido tenga índice menor
+o igual a <span class="math inline">18</span>.</p>
+  </div>
+</div>
+<p>En este ejercicio analizamos un mecanismo de reparto aleatorio donde
+cada servidor identificado dentro de un rango entero consecutivo tiene
+exactamente la misma probabilidad de ser seleccionado. La finalidad es
+caracterizar analíticamente el comportamiento del balanceador
+identificando los límites del soporte discreto, calculando el índice
+promedio esperado y su dispersión cuadrática, y evaluando la
+probabilidad acumulada hasta un umbral de índice determinado.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«índice del servidor elegido», identificamos los parámetros enteros
+<span class="math inline">a = 10</span> y <span class="math inline">b =
+25</span> de la distribución <span class="math inline">X \sim
+\mathrm{DUnif}(10; 25)</span>, y calculamos la cardinalidad total del
+soporte.</li>
+</ol>
+<p><span class="math display">a = 10, \quad b = 25 \implies N = b - a +
+1 = 25 - 10 + 1 = 16\text{ servidores}</span></p>
+<ol start="2" type="1">
+<li>Calculamos la esperanza matemática <span
+class="math inline">\mathbb{E}[X]</span> determinando el punto medio
+aritmético entre los índices extremos del clúster.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{a + b}{2} = \frac{10
++ 25}{2} = \frac{35}{2} = 17.5</span></p>
+<ol start="3" type="1">
+<li>Determinamos la varianza <span
+class="math inline">\mathrm{Var}(X)</span> sustituyendo el total de
+servidores <span class="math inline">N = 16</span> en la expresión
+cerrada de dispersión de la uniforme discreta.</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) = \frac{(b - a + 1)^2 -
+1}{12} = \frac{16^2 - 1}{12} = \frac{256 - 1}{12} = \frac{255}{12} =
+\frac{85}{4} = 21.25</span></p>
+<ol start="4" type="1">
+<li>Evaluamos la función de distribución acumulada en <span
+class="math inline">x = 18</span> contando los servidores favorables
+dentro del subconjunto <span class="math inline">\{10, 11, \dots,
+18\}</span> y dividiendo entre el total de <span
+class="math inline">16</span> servidores disponibles.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X \le 18) = F(18) =
+\frac{\lfloor 18 \rfloor - 10 + 1}{25 - 10 + 1} = \frac{9}{16} = 0.5625
+\quad (56.25\%)</span></p>
+<h3  id="control-de-redundancia-en-transmisión-de-paquetes">5.2. Control
+de Redundancia en Transmisión de Paquetes</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 4:</strong> Tolerancia a Fallos en una
+Trama de Red</span>
+  </div>
+  <div class="callout-content">
+<p>En una transmisión de <span class="math inline">n = 16</span>
+paquetes, la probabilidad de error por paquete es <span
+class="math inline">q = 0.15</span>. Calcule la probabilidad de que se
+corrompan exactamente <span class="math inline">3</span> paquetes, y la
+probabilidad de que colapse la comunicación si el sistema tolera hasta
+<span class="math inline">2</span> errores.</p>
+  </div>
+</div>
+<p>En este caso de estudio modelamos una trama de comunicaciones
+compuesta por un número fijo de paquetes independientes, donde cada
+paquete puede sufrir corrupción con probabilidad constante. Lo que se
+busca es evaluar primero la probabilidad puntual de registrar
+exactamente tres errores mediante la FDP binomial, y posteriormente
+determinar el riesgo de colapso del enlace (que ocurre cuando se superan
+los <span class="math inline">2</span> errores tolerados, es decir,
+<span class="math inline">X &gt; 2</span>) aprovechando la regla del
+complemento sobre las probabilidades acumuladas inferiores.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«número de paquetes corruptos en la trama» con distribución <span
+class="math inline">X \sim \mathrm{Binomial}(n = 16; q = 0.15)</span>
+sobre el recorrido <span class="math inline">\mathbb{R}_X = \{0, 1,
+\dots, 16\}</span>, e identificamos la probabilidad complementaria de
+transmisión íntegra <span class="math inline">1 - q = 0.85</span>.</li>
+</ol>
+<p><span class="math display">n = 16, \qquad q = 0.15, \qquad 1 - q =
+0.85</span></p>
+<ol start="2" type="1">
+<li>Calculamos la probabilidad puntual de que se corrompan exactamente
+<span class="math inline">3</span> paquetes evaluando la FDP binomial en
+<span class="math inline">x = 3</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X = 3) = p(3) =
+\binom{16}{3}(0.15)^3(0.85)^{13} = 560 \cdot (0.003375) \cdot (0.120905)
+\approx 0.2285 \quad (22.85\%)</span></p>
+<ol start="3" type="1">
+<li>Planteamos el evento de colapso de la comunicación como <span
+class="math inline">\{X &gt; 2\}</span> (más de dos paquetes erróneos) y
+aplicamos la <a href="#2-la-funcion-probabilistica">regla del
+complemento</a> para expresarlo en términos de los tres escenarios
+tolerables (<span class="math inline">X = 0, 1, 2</span>).</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 2) = 1 - \mathbb{P}(X
+\le 2) = 1 - \big[p(0) + p(1) + p(2)\big]</span></p>
+<ol start="4" type="1">
+<li>Calculamos individualmente las probabilidades puntuales para <span
+class="math inline">x = 0</span>, <span class="math inline">x = 1</span>
+y <span class="math inline">x = 2</span> mediante la fórmula
+binomial.</li>
+</ol>
+<p><span class="math display">p(0) = \binom{16}{0}(0.15)^0(0.85)^{16} =
+1 \cdot 1 \cdot 0.074251 \approx 0.0743</span></p>
+<p><span class="math display">p(1) = \binom{16}{1}(0.15)^1(0.85)^{15} =
+16 \cdot (0.15) \cdot (0.087354) \approx 0.2097</span></p>
+<p><span class="math display">p(2) = \binom{16}{2}(0.15)^2(0.85)^{14} =
+120 \cdot (0.0225) \cdot (0.102770) \approx 0.2775</span></p>
+<ol start="5" type="1">
+<li>Sumamos las probabilidades de operación tolerable y restamos el
+resultado de la unidad para obtener la probabilidad exacta de colapso de
+la comunicación.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X \le 2) \approx 0.074251 +
+0.209650 + 0.277478 = 0.561379</span></p>
+<p><span class="math display">\mathbb{P}(X &gt; 2) \approx 1 - 0.561379
+= 0.438621 \approx 0.4386 \quad (43.86\%)</span></p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><p><strong>Meyer, Paul L.</strong> <em>Probabilidad y Aplicaciones
+Estadísticas</em> (Edición revisada). Addison-Wesley
+Iberoamericana.</p></li>
+<li><p><strong>Feller, William.</strong> <em>An Introduction to
+Probability Theory and Its Applications</em>, Vol. I (3.ª ed.). John
+Wiley &amp; Sons, Inc., Nueva York, 1968. Capítulos 1, 2 y 3.</p></li>
+<li><p><strong>Riordan, John.</strong> <em>An Introduction to
+Combinatorial Analysis</em>. Dover Publications, Mineola, Nueva York,
+2002.</p></li>
+<li><p><strong>Parzen, Emanuel.</strong> <em>Modern Probability Theory
+and Its Applications</em>. John Wiley &amp; Sons, Inc., Nueva York,
+1960.</p></li>
+<li><p><strong>Lipschutz, Seymour.</strong> <em>Probabilidad</em>.
+McGraw-Hill, México, 1970.</p></li>
+<li><p><strong>Universidad Central de Venezuela (UCV), Facultad de
+Ciencias, Escuela de Computación.</strong> <em>Probabilidad y
+Estadística</em>. Caracas, Venezuela, 2023.</p></li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

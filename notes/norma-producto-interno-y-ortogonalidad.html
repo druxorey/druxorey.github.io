@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Norma, Producto Interno y Ortogonalidad | Druxorey</title>
+  <meta name="description" content="El análisis cuantitativo de sistemas en alta dimensión requiere una jerarquía métrica que unifique las nociones de normas vectoriales, normas matriciales inducidas y productos internos, extendiendo conceptos geométricos clásicos de longitud, distancia y ángulo. Mediante el uso de espacios normados y espacios con producto interno, es posible evaluar la convergencia numérica, cuantificar deformaciones lineales y garantizar la estabilidad mediante matrices ortogonales, optimizando el cálculo científico frente a incertidumbres y errores de redondeo.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#medición-de-distancia-y-tamaño">1. Medición de Distancia y
+Tamaño</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#distancia-y-axiomas-de-norma">1.1. Distancia y Axiomas de
+Norma</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#normas-clásicas-en-mathbbfn-y-geometría-de-la-bola-unitaria">1.2.
+Normas Clásicas en \mathbb{F}^n y
+Geometría de la Bola Unitaria</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#equivalencia-de-normas-en-dimensión-finita-y-normas-funcionales-en-ca-b">1.3.
+Equivalencia de Normas en Dimensión Finita y Normas Funcionales en C[a, b]</a></li>
+<li class="toc-item"><a class="toc-link" href="#medición-de-tamaño-en-operadores">2. Medición de Tamaño en
+Operadores</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#axiomas-de-norma-matricial-y-submultiplicatividad">2.1. Axiomas
+de Norma Matricial y Submultiplicatividad</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#normas-matriciales-inducidas-subordinadas">2.2. Normas
+Matriciales Inducidas (Subordinadas)</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#norma-de-frobenius-y-comparación-global-de-normas">2.3. Norma de
+Frobenius y Comparación Global de Normas</a></li>
+<li class="toc-item"><a class="toc-link" href="#medición-de-ángulos-y-orientación">3. Medición de Ángulos y
+Orientación</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#axiomas-de-producto-interno">3.1. Axiomas de Producto
+Interno</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#norma-inducida-por-producto-interno-y-desigualdad-de-cauchy-schwarz">3.2.
+Norma Inducida por Producto Interno y Desigualdad de Cauchy-Schwarz</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#ángulo-generalizado-y-aplicaciones-a-similitud-de-datos">3.3.
+Ángulo Generalizado y Aplicaciones a Similitud de Datos</a></li>
+<li class="toc-item"><a class="toc-link" href="#ortogonalidad-jerarquía-de-espacios-y-matrices-ortogonales">4.
+Ortogonalidad, Jerarquía de Espacios y Matrices Ortogonales</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#ortogonalidad-ortonormalidad-e-identidades-geométricas">4.1.
+Ortogonalidad, Ortonormalidad e Identidades Geométricas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#métricos-normados-y-con-producto-interno">4.2. Métricos,
+Normados y con Producto Interno</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#matrices-ortogonales-y-unitarias">4.3. Matrices Ortogonales y
+Unitarias</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#tríada-de-demostraciones-fundamentales-de-evaluación">5.1.
+Tríada de Demostraciones Fundamentales de Evaluación</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#cálculo-de-normas-matriciales-y-caracterización-de-la-norma-de-frobenius">5.2.
+Cálculo de Normas Matriciales y Caracterización de la Norma de
+Frobenius</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Calculo Cientifico</div>
+          <h1 class="article-title">Norma, Producto Interno y Ortogonalidad</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 2.2</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>El análisis cuantitativo de sistemas en alta dimensión requiere
+una <strong>jerarquía métrica</strong> que unifique las nociones
+de <strong>normas vectoriales</strong>, <strong>normas matriciales
+inducidas</strong> y <strong>productos internos</strong>, extendiendo
+conceptos geométricos clásicos de longitud, distancia y ángulo. Mediante
+el uso de <strong>espacios normados</strong> y <strong>espacios con
+producto interno</strong>, es posible evaluar la convergencia numérica,
+cuantificar deformaciones lineales y garantizar la estabilidad
+mediante <strong>matrices ortogonales</strong>, optimizando el cálculo
+científico frente a incertidumbres y errores de redondeo.</p>
+  </div>
+</div>
+<p>Si un procedimiento genera una secuencia de estimaciones sucesivas,
+es indispensable decidir con rigor si dos estados están realmente
+«cerca» entre sí, cuánto se ha reducido la discrepancia respecto al paso
+anterior o qué tan sensible resulta una transformación ante pequeñas
+incertidumbres en los datos iniciales.</p>
+<p>Mientras que medir la longitud de una flecha en un plano
+bidimensional es sencillo, el cálculo científico opera simultáneamente
+con listas de millones de variables, tablas de datos y curvas continuas.
+Sin una arquitectura matemática unificada que extienda las nociones de
+longitud, distancia y perpendicularidad a todos estos objetos sin
+ambigüedades, resulta imposible formular criterios de parada confiables
+ni garantizar que las operaciones geométricas conserven la estabilidad
+de los datos.</p>
+<h2  id="medición-de-distancia-y-tamaño">1. Medición de Distancia y
+Tamaño</h2>
+<p>Para evaluar si una sucesión de vectores <span
+class="math inline">\{x^{(k)}\}</span> se acerca hacia un límite <span
+class="math inline">x^*</span> o para acotar el tamaño de un error <span
+class="math inline">e = \hat{x} - x</span>, un espacio vectorial debe
+enriquecerse con una función que asigne a cada objeto una magnitud
+numérica no negativa. El punto de partida más elemental consiste en
+distinguir entre medir la separación entre dos objetos (distancia) y
+medir la longitud propia de un objeto respecto al origen (norma).</p>
+<h3  id="distancia-y-axiomas-de-norma">1.1. Distancia y Axiomas de
+Norma</h3>
+<p>La herramienta geométrica más básica que puede definirse sobre un
+conjunto es una función de distancia, análoga a una cinta métrica que
+únicamente indica qué tan separados están dos puntos entre sí, sin
+necesidad de saber sumar vectores ni multiplicarlos por escalares.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 1:</strong> Espacio Métrico</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial sobre el
+cuerpo de escalares <span class="math inline">\mathbb{F}</span> (<span
+class="math inline">\mathbb{R}</span> o <span
+class="math inline">\mathbb{C}</span>). Una función <span
+class="math inline">d : V \times V \to \mathbb{R}</span> es una
+<strong>métrica</strong> si para todo <span class="math inline">x, y, z
+\in V</span> satisface:</p>
+<ul>
+<li><strong>No negatividad y definitividad:</strong> <span
+class="math inline">d(x, y) \ge 0</span>, y <span
+class="math inline">d(x, y) = 0 \iff x = y</span>.</li>
+<li><strong>Simetría:</strong> <span class="math inline">d(x, y) = d(y,
+x)</span>.</li>
+<li><strong>Desigualdad triangular:</strong> <span
+class="math inline">d(x, z) \le d(x, y) + d(y, z)</span>.</li>
+</ul>
+<p>El par <span class="math inline">(V, d)</span> se denomina
+<strong>espacio métrico</strong>.</p>
+  </div>
+</div>
+<p>Una métrica <span class="math inline">d(x, y)</span> recibe dos
+puntos y devuelve la separación entre ellos, exigiendo que la distancia
+sea siempre positiva (cero solo si ambos puntos coinciden), que ir de
+<span class="math inline">x</span> a <span class="math inline">y</span>
+mida lo mismo que regresar de <span class="math inline">y</span> a <span
+class="math inline">x</span>, y que hacer escala en un punto intermedio
+<span class="math inline">z</span> nunca acorte el camino directo. Sin
+embargo, en un espacio vectorial necesitamos además una medida de
+«tamaño» o longitud que respete las proporciones al estirar o encoger un
+vector: esta herramienta es la norma vectorial.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 2:</strong> Norma Vectorial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial sobre el
+cuerpo de escalares <span class="math inline">\mathbb{F}</span>. Una
+aplicación <span class="math inline">\lVert \cdot \rVert : V \to
+\mathbb{R}</span> es una <strong>norma</strong> si para todo <span
+class="math inline">x, y \in V</span> y todo escalar <span
+class="math inline">\alpha \in \mathbb{F}</span> verifica los tres
+axiomas siguientes:</p>
+<ul>
+<li><strong>No negatividad y definitividad:</strong> <span
+class="math inline">\lVert x \rVert \ge 0</span>, y además <span
+class="math inline">\lVert x \rVert = 0 \iff x = \mathbf{0}</span>.</li>
+<li><strong>Homogeneidad absoluta:</strong> <span
+class="math inline">\lVert \alpha x \rVert = \lvert \alpha \rvert \lVert
+x \rVert</span>.</li>
+<li><strong>Desigualdad triangular:</strong> <span
+class="math inline">\lVert x + y \rVert \le \lVert x \rVert + \lVert y
+\rVert</span>.</li>
+</ul>
+<p>El par <span class="math inline">(V, \lVert \cdot \rVert)</span> se
+denomina <strong>espacio normado</strong>.</p>
+  </div>
+</div>
+<p>Una norma <span class="math inline">\lVert x \rVert</span> mide el
+tamaño o longitud de un vector individual desde el origen <span
+class="math inline">\mathbf{0}</span>. El primer axioma exige que ningún
+vector tenga longitud negativa y que el único vector con tamaño cero sea
+el vector nulo; el segundo axioma (homogeneidad) garantiza que si
+multiplicamos un vector por un factor de escala <span
+class="math inline">\alpha</span> (por ejemplo, duplicándolo o
+invirtiendo su sentido con <span class="math inline">-1</span>), su
+longitud se multiplique por <span class="math inline">\lvert \alpha
+\rvert</span>; y el tercer axioma (desigualdad triangular) expresa que
+caminar directamente desde el origen hasta <span class="math inline">x +
+y</span> nunca es más largo que caminar primero hasta <span
+class="math inline">x</span> y luego recorrer el tramo <span
+class="math inline">y</span> (Teorema de Pitágoras).</p>
+<p>Un hecho fundamental es que toda norma induce (fabrica)
+automáticamente una métrica: si ya sabemos medir el tamaño de cualquier
+vector, la distancia entre dos vectores <span
+class="math inline">x</span> e <span class="math inline">y</span> se
+obtiene simplemente formando el vector diferencia <span
+class="math inline">x - y</span> que los conecta y midiendo su
+tamaño:</p>
+<p><span class="math display">d(x, y) = \lVert x - y \rVert</span></p>
+<h3 
+id="normas-clásicas-en-mathbbfn-y-geometría-de-la-bola-unitaria">1.2.
+Normas Clásicas en <span class="math inline">\mathbb{F}^n</span> y
+Geometría de la Bola Unitaria</h3>
+<p>En el espacio de tuplas <span
+class="math inline">\mathbb{F}^n</span>, existe una familia paramétrica
+de normas conocida como normas <span class="math inline">L_p</span> (o
+normas de Hölder), de la cual destacan tres casos particulares de uso
+constante en el cálculo científico.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 3:</strong> Familia de Normas <span
+class="math inline">L_p</span> en <span
+class="math inline">\mathbb{F}^n</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">x = (x_1, x_2, \dots, x_n)^T \in
+\mathbb{F}^n</span> y sea un número real <span class="math inline">p \ge
+1</span>. Se define la <strong>norma-<span
+class="math inline">p</span></strong> de <span
+class="math inline">x</span> como:</p>
+<p><span class="math display">\lVert x \rVert_p = \left( \sum_{i=1}^n
+\lvert x_i \rvert^p \right)^{1/p}</span></p>
+<p>Los tres casos fundamentales de esta familia son:</p>
+<ol type="1">
+<li><strong>Norma uno (<span class="math inline">p = 1</span>):</strong>
+<span class="math inline">\lVert x \rVert_1 = \sum_{i=1}^n \lvert x_i
+\rvert</span>.</li>
+<li><strong>Norma euclídea o norma dos (<span class="math inline">p =
+2</span>):</strong> <span class="math inline">\lVert x \rVert_2 = \left(
+\sum_{i=1}^n \lvert x_i \rvert^2 \right)^{1/2}</span>.</li>
+<li><strong>Norma infinito o del máximo (<span class="math inline">p \to
+\infty</span>):</strong> <span class="math inline">\lVert x
+\rVert_\infty = \max_{1 \le i \le n} \lvert x_i \rvert</span>.</li>
+</ol>
+  </div>
+</div>
+<p>Cada una de estas tres normas representa una manera distinta de medir
+el «tamaño» o la magnitud total de un vector <span class="math inline">x
+= (x_1, x_2, \dots, x_n)^T \in \mathbb{R}^n</span> a partir de sus
+componentes individuales:</p>
+<ul>
+<li><p><strong>Norma <span class="math inline">L_1</span> (Distancia de
+Manhattan):</strong> Mide la magnitud del vector sumando directamente
+los valores absolutos de todas sus coordenadas, una por una. Contabiliza
+el desplazamiento acumulado al recorrer cada eje coordenado por
+separado, de modo que todas las componentes aportan exactamente su
+propio valor al total sin combinar direcciones.</p></li>
+<li><p><strong>Norma <span class="math inline">L_2</span>
+(Euclídea):</strong> Mide la distancia geométrica directa en línea recta
+desde el origen hasta el extremo del vector, generalizando el teorema de
+Pitágoras a <span class="math inline">n</span> dimensiones. Integra
+todas las coordenadas de manera equilibrada (elevándolas al cuadrado
+antes de sumarlas y extraer la raíz), lo que corresponde a la noción
+habitual de longitud en el espacio.</p></li>
+<li><p><strong>Norma <span class="math inline">L_\infty</span> (<span
+class="math inline">\lVert x \rVert_\infty = \max_{1 \le i \le n} \lvert
+x_i \rvert</span>):</strong> Evalúa el tamaño del vector fijándose
+exclusivamente en su componente de mayor magnitud absoluta e ignorando
+por completo las demás. En palabras sencillas, mide el «peor caso» o el
+desplazamiento máximo registrado en una sola coordenada, sin importar el
+valor de las otras componentes mientras no superen a esa mayor.</p></li>
+</ul>
+<p>Para visualizar cómo cada norma distorsiona la noción de tamaño,
+analizamos la bola unitaria cerrada <span class="math inline">B_p = \{ x
+\in \mathbb{R}^2 : \lVert x \rVert_p \le 1 \}</span>, es decir, el
+conjunto de todos los puntos del plano cuya distancia al origen es menor
+o igual a <span class="math inline">1</span>:</p>
+<ol type="1">
+<li><p><strong>Para <span class="math inline">p = 1</span> (El
+Rombo):</strong> La condición <span class="math inline">\lvert x_1
+\rvert + \lvert x_2 \rvert \le 1</span> delimita un rombo (un cuadrado
+inclinado <span class="math inline">45^\circ</span>) cuyos cuatro
+vértices se ubican sobre los ejes coordenados en <span
+class="math inline">(1, 0)</span>, <span class="math inline">(0,
+1)</span>, <span class="math inline">(-1, 0)</span> y <span
+class="math inline">(0, -1)</span>.</p></li>
+<li><p><strong>Para <span class="math inline">p = 2</span> (El
+Círculo):</strong> La condición <span class="math inline">x_1^2 + x_2^2
+\le 1</span> describe el círculo unitario estándar centrado en el origen
+de radio <span class="math inline">1</span>.</p></li>
+<li><p><strong>Para <span class="math inline">p = \infty</span> (El
+Cuadrado):</strong> La condición <span class="math inline">\max(\lvert
+x_1 \rvert, \lvert x_2 \rvert) \le 1</span> equivale a exigir
+simultáneamente <span class="math inline">-1 \le x_1 \le 1</span> y
+<span class="math inline">-1 \le x_2 \le 1</span>, formando un cuadrado
+alineado con los ejes coordenados con vértices en <span
+class="math inline">(1, 1)</span>, <span class="math inline">(-1,
+1)</span>, <span class="math inline">(-1, -1)</span> y <span
+class="math inline">(1, -1)</span>.</p></li>
+</ol>
+<h3 
+id="equivalencia-de-normas-en-dimensión-finita-y-normas-funcionales-en-ca-b">1.3.
+Equivalencia de Normas en Dimensión Finita y Normas Funcionales en <span
+class="math inline">C[a, b]</span></h3>
+<p>Cuando un algoritmo iterativo produce una sucesión de vectores <span
+class="math inline">x^{(k)} \in \mathbb{F}^n</span>, surge una pregunta
+crítica: si el error <span class="math inline">\lVert x^{(k)} - x^*
+\rVert_\infty</span> tiende a cero, ¿podemos asegurar que también tiende
+a cero medido en norma euclídea <span class="math inline">\lVert x^{(k)}
+- x^* \rVert_2</span> o en cualquier otra norma? En espacios de
+dimensión finita, la respuesta es siempre afirmativa gracias al teorema
+de equivalencia de normas.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Equivalencia de Normas en <span
+class="math inline">\mathbb{F}^n</span></span>
+  </div>
+  <div class="callout-content">
+<p>Todas las normas definidas sobre el espacio vectorial de dimensión
+finita <span class="math inline">\mathbb{F}^n</span> son
+<strong>equivalentes</strong>. Es decir, dadas dos normas cualesquiera
+<span class="math inline">\lVert \cdot \rVert</span> y <span
+class="math inline">\lVert \cdot \rVert_*</span> en <span
+class="math inline">\mathbb{F}^n</span>, existen constantes reales
+positivas <span class="math inline">c_1, c_2 &gt; 0</span>
+(independientes de <span class="math inline">x</span>, aunque
+dependientes de la dimensión <span class="math inline">n</span>) tales
+que:</p>
+<p><span class="math display">c_1 \lVert x \rVert \le \lVert x \rVert_*
+\le c_2 \lVert x \rVert \qquad \forall x \in \mathbb{F}^n</span></p>
+<p>En particular, entre las tres normas principales de <span
+class="math inline">\mathbb{F}^n</span> se verifican las desigualdades
+óptimas:</p>
+<p><span class="math display">\lVert x \rVert_2 \le \lVert x \rVert_1
+\le \sqrt{n}\lVert x \rVert_2, \qquad \lVert x \rVert_\infty \le \lVert
+x \rVert_2 \le \sqrt{n}\lVert x \rVert_\infty, \qquad \lVert x
+\rVert_\infty \le \lVert x \rVert_1 \le n\lVert x
+\rVert_\infty</span></p>
+  </div>
+</div>
+<p>La equivalencia de normas significa que en <span
+class="math inline">\mathbb{R}^n</span> o <span
+class="math inline">\mathbb{C}^n</span> ninguna norma puede engañarnos
+haciéndonos creer que un vector es diminuto cuando en otra norma es
+gigante: todas las normas están atrapadas unas dentro de otras mediante
+factores constantes. Sin embargo, debe prestarse mucha atención a la
+dependencia respecto a la dimensión <span class="math inline">n</span>:
+si <span class="math inline">n = 10^6</span>, un vector cuyas
+componentes valen todas <span class="math inline">10^{-3}</span> tiene
+norma infinito <span class="math inline">\lVert x \rVert_\infty =
+10^{-3}</span>, pero su norma euclídea alcanza <span
+class="math inline">\lVert x \rVert_2 = \sqrt{10^6} \times 10^{-3} =
+1</span> y su norma uno llega a <span class="math inline">\lVert x
+\rVert_1 = 10^6 \times 10^{-3} = 1000</span>.</p>
+<p>Cuando abandonamos <span class="math inline">\mathbb{F}^n</span> y
+pasamos al espacio de funciones continuas <span class="math inline">C[a,
+b]</span> (que posee dimensión infinita), las sumatorias discretas se
+transforman en integrales definidas sobre el intervalo <span
+class="math inline">[a, b]</span>.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 4:</strong> Normas en el Espacio de
+Funciones Continuas <span class="math inline">C[a, b]</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V = C[a, b]</span> el espacio vectorial
+de las funciones continuas <span class="math inline">f : [a, b] \to
+\mathbb{F}</span>. Se definen las normas funcionales estándar:</p>
+<ol type="1">
+<li><strong>Norma funcional uno:</strong> <span
+class="math inline">\lVert f \rVert_1 = \int_a^b \lvert f(x) \rvert \,
+dx</span>.</li>
+<li><strong>Norma funcional dos:</strong> <span
+class="math inline">\lVert f \rVert_2 = \left( \int_a^b \lvert f(x)
+\rvert^2 \, dx \right)^{1/2}</span>.</li>
+<li><strong>Norma funcional infinito (o uniforme):</strong> <span
+class="math inline">\lVert f \rVert_\infty = \max_{x \in [a, b]} \lvert
+f(x) \rvert</span>.</li>
+<li><strong>Norma funcional-<span class="math inline">p</span> (<span
+class="math inline">p \ge 1</span>):</strong> <span
+class="math inline">\lVert f \rVert_p = \left( \int_a^b \lvert f(x)
+\rvert^p \, dx \right)^{1/p}</span>.</li>
+</ol>
+  </div>
+</div>
+<p>Considere el registro continuo de la temperatura en una sala durante
+<span class="math inline">24\text{ horas}</span> representado por <span
+class="math inline">f(t)</span>. La norma uniforme <span
+class="math inline">\lVert f \rVert_\infty</span> detecta el pico máximo
+de calor registrado en algún instante del día (criterio crítico para
+evitar que un equipo se funda por sobrecalentamiento), mientras que la
+norma <span class="math inline">\lVert f \rVert_1</span> mide el área
+total bajo la curva (la exposición térmica acumulada a lo largo de toda
+la jornada).</p>
+<p>A diferencia de <span class="math inline">\mathbb{F}^n</span>, en el
+espacio de dimensión infinita <span class="math inline">C[a, b]</span>
+las normas no son equivalentes. Basta imaginar una sucesión de pulsos
+triangulares estrechos <span class="math inline">f_k \in C[0, 1]</span>
+de altura máxima <span class="math inline">1</span> y base cada vez más
+angosta de ancho <span class="math inline">2/k</span>: para todo <span
+class="math inline">k \ge 1</span> se cumple <span
+class="math inline">\lVert f_k \rVert_\infty = 1</span>, mientras que su
+área <span class="math inline">\lVert f_k \rVert_1 = \frac{1}{2} \cdot
+\frac{2}{k} \cdot 1 = \frac{1}{k} \to 0</span> cuando <span
+class="math inline">k \to \infty</span>. Esto demuestra que una sucesión
+de funciones puede converger a cero en promedio integral (<span
+class="math inline">\lVert f_k \rVert_1 \to 0</span>) sin acercarse
+jamás a cero punto a punto (<span class="math inline">\lVert f_k
+\rVert_\infty = 1</span>).</p>
+<h2  id="medición-de-tamaño-en-operadores">2. Medición de Tamaño en
+Operadores</h2>
+<p>Una vez establecidas las herramientas para medir vectores y
+funciones, surge la necesidad de cuantificar el «tamaño» de una matriz
+<span class="math inline">A \in \mathbb{F}^{m \times n}</span>. Si
+miráramos una matriz únicamente como una tabla de <span
+class="math inline">m \times n</span> números apilados, podríamos
+aplicarle cualquier norma vectorial de <span
+class="math inline">\mathbb{F}^{mn}</span>. Sin embargo, las matrices
+representan transformaciones lineales que actúan sobre vectores (<span
+class="math inline">y = Ax</span>) y se componen entre sí mediante
+multiplicación matricial (<span class="math inline">C = AB</span>). Por
+ello, una norma matricial útil en análisis numérico debe ser compatible
+con el producto de matrices.</p>
+<h3  id="axiomas-de-norma-matricial-y-submultiplicatividad">2.1. Axiomas
+de Norma Matricial y Submultiplicatividad</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 5:</strong> Norma Matricial y Propiedad
+Submultiplicativa</span>
+  </div>
+  <div class="callout-content">
+<p>Una <strong>norma matricial</strong> es una aplicación <span
+class="math inline">\lVert \cdot \rVert : \mathbb{F}^{m \times n} \to
+\mathbb{R}</span> que satisface los cuatro axiomas de norma vectorial
+para cualesquiera matrices <span class="math inline">A, B \in
+\mathbb{F}^{m \times n}</span> y todo escalar <span
+class="math inline">\alpha \in \mathbb{F}</span>:</p>
+<ol type="1">
+<li><strong>No negatividad:</strong> <span class="math inline">\lVert A
+\rVert \ge 0</span>.</li>
+<li><strong>Definitividad:</strong> <span class="math inline">\lVert A
+\rVert = 0 \iff A = O</span> (matriz nula).</li>
+<li><strong>Homogeneidad absoluta:</strong> <span
+class="math inline">\lVert \alpha A \rVert = \lvert \alpha \rvert \lVert
+A \rVert</span>.</li>
+<li><strong>Desigualdad triangular:</strong> <span
+class="math inline">\lVert A + B \rVert \le \lVert A \rVert + \lVert B
+\rVert</span>.</li>
+</ol>
+<p>Adicionalmente, se exige que la norma sea
+<strong>submultiplicativa</strong> (consistente con la multiplicación
+matricial) y <strong>compatible</strong> con una norma vectorial <span
+class="math inline">\lVert \cdot \rVert_v</span>:</p>
+<p><span class="math display">\lVert AB \rVert \le \lVert A \rVert
+\lVert B \rVert, \qquad \lVert Ax \rVert_v \le \lVert A \rVert \lVert x
+\rVert_v</span></p>
+  </div>
+</div>
+<p>La submultiplicatividad garantiza que el efecto combinado de aplicar
+dos transformaciones sucesivas <span class="math inline">B</span> y
+luego <span class="math inline">A</span> nunca puede exceder el producto
+de sus magnitudes individuales.</p>
+<h3  id="normas-matriciales-inducidas-subordinadas">2.2. Normas
+Matriciales Inducidas (Subordinadas)</h3>
+<p>La manera más natural de construir una norma matricial compatible con
+una norma vectorial dada <span class="math inline">\lVert \cdot
+\rVert_p</span> consiste en medir el mayor factor de estiramiento que la
+matriz <span class="math inline">A</span> es capaz de producir al
+multiplicarse por vectores no nulos.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 6:</strong> Norma Matricial Inducida (o
+Subordinada)</span>
+  </div>
+  <div class="callout-content">
+<p>Dada una norma vectorial <span class="math inline">\lVert \cdot
+\rVert_p</span>, la <strong>norma matricial inducida</strong> por <span
+class="math inline">\lVert \cdot \rVert_p</span> para cualquier matriz
+<span class="math inline">A \in \mathbb{F}^{m \times n}</span> se define
+como:</p>
+<p><span class="math display">\lVert A \rVert_p = \sup_{x \neq
+\mathbf{0}} \frac{\lVert Ax \rVert_p}{\lVert x \rVert_p} = \max_{\lVert
+x \rVert_p = 1} \lVert Ax \rVert_p</span></p>
+  </div>
+</div>
+<p>La segunda expresión sustituye el supremo por el máximo porque toda
+norma es una función continua y la esfera unitaria <span
+class="math inline">\{x \in \mathbb{F}^n : \lVert x \rVert_p =
+1\}</span> es un conjunto cerrado y acotado (compacto) en dimensión
+finita, por lo que el máximo siempre se alcanza en al menos un vector
+unitario. Geométricamente, <span class="math inline">\lVert A
+\rVert_p</span> mide el radio máximo de la figura resultante al deformar
+la bola unitaria bajo la acción de <span
+class="math inline">A</span>.</p>
+<p>De esta definición se desprenden de inmediato dos propiedades
+universales para toda norma inducida:</p>
+<ul>
+<li><p><strong>Compatibilidad automática:</strong> Para todo <span
+class="math inline">x \neq \mathbf{0}</span>, <span
+class="math inline">\frac{\lVert Ax \rVert_p}{\lVert x \rVert_p} \le
+\lVert A \rVert_p \implies \lVert Ax \rVert_p \le \lVert A \rVert_p
+\lVert x \rVert_p</span> (y si <span class="math inline">x =
+\mathbf{0}</span>, ambos lados valen <span
+class="math inline">0</span>).</p></li>
+<li><p><strong>Norma de la matriz identidad:</strong> <span
+class="math inline">\lVert I_n \rVert_p = \max_{\lVert x \rVert_p = 1}
+\lVert I_n x \rVert_p = \max_{\lVert x \rVert_p = 1} \lVert x \rVert_p =
+1</span>.</p></li>
+</ul>
+<p>Dado que evaluar todos los infinitos vectores de la esfera unitaria
+resulta imposible en la práctica, se demuestran fórmulas cerradas para
+calcular las normas inducidas más importantes directamente a partir de
+las entradas <span class="math inline">a_{ij}</span> de la matriz.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 2:</strong> Fórmulas de Cálculo para Normas
+Inducidas <span class="math inline">\lVert A \rVert_1</span>, <span
+class="math inline">\lVert A \rVert_\infty</span> y <span
+class="math inline">\lVert A \rVert_2</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A = (a_{ij}) \in \mathbb{F}^{m \times
+n}</span> una matriz cualquiera:</p>
+<ol type="1">
+<li><strong>Norma matricial uno (máxima suma por columna):</strong></li>
+</ol>
+<p><span class="math display">\lVert A \rVert_1 = \max_{1 \le j \le n}
+\sum_{i=1}^m \lvert a_{ij} \rvert</span></p>
+<ol type="1">
+<li><strong>Norma matricial infinito (máxima suma por
+fila):</strong></li>
+</ol>
+<p><span class="math display">\lVert A \rVert_\infty = \max_{1 \le i \le
+m} \sum_{j=1}^n \lvert a_{ij} \rvert</span></p>
+<ol type="1">
+<li><strong>Norma matricial dos o espectral:</strong></li>
+</ol>
+<p><span class="math display">\lVert A \rVert_2 = \sqrt{\rho(A^* A)} =
+\sigma_{\max}(A)</span></p>
+<p>donde <span class="math inline">\rho(A^* A) = \max \{ \lvert \lambda
+\rvert : \lambda \text{ es autovalor de } A^* A \}</span> es el
+<strong>radio espectral</strong> de <span class="math inline">A^*
+A</span> (en matrices reales, <span class="math inline">A^T A</span>) y
+<span class="math inline">\sigma_{\max}(A)</span> denota el mayor valor
+singular de <span class="math inline">A</span> (el mayor factor de
+estiramiento intrínseco de la matriz).</p>
+  </div>
+</div>
+<p>Existe un contraste drástico entre estas tres normas inducidas.
+Calcular <span class="math inline">\lVert A \rVert_1</span> (sumar los
+valores absolutos de cada columna y quedarse con la columna de mayor
+suma) y <span class="math inline">\lVert A \rVert_\infty</span> (sumar
+los valores absolutos de cada fila y quedarse con la fila de mayor suma)
+requiere únicamente recorrer las <span class="math inline">mn</span>
+entradas de la matriz mediante sumas y comparaciones elementales (<span
+class="math inline">O(mn)</span> operaciones).</p>
+<p>Por el contrario, calcular <span class="math inline">\lVert A
+\rVert_2</span> (la norma espectral) no admite ninguna fórmula cerrada
+algebraica en función de sumas directas de las entradas <span
+class="math inline">a_{ij}</span>: exige construir o descomponer <span
+class="math inline">A^* A</span> para encontrar su mayor autovalor (es
+decir, el mayor factor escalar <span class="math inline">\lambda</span>
+tal que <span class="math inline">(A^*A)v = \lambda v</span> para algún
+vector no nulo <span class="math inline">v</span>), lo cual conlleva un
+costo computacional de orden <span class="math inline">O(n^3)</span> y
+el uso de algoritmos iterativos especializados.</p>
+<h3  id="norma-de-frobenius-y-comparación-global-de-normas">2.3. Norma de
+Frobenius y Comparación Global de Normas</h3>
+<p>Para evitar el elevado costo computacional de la norma espectral
+<span class="math inline">\lVert A \rVert_2</span> sin renunciar a la
+suavidad cuadrática ni a la propiedad submultiplicativa, se utiliza la
+norma de Frobenius, que generaliza la norma euclídea directamente sobre
+todas las entradas de la matriz.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 7:</strong> Norma de Frobenius y
+Caracterización mediante Traza</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A = (a_{ij}) \in \mathbb{F}^{m \times
+n}</span>. La <strong>norma de Frobenius</strong> de <span
+class="math inline">A</span> se define como la raíz cuadrada de la suma
+de los cuadrados de los módulos de todas sus entradas:</p>
+<p><span class="math display">\lVert A \rVert_F = \left( \sum_{i=1}^m
+\sum_{j=1}^n \lvert a_{ij} \rvert^2 \right)^{1/2} =
+\sqrt{\operatorname{tr}(A^* A)}</span></p>
+<p>donde <span class="math inline">\operatorname{tr}(M) = \sum_{k=1}^n
+m_{kk}</span> denota la <strong>traza</strong> de una matriz cuadrada
+<span class="math inline">M</span> (la suma de los elementos de su
+diagonal principal). Esta norma satisface las propiedades de
+submultiplicatividad y compatibilidad euclídea:</p>
+<p><span class="math display">\lVert AB \rVert_F \le \lVert A \rVert_F
+\lVert B \rVert_F, \qquad \lVert Ax \rVert_2 \le \lVert A \rVert_F
+\lVert x \rVert_2</span></p>
+  </div>
+</div>
+<p>La norma de Frobenius trata a la matriz <span class="math inline">A
+\in \mathbb{F}^{m \times n}</span> exactamente como si fuera un vector
+largo de <span class="math inline">mn</span> componentes bajo la norma
+euclídea ordinaria, permitiendo calcularla en apenas <span
+class="math inline">O(mn)</span> operaciones sin necesidad de calcular
+autovalores. Un detalle teórico fundamental es que la norma de Frobenius
+no es una norma inducida por ninguna norma vectorial: toda norma
+inducida cumple <span class="math inline">\lVert I_n \rVert = 1</span>,
+mientras que <span class="math inline">\lVert I_n \rVert_F = \sqrt{n}
+&gt; 1</span> para todo <span class="math inline">n \ge 2</span>.
+Además, la norma espectral y la de Frobenius se acotan mutuamente
+mediante <span class="math inline">\lVert A \rVert_2 \le \lVert A
+\rVert_F \le \sqrt{\operatorname{rango}(A)}\,\lVert A
+\rVert_2</span>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tipo de Norma</th>
+<th>Expresión Vectorial (<span class="math inline">x \in
+\mathbb{R}^n</span>)</th>
+<th>Expresión Funcional (<span class="math inline">f \in
+C[a,b]</span>)</th>
+<th>Norma Matricial Asociada (<span class="math inline">A \in
+\mathbb{R}^{m\times n}</span>)</th>
+<th>Propiedad Computacional Clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Norma <span class="math inline">1</span></strong></td>
+<td><span class="math inline">\sum_{i=1}^n \lvert x_i \rvert</span></td>
+<td><span class="math inline">\int_a^b \lvert f(x) \rvert \,
+dx</span></td>
+<td><span class="math inline">\max_{1 \le j \le n} \sum_{i=1}^m \lvert
+a_{ij} \rvert</span> (máx. suma por columna)</td>
+<td>Cálculo lineal rápido en <span class="math inline">O(mn)</span>;
+promueve dispersión (<em>sparsity</em>).</td>
+</tr>
+<tr>
+<td><strong>Norma <span class="math inline">2</span>
+(Euclídea)</strong></td>
+<td><span class="math inline">\left(\sum_{i=1}^n
+x_i^2\right)^{1/2}</span></td>
+<td><span class="math inline">\left(\int_a^b \lvert f(x) \rvert^2 \,
+dx\right)^{1/2}</span></td>
+<td><span class="math inline">\sqrt{\rho(A^T A)} =
+\sigma_{\max}(A)</span> (norma espectral)</td>
+<td>Inducida por producto interno; invariante ortogonal; costo <span
+class="math inline">O(n^3)</span>.</td>
+</tr>
+<tr>
+<td><strong>Norma Infinito (<span
+class="math inline">\infty</span>)</strong></td>
+<td><span class="math inline">\max_{1 \le i \le n} \lvert x_i
+\rvert</span></td>
+<td><span class="math inline">\max_{x \in [a,b]} \lvert f(x)
+\rvert</span></td>
+<td><span class="math inline">\max_{1 \le i \le m} \sum_{j=1}^n \lvert
+a_{ij} \rvert</span> (máx. suma por fila)</td>
+<td>Cálculo lineal rápido en <span class="math inline">O(mn)</span>;
+controla el error pico máximo.</td>
+</tr>
+<tr>
+<td><strong>Norma de Frobenius</strong></td>
+<td>No aplica (es matricial)</td>
+<td>No aplica</td>
+<td><span class="math inline">\sqrt{\sum_{i=1}^m \sum_{j=1}^n \lvert
+a_{ij} \rvert^2} = \sqrt{\operatorname{tr}(A^T A)}</span></td>
+<td>Submultiplicativa en <span class="math inline">O(mn)</span>;
+<strong>no</strong> es inducida (<span class="math inline">\lVert I_n
+\rVert_F = \sqrt{n}</span>).</td>
+</tr>
+</tbody>
+</table>
+<h2  id="medición-de-ángulos-y-orientación">3. Medición de Ángulos y
+Orientación</h2>
+<p>Las normas permiten cuantificar longitudes y distancias, pero
+permanecen ciegas ante la orientación relativa entre dos vectores: dos
+vectores de longitud <span class="math inline">1</span> pueden apuntar
+exactamente en la misma dirección, en sentidos opuestos o formar un
+ángulo recto sin que sus normas individuales lo revelen. Para incorporar
+un «transportador de ángulos» en espacios vectoriales generales,
+introducimos el producto interno.</p>
+<h3  id="axiomas-de-producto-interno">3.1. Axiomas de Producto
+Interno</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 8:</strong> Producto Interno</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial sobre
+<span class="math inline">\mathbb{F}</span> (<span
+class="math inline">\mathbb{R}</span> o <span
+class="math inline">\mathbb{C}</span>). Un <strong>producto
+interno</strong> es una aplicación <span class="math inline">\langle
+\cdot, \cdot \rangle : V \times V \to \mathbb{F}</span> que asigna a
+cada par ordenado <span class="math inline">x, y \in V</span> un escalar
+<span class="math inline">\langle x, y \rangle \in \mathbb{F}</span>
+verificando los tres axiomas siguientes:</p>
+<ol type="1">
+<li><p><strong>Positividad y definitividad:</strong> <span
+class="math inline">\langle x, x \rangle \ge 0</span> para todo <span
+class="math inline">x \in V</span>, y <span class="math inline">\langle
+x, x \rangle = 0 \iff x = \mathbf{0}</span>.</p></li>
+<li><p><strong>Linealidad en la primera componente:</strong> <span
+class="math inline">\langle \alpha x + \beta y, z \rangle = \alpha
+\langle x, z \rangle + \beta \langle y, z \rangle</span> para todo <span
+class="math inline">x, y, z \in V</span> y todo <span
+class="math inline">\alpha, \beta \in \mathbb{F}</span>.</p></li>
+<li><p><strong>Simetría (en <span class="math inline">\mathbb{R}</span>)
+o Simetría Hermitiana (en <span
+class="math inline">\mathbb{C}</span>):</strong></p></li>
+</ol>
+<p><span class="math display">\langle x, y \rangle = \overline{\langle
+y, x \rangle} \qquad \forall x, y \in V</span></p>
+<p>El par <span class="math inline">(V, \langle \cdot, \cdot
+\rangle)</span> se denomina <strong>espacio con producto
+interno</strong>. En particular, cuando <span
+class="math inline">\mathbb{F} = \mathbb{R}</span>, el conjugado no
+altera los escalares reales y la condición se reduce a la simetría
+bilineal <span class="math inline">\langle x, y \rangle = \langle y, x
+\rangle</span>.</p>
+  </div>
+</div>
+<p>Un producto interno es una operación que toma dos vectores y devuelve
+un número escalar que mide qué tanto «coinciden» o se alinean entre sí.
+La presencia de la conjugación compleja en el tercer axioma responde a
+una necesidad matemática ineludible: para que <span
+class="math inline">\langle x, x \rangle</span> pueda definir la
+longitud al cuadrado de un vector, debe ser siempre un número real no
+negativo. Si en <span class="math inline">\mathbb{C}</span> exigiéramos
+simetría sin conjugar, un vector con componente imaginaria <span
+class="math inline">i</span> produciría <span class="math inline">i
+\cdot i = -1 &lt; 0</span>, destruyendo el primer axioma. Al imponer
+<span class="math inline">\langle x, y \rangle = \overline{\langle y, x
+\rangle}</span>, el producto de un número complejo por su propio
+conjugado resulta <span class="math inline">z \bar{z} = \lvert z
+\rvert^2 \ge 0</span>; como consecuencia directa, el producto interno
+complejo es sesquilineal (lineal en la primera entrada y antilineal en
+la segunda: <span class="math inline">\langle x, \alpha y \rangle =
+\overline{\langle \alpha y, x \rangle} = \bar{\alpha}\overline{\langle
+y, x \rangle} = \bar{\alpha}\langle x, y \rangle</span>).</p>
+<p>A continuación recopilamos los productos internos estándar sobre los
+espacios fundamentales del cálculo científico:</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 9:</strong> Productos Internos Canónicos
+y Ponderados</span>
+  </div>
+  <div class="callout-content">
+<ol type="1">
+<li><p><strong>Producto punto estándar en <span
+class="math inline">\mathbb{R}^n</span> y <span
+class="math inline">\mathbb{C}^n</span>:</strong> Para <span
+class="math inline">x, y \in \mathbb{R}^n</span>, <span
+class="math inline">\langle x, y \rangle = x^T y = \sum_{i=1}^n x_i
+y_i</span>. Para <span class="math inline">x, y \in \mathbb{C}^n</span>,
+<span class="math inline">\langle x, y \rangle = y^* x = \sum_{i=1}^n
+x_i \overline{y_i}</span> (nota: si la convención fija linealidad en el
+segundo argumento, se escribe <span class="math inline">x^* y =
+\sum_{i=1}^n \overline{x_i} y_i</span>).</p></li>
+<li><p><strong>Producto interno integral en <span
+class="math inline">C[a, b]</span>:</strong> Para <span
+class="math inline">f, g \in C[a, b]</span> (en <span
+class="math inline">\mathbb{R}</span>) y una función peso continua <span
+class="math inline">w(x) &gt; 0</span>:</p></li>
+</ol>
+<p><span class="math display">\langle f, g \rangle = \int_a^b f(x)g(x)
+\, dx, \qquad \langle f, g \rangle_w = \int_a^b w(x)f(x)g(x) \,
+dx</span></p>
+<ol type="1">
+<li><strong>Producto interno de Frobenius en <span
+class="math inline">\mathbb{R}^{m \times n}</span>:</strong> Para dos
+matrices <span class="math inline">A, B \in \mathbb{R}^{m \times
+n}</span>:</li>
+</ol>
+<p><span class="math display">\langle A, B \rangle_F =
+\operatorname{tr}(A^T B) = \sum_{i=1}^m \sum_{j=1}^n a_{ij}
+b_{ij}</span></p>
+<ol type="1">
+<li><strong>Producto interno ponderado por matriz Simétrica Definida
+Positiva (SPD):</strong> Sea <span class="math inline">A \in
+\mathbb{R}^{n \times n}</span> una matriz cuadrada
+<strong>simétrica</strong> (<span class="math inline">A = A^T</span>) y
+<strong>definida positiva</strong> (<span class="math inline">x^T A x
+&gt; 0</span> para todo vector no nulo <span class="math inline">x \neq
+\mathbf{0}</span>). La forma bilineal:</li>
+</ol>
+<p><span class="math display">\langle x, y \rangle_A = x^T A
+y</span></p>
+<p>define un producto interno en <span
+class="math inline">\mathbb{R}^n</span>.</p>
+  </div>
+</div>
+<h3 
+id="norma-inducida-por-producto-interno-y-desigualdad-de-cauchy-schwarz">3.2.
+Norma Inducida por Producto Interno y Desigualdad de Cauchy-Schwarz</h3>
+<p>Así como toda norma fabrica una métrica (<span
+class="math inline">d(x, y) = \lVert x - y \rVert</span>), todo producto
+interno fabrica automáticamente una norma (induce una norma natural)
+midiendo el producto de un vector consigo mismo:</p>
+<p><span class="math display">\lVert x \rVert = \sqrt{\langle x, x
+\rangle}</span></p>
+<p>Por ejemplo, el producto punto estándar en <span
+class="math inline">\mathbb{R}^n</span> induce la norma euclídea <span
+class="math inline">\lVert x \rVert_2 = \sqrt{x^T x}</span>, el producto
+interno de Frobenius induce la norma de Frobenius <span
+class="math inline">\lVert A \rVert_F = \sqrt{\langle A, A
+\rangle_F}</span>, y el producto interno ponderado por una matriz SPD
+induce la norma elíptica <span class="math inline">\lVert x \rVert_A =
+\sqrt{x^T A x}</span>.</p>
+<p>Para comprobar que la expresión <span class="math inline">\lVert x
+\rVert = \sqrt{\langle x, x \rangle}</span> cumple efectivamente la
+desigualdad triangular de toda norma (<span class="math inline">\lVert x
++ y \rVert \le \lVert x \rVert + \lVert y \rVert</span>) y para poder
+definir ángulos sin salirnos del rango <span class="math inline">[-1,
+1]</span>, se requiere una de las desigualdades más importantes de toda
+la matemática aplicada: la Desigualdad de Cauchy-Schwarz.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 3:</strong> Norma Inducida y Desigualdad de
+Cauchy-Schwarz</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial con
+producto interno <span class="math inline">\langle \cdot, \cdot
+\rangle</span> sobre <span class="math inline">\mathbb{F}</span>, y sea
+<span class="math inline">\lVert x \rVert = \sqrt{\langle x, x
+\rangle}</span> su norma inducida. Para cualesquiera dos vectores <span
+class="math inline">x, y \in V</span> se cumple:</p>
+<p><span class="math display">\lvert \langle x, y \rangle \rvert \le
+\lVert x \rVert \cdot \lVert y \rVert</span></p>
+<p>Además, la igualdad <span class="math inline">\lvert \langle x, y
+\rangle \rvert = \lVert x \rVert \cdot \lVert y \rVert</span> se
+verifica si y solo si los vectores <span class="math inline">x</span> e
+<span class="math inline">y</span> son <strong>linealmente
+dependientes</strong> (uno es múltiplo escalar del otro).</p>
+  </div>
+</div>
+<p>La desigualdad de Cauchy-Schwarz afirma que el valor absoluto del
+producto interno entre dos vectores jamás puede superar el producto de
+sus longitudes individuales; ese techo máximo únicamente se alcanza
+cuando ambos vectores están completamente alineados sobre la misma recta
+(son múltiplos escalares entre sí).</p>
+<p>Desarrollamos la demostración en un espacio vectorial real <span
+class="math inline">V</span> (el caso complejo es análogo ajustando
+fases conjugadas), distinguiendo dos casos:</p>
+<ol type="1">
+<li><p><strong>Caso degenerado (<span class="math inline">y =
+\mathbf{0}</span>):</strong> Si <span class="math inline">y =
+\mathbf{0}</span>, entonces <span class="math inline">\langle x,
+\mathbf{0} \rangle = 0</span> y <span class="math inline">\lVert
+\mathbf{0} \rVert = 0</span>, por lo que ambos lados de la desigualdad
+valen <span class="math inline">0</span> y se cumple la igualdad
+trivialmente.</p></li>
+<li><p><strong>Caso general (<span class="math inline">y \neq
+\mathbf{0}</span>):</strong> Consideremos el vector auxiliar <span
+class="math inline">z = x - \lambda y</span> para un escalar real
+arbitrario <span class="math inline">\lambda \in \mathbb{R}</span>. Por
+el axioma de no negatividad del producto interno, sabemos que <span
+class="math inline">\langle x - \lambda y, x - \lambda y \rangle \ge
+0</span> para todo <span class="math inline">\lambda \in
+\mathbb{R}</span>. Desarrollando esta expresión mediante la linealidad y
+simetría del producto interno:</p></li>
+</ol>
+<p><span class="math display">0 \le \langle x - \lambda y, x - \lambda y
+\rangle = \langle x, x \rangle - 2\lambda \langle x, y \rangle +
+\lambda^2 \langle y, y \rangle = \lVert x \rVert^2 - 2\lambda \langle x,
+y \rangle + \lambda^2 \lVert y \rVert^2</span></p>
+<p>Dado que <span class="math inline">y \neq \mathbf{0}</span>, se
+cumple <span class="math inline">\lVert y \rVert^2 &gt; 0</span>.
+Elegimos el valor particular <span class="math inline">\lambda =
+\frac{\langle x, y \rangle}{\lVert y \rVert^2}</span> (que
+geométricamente corresponde a la proyección ortogonal de <span
+class="math inline">x</span> sobre <span class="math inline">y</span>) y
+lo sustituimos en la desigualdad anterior:</p>
+<p><span class="math display">0 \le \lVert x \rVert^2 -
+2\left(\frac{\langle x, y \rangle}{\lVert y \rVert^2}\right)\langle x, y
+\rangle + \left(\frac{\langle x, y \rangle}{\lVert y \rVert^2}\right)^2
+\lVert y \rVert^2 = \lVert x \rVert^2 - \frac{\langle x, y
+\rangle^2}{\lVert y \rVert^2}</span></p>
+<p>Multiplicando ambos miembros por <span class="math inline">\lVert y
+\rVert^2 &gt; 0</span> y reordenando:</p>
+<p><span class="math display">\langle x, y \rangle^2 \le \lVert x
+\rVert^2 \lVert y \rVert^2</span></p>
+<p>Extrayendo la raíz cuadrada no negativa en ambos lados concluimos que
+<span class="math inline">\lvert \langle x, y \rangle \rvert \le \lVert
+x \rVert \cdot \lVert y \rVert</span>. Además, la igualdad ocurre
+únicamente cuando <span class="math inline">\langle x - \lambda y, x -
+\lambda y \rangle = 0</span>, es decir, cuando <span
+class="math inline">x - \lambda y = \mathbf{0} \iff x = \lambda y</span>
+(dependencia lineal).</p>
+<h3  id="ángulo-generalizado-y-aplicaciones-a-similitud-de-datos">3.3.
+Ángulo Generalizado y Aplicaciones a Similitud de Datos</h3>
+<p>Gracias a que la desigualdad de Cauchy-Schwarz garantiza que <span
+class="math inline">\frac{\lvert \langle x, y \rangle \rvert}{\lVert x
+\rVert \cdot \lVert y \rVert} \le 1</span> para cualesquiera vectores no
+nulos, es posible extender de forma rigurosa el concepto geométrico de
+ángulo entre dos vectores en cualquier espacio abstracto (como
+polinomios, funciones continuas o imágenes digitales).</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 10:</strong> Coseno del Ángulo
+Generalizado</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial real con
+producto interno y sean <span class="math inline">x, y \in V</span> dos
+vectores no nulos. Se define el <strong>coseno del ángulo</strong> <span
+class="math inline">\theta \in [0, \pi]</span> entre <span
+class="math inline">x</span> e <span class="math inline">y</span> como
+el escalar:</p>
+<p><span class="math display">\cos(\theta) = \frac{\langle x, y
+\rangle}{\lVert x \rVert \cdot \lVert y \rVert} \in [-1, 1]</span></p>
+  </div>
+</div>
+<p>Esta fórmula nos permite calcular el ángulo entre dos objetos sin
+importar su naturaleza física ni su dimensión: si <span
+class="math inline">\cos(\theta) = 1</span> (<span
+class="math inline">\theta = 0</span>), ambos vectores apuntan
+exactamente en la misma dirección; si <span
+class="math inline">\cos(\theta) = -1</span> (<span
+class="math inline">\theta = \pi</span>), apuntan en sentidos
+exactamente opuestos; y si <span class="math inline">\cos(\theta) =
+0</span> (<span class="math inline">\theta = \pi/2</span>), son
+completamente perpendiculares entre sí.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">¿Qué aplicaciones reales podría tener la Similitud
+Coseno?</span>
+  </div>
+  <div class="callout-content">
+<p>Puesto que permite comparar la similitud de vectores mediante el
+ángulo entre ellos y una imagen digital se puede representar como un
+vector de intensidades de píxeles (o una matriz tratada como tal),
+entonces se puede aplicar la Similitud Coseno para evaluar si dos fotos
+comparten la misma estructura visual ignorando diferencias globales de
+brillo (<span class="math inline">B = cA</span>) que arruinarían la
+distancia euclídea tradicional. De igual forma permite comparar los
+perfiles de usuarios en sistemas de recomendación basándose en gustos
+proporcionales a pesar de que uno califique sistemáticamente más alto
+que otro.</p>
+  </div>
+</div>
+<h2  id="ortogonalidad-jerarquía-de-espacios-y-matrices-ortogonales">4.
+Ortogonalidad, Jerarquía de Espacios y Matrices Ortogonales</h2>
+<p>Dentro del espectro continuo de ángulos <span
+class="math inline">\theta \in [0, \pi]</span> que mide un producto
+interno, el caso <span class="math inline">\theta = \pi/2</span> (<span
+class="math inline">\cos(\theta) = 0</span>) desempeña un papel
+estructural único. Cuando los vectores de referencia de un espacio son
+mutuamente perpendiculares, las coordenadas se desacoplan por completo,
+eliminando dependencias ocultas y evitando la inestabilidad numérica
+asociada a sistemas con ejes casi paralelos.</p>
+<h3  id="ortogonalidad-ortonormalidad-e-identidades-geométricas">4.1.
+Ortogonalidad, Ortonormalidad e Identidades Geométricas</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 11:</strong> Ortogonalidad,
+Ortonormalidad y Complemento Ortogonal</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial con
+producto interno <span class="math inline">\langle \cdot, \cdot
+\rangle</span>:</p>
+<ol type="1">
+<li><p><strong>Vectores ortogonales:</strong> Dos vectores <span
+class="math inline">x, y \in V</span> son <strong>ortogonales</strong>
+(denotado <span class="math inline">x \perp y</span>) si su producto
+interno es nulo: <span class="math inline">\langle x, y \rangle =
+0</span>.</p></li>
+<li><p><strong>Conjunto ortogonal y conjunto ortonormal:</strong> Un
+conjunto de vectores <span class="math inline">\{v_1, v_2, \dots, v_n\}
+\subseteq V</span> es <strong>ortogonal</strong> si <span
+class="math inline">v_i \perp v_j</span> para todo <span
+class="math inline">i \neq j</span>. Si además cada vector posee norma
+unitaria (<span class="math inline">\lVert v_i \rVert = 1</span> para
+todo <span class="math inline">i = 1, \dots, n</span>), el conjunto se
+denomina <strong>ortonormal</strong>, lo cual se resume mediante la
+<strong>delta de Kronecker</strong> <span
+class="math inline">\delta_{ij}</span>:</p></li>
+</ol>
+<p><span class="math display">\langle v_i, v_j \rangle = \delta_{ij} =
+\begin{cases} 1 &amp; \text{si } i = j \\ 0 &amp; \text{si } i \neq j
+\end{cases}</span></p>
+<ol start="3" type="1">
+<li><strong>Complemento ortogonal:</strong> Dado un subconjunto
+cualquiera <span class="math inline">S \subseteq V</span>, su
+<strong>complemento ortogonal</strong> es el subespacio vectorial <span
+class="math inline">S^\perp = \{ x \in V : \langle x, y \rangle = 0
+\;\forall y \in S \}</span>.</li>
+</ol>
+  </div>
+</div>
+<p>En espacios con producto interno, la norma inducida <span
+class="math inline">\lVert x \rVert = \sqrt{\langle x, x \rangle}</span>
+obedece dos identidades métricas fundamentales que conectan la longitud
+de sumas y diferencias de vectores con la perpendicularidad.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 4:</strong> Identidad del Paralelogramo y
+Teorema de Pitágoras Generalizado</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial con
+producto interno y norma inducida <span class="math inline">\lVert x
+\rVert = \sqrt{\langle x, x \rangle}</span>: 1. <strong>Identidad del
+Paralelogramo:</strong> Para cualesquiera dos vectores <span
+class="math inline">u, v \in V</span>:</p>
+<p><span class="math display">\lVert u + v \rVert^2 + \lVert u - v
+\rVert^2 = 2\lVert u \rVert^2 + 2\lVert v \rVert^2</span></p>
+<ol start="2" type="1">
+<li><strong>Teorema de Pitágoras Generalizado:</strong> Si <span
+class="math inline">u</span> y <span class="math inline">v</span> son
+ortogonales (<span class="math inline">\langle u, v \rangle = 0</span>),
+entonces:</li>
+</ol>
+<p><span class="math display">\lVert u + v \rVert^2 = \lVert u \rVert^2
++ \lVert v \rVert^2</span></p>
+  </div>
+</div>
+<p>La Identidad del Paralelogramo establece que si dibujamos un
+paralelogramo cuyos lados son los vectores <span
+class="math inline">u</span> y <span class="math inline">v</span>, la
+suma de los cuadrados de sus dos diagonales (<span class="math inline">u
++ v</span> y <span class="math inline">u - v</span>) siempre equivale a
+la suma de los cuadrados de sus cuatro lados. En el caso particular en
+que ambas diagonales midan exactamente lo mismo (<span
+class="math inline">\lVert u + v \rVert = \lVert u - v \rVert</span>),
+la figura deja de estar inclinada para convertirse en un rectángulo,
+obligando a que sus lados sean perpendiculares (<span
+class="math inline">u \perp v</span>) y recuperando el Teorema de
+Pitágoras clásico.</p>
+<h3  id="métricos-normados-y-con-producto-interno">4.2. Métricos,
+Normados y con Producto Interno</h3>
+<p>Una vez construidas por separado las tres herramientas geométricas
+(la distancia <span class="math inline">d</span>, la norma <span
+class="math inline">\lVert \cdot \rVert</span> y el producto interno
+<span class="math inline">\langle \cdot, \cdot \rangle</span>), podemos
+integrarlas en una jerarquía estricta de inclusión que gobierna todo el
+análisis numérico.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 5:</strong> Jerarquía de Inclusión entre
+Espacios Geométricos</span>
+  </div>
+  <div class="callout-content">
+<p>Todo espacio con producto interno <span class="math inline">(V,
+\langle \cdot, \cdot \rangle)</span> es un espacio normado bajo la norma
+inducida <span class="math inline">\lVert x \rVert = \sqrt{\langle x, x
+\rangle}</span>, y todo espacio normado <span class="math inline">(V,
+\lVert \cdot \rVert)</span> es un espacio métrico bajo la métrica
+inducida <span class="math inline">d(x, y) = \lVert x - y \rVert</span>.
+Las inclusiones recíprocas son falsas en general, cumpliéndose la cadena
+estricta:</p>
+<p><span class="math display">\text{Espacios con Producto Interno}
+\subset \text{Espacios Normados} \subset \text{Espacios
+Métricos}</span></p>
+  </div>
+</div>
+<p>En palabras sencillas, estas tres familias funcionan como círculos
+concéntricos donde cada nivel añade una capacidad geométrica más fina
+que la anterior:</p>
+<ul>
+<li><p><strong>Espacio Métrico <span class="math inline">(V,
+d)</span>:</strong> Es el nivel más básico. Solo sabes medir
+separaciones <span class="math inline">d(x, y)</span> entre pares de
+elementos, pero no existen garantías de que la distancia respete
+proporciones lineales. Por ejemplo, la métrica discreta que asigna <span
+class="math inline">d(x, y) = 1</span> si <span class="math inline">x
+\neq y</span> y <span class="math inline">d(x, x) = 0</span> cumple
+todos los axiomas de distancia, pero al multiplicar un vector no nulo
+por <span class="math inline">\alpha = 5</span> su distancia al origen
+sigue siendo <span class="math inline">1</span> en lugar de <span
+class="math inline">5</span>, violando la homogeneidad de toda
+norma.</p></li>
+<li><p><strong>Espacio Normado <span class="math inline">(V, \lVert
+\cdot \rVert)</span>:</strong> Subimos de nivel. Ahora mides el tamaño
+<span class="math inline">\lVert x \rVert</span> respetando escalas y
+obtienes gratis una distancia (<span class="math inline">d(x, y) =
+\lVert x - y \rVert</span>). Sin embargo, tener una regla no garantiza
+que exista un transportador de ángulos consistente: únicamente aquellas
+normas que satisfacen la Identidad del Paralelogramo provienen de un
+producto interno. Normas fundamentales como <span
+class="math inline">\lVert \cdot \rVert_1</span> y <span
+class="math inline">\lVert \cdot \rVert_\infty</span> violan dicha
+identidad (por ejemplo, en <span class="math inline">\mathbb{R}^2</span>
+con <span class="math inline">u = (1, 0)^T</span> y <span
+class="math inline">v = (0, 1)^T</span>, bajo la norma <span
+class="math inline">L_1</span> se tiene <span class="math inline">\lVert
+u + v \rVert_1^2 + \lVert u - v \rVert_1^2 = 2^2 + 2^2 = 8 \neq 2(1^2) +
+2(1^2) = 4</span>), por lo que definen espacios normados donde no existe
+una noción geométrica consistente de perpendicularidad.</p></li>
+<li><p><strong>Espacio con Producto Interno <span
+class="math inline">(V, \langle \cdot, \cdot \rangle)</span>:</strong>
+Es el entorno más rico. Conocer el producto interno te otorga ángulos
+(<span class="math inline">\cos(\theta)</span>), ortogonalidad (<span
+class="math inline">x \perp y</span>), longitud (<span
+class="math inline">\lVert x \rVert = \sqrt{\langle x, x
+\rangle}</span>) y distancia (<span class="math inline">d(x, y) =
+\sqrt{\langle x - y, x - y \rangle}</span>). En el cálculo científico,
+trabajar en un espacio con producto interno (como <span
+class="math inline">\mathbb{R}^n</span> con el producto punto o <span
+class="math inline">C[a, b]</span> con la integral) permite resolver
+problemas de aproximación mediante proyecciones ortogonales con solución
+única y lineal, mientras que en un espacio meramente normado (como <span
+class="math inline">C[a, b]</span> con <span class="math inline">\lVert
+\cdot \rVert_\infty</span>) la mejor aproximación puede no ser única y
+exigir sistemas no lineales complejos.</p></li>
+</ul>
+<h3  id="matrices-ortogonales-y-unitarias">4.3. Matrices Ortogonales y
+Unitarias</h3>
+<p>Cuando apilamos <span class="math inline">n</span> vectores columna
+que forman una base ortonormal de <span
+class="math inline">\mathbb{R}^n</span> o <span
+class="math inline">\mathbb{C}^n</span> dentro de una matriz cuadrada,
+obtenemos una de las clases de matrices más valiosas de todo el cálculo
+científico: las matrices ortogonales y unitarias.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 12:</strong> Matriz Ortogonal y Matriz
+Unitaria</span>
+  </div>
+  <div class="callout-content">
+<ol type="1">
+<li><strong>Matriz ortogonal:</strong> Una matriz cuadrada real <span
+class="math inline">Q \in \mathbb{R}^{n \times n}</span> es
+<strong>ortogonal</strong> si sus columnas forman un conjunto ortonormal
+en <span class="math inline">\mathbb{R}^n</span>, lo que equivale
+matricialmente a:</li>
+</ol>
+<p><span class="math display">Q^T Q = Q Q^T = I_n \iff Q^{-1} =
+Q^T</span></p>
+<ol type="1">
+<li><strong>Matriz unitaria:</strong> Una matriz cuadrada compleja <span
+class="math inline">U \in \mathbb{C}^{n \times n}</span> es
+<strong>unitaria</strong> si sus columnas forman un conjunto ortonormal
+en <span class="math inline">\mathbb{C}^n</span>, lo que equivale
+matricialmente a:</li>
+</ol>
+<p><span class="math display">U^* U = U U^* = I_n \iff U^{-1} =
+U^*</span></p>
+  </div>
+</div>
+<p>La propiedad <span class="math inline">Q^{-1} = Q^T</span> transforma
+la resolución de un sistema lineal ortogonal <span
+class="math inline">Qx = b</span> en una operación trivial y exacta: en
+lugar de ejecutar eliminación gaussiana (<span
+class="math inline">O(n^3)</span> operaciones), basta multiplicar por la
+traspuesta (<span class="math inline">x = Q^T b</span>) en apenas <span
+class="math inline">O(n^2)</span> operaciones sin divisiones por pivotes
+pequeños.</p>
+<p>Más importante aún, para medir cuánto puede amplificar una matriz
+invertible <span class="math inline">A</span> los errores relativos al
+resolver un sistema lineal <span class="math inline">Ax = b</span>, se
+define su número de condición espectral como <span
+class="math inline">\kappa_2(A) = \lVert A \rVert_2 \lVert A^{-1}
+\rVert_2 \ge 1</span> (donde el valor ideal más pequeño posible es <span
+class="math inline">1</span>). Desde el punto de vista geométrico y
+numérico, las matrices ortogonales actúan como isometrías rígidas
+(rotaciones y reflexiones) que jamás distorsionan el espacio ni
+amplifican perturbaciones.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 6:</strong> Invariancia Geométrica y
+Condicionamiento Óptimo de Matrices Ortogonales</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">Q \in \mathbb{R}^{n \times n}</span>
+una matriz ortogonal (<span class="math inline">Q^T Q = I_n</span>).
+Entonces se cumplen las cuatro propiedades siguientes (con sus análogas
+inmediatas para matrices unitarias <span class="math inline">U \in
+\mathbb{C}^{n \times n}</span> reemplazando <span
+class="math inline">Q^T</span> por <span
+class="math inline">U^*</span>):</p>
+<ol type="1">
+<li><p><strong>Preservación del producto interno:</strong> <span
+class="math inline">\langle Qx, Qy \rangle_2 = \langle x, y
+\rangle_2</span> para todo <span class="math inline">x, y \in
+\mathbb{R}^n</span>.</p></li>
+<li><p><strong>Preservación de la norma euclídea:</strong> <span
+class="math inline">\lVert Qx \rVert_2 = \lVert x \rVert_2</span> para
+todo <span class="math inline">x \in \mathbb{R}^n</span>.</p></li>
+<li><p><strong>Preservación de ángulos:</strong> Para todo <span
+class="math inline">x, y \neq \mathbf{0}</span>, <span
+class="math inline">\cos(\theta_{Qx, Qy}) = \cos(\theta_{x,
+y})</span>.</p></li>
+<li><p><strong>Norma espectral unitaria y número de condición
+óptimo:</strong> <span class="math inline">\lVert Q \rVert_2 = 1</span>,
+<span class="math inline">\lVert Q^{-1} \rVert_2 = 1</span>, y por tanto
+su número de condición espectral alcanza el mínimo teórico
+posible:</p></li>
+</ol>
+<p><span class="math display">\kappa_2(Q) = \lVert Q \rVert_2 \lVert
+Q^{-1} \rVert_2 = 1</span></p>
+  </div>
+</div>
+<p>Desarrollamos paso a paso las cuatro propiedades del Teorema 6 a
+partir de la identidad definitoria <span class="math inline">Q^T Q =
+I_n</span>:</p>
+<ol type="1">
+<li><strong>Preservación del producto interno:</strong> Sean <span
+class="math inline">x, y \in \mathbb{R}^n</span> dos vectores
+arbitrarios. Evaluamos el producto interno estándar <span
+class="math inline">\langle Qx, Qy \rangle_2</span> aplicando la
+propiedad de traspuesta de un producto <span class="math inline">(AB)^T
+= B^T A^T</span> y la asociatividad matricial:</li>
+</ol>
+<p><span class="math display">\langle Qx, Qy \rangle_2 = (Qx)^T (Qy) =
+x^T Q^T Q y = x^T (Q^T Q) y = x^T I_n y = x^T y = \langle x, y
+\rangle_2</span></p>
+<ol start="2" type="1">
+<li><strong>Preservación de la norma euclídea:</strong> Tomando <span
+class="math inline">y = x</span> en la identidad recién demostrada y
+extrayendo la raíz cuadrada no negativa:</li>
+</ol>
+<p><span class="math display">\lVert Qx \rVert_2^2 = \langle Qx, Qx
+\rangle_2 = \langle x, x \rangle_2 = \lVert x \rVert_2^2 \implies \lVert
+Qx \rVert_2 = \lVert x \rVert_2 \qquad \forall x \in
+\mathbb{R}^n</span></p>
+<ol start="3" type="1">
+<li><strong>Preservación de ángulos:</strong> Para cualesquiera <span
+class="math inline">x, y \neq \mathbf{0}</span>, como <span
+class="math inline">Q</span> es invertible (<span
+class="math inline">Q^{-1} = Q^T</span>), también <span
+class="math inline">Qx \neq \mathbf{0}</span> y <span
+class="math inline">Qy \neq \mathbf{0}</span>. Sustituyendo las dos
+invariancias anteriores en la fórmula del coseno del ángulo:</li>
+</ol>
+<p><span class="math display">\cos(\theta_{Qx, Qy}) = \frac{\langle Qx,
+Qy \rangle_2}{\lVert Qx \rVert_2 \lVert Qy \rVert_2} = \frac{\langle x,
+y \rangle_2}{\lVert x \rVert_2 \lVert y \rVert_2} = \cos(\theta_{x,
+y})</span></p>
+<ol start="4" type="1">
+<li><strong>Norma espectral unitaria y condicionamiento <span
+class="math inline">\kappa_2(Q) = 1</span>:</strong> Aplicamos la
+definición de norma matricial inducida por la norma euclídea junto con
+la preservación <span class="math inline">\lVert Qx \rVert_2 = \lVert x
+\rVert_2</span>:</li>
+</ol>
+<p><span class="math display">\lVert Q \rVert_2 = \max_{\lVert x
+\rVert_2 = 1} \lVert Qx \rVert_2 = \max_{\lVert x \rVert_2 = 1} \lVert x
+\rVert_2 = 1</span></p>
+<p>Además, como <span class="math inline">Q^{-1} = Q^T</span> y <span
+class="math inline">(Q^T)^T Q^T = Q Q^T = I_n</span>, la matriz inversa
+<span class="math inline">Q^{-1}</span> también es ortogonal, de modo
+que <span class="math inline">\lVert Q^{-1} \rVert_2 = 1</span>.
+Multiplicando ambas normas obtenemos el número de condición
+espectral:</p>
+<p><span class="math display">\kappa_2(Q) = \lVert Q \rVert_2 \cdot
+\lVert Q^{-1} \rVert_2 = 1 \times 1 = 1</span></p>
+<h2  id="ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</h2>
+<h3  id="tríada-de-demostraciones-fundamentales-de-evaluación">5.1.
+Tríada de Demostraciones Fundamentales de Evaluación</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Tríada de Demostraciones
+Geométrico-Algebraicas</span>
+  </div>
+  <div class="callout-content">
+<p>Desarrolle formalmente las tres demostraciones fundamentales
+siguientes:</p>
+<ul>
+<li><p><strong>(a)</strong> Sea <span class="math inline">V</span> un
+espacio vectorial con producto interno y sea <span
+class="math inline">\{v_1, v_2, \dots, v_n\} \subseteq V</span> un
+conjunto ortogonal de vectores no nulos (<span class="math inline">v_i
+\neq \mathbf{0}</span> para todo <span class="math inline">i</span>, y
+<span class="math inline">\langle v_i, v_j \rangle = 0</span> para todo
+<span class="math inline">i \neq j</span>). Demuestre que <span
+class="math inline">\{v_1, v_2, \dots, v_n\}</span> es linealmente
+independiente.</p></li>
+<li><p><strong>(b)</strong> Sea <span class="math inline">A \in
+\mathbb{R}^{n \times n}</span> una matriz simétrica definida positiva
+(<span class="math inline">A \in \text{SPD}</span>, es decir, <span
+class="math inline">A = A^T</span> y <span class="math inline">x^T A x
+&gt; 0</span> para todo <span class="math inline">x \neq
+\mathbf{0}</span>). Demuestre que la aplicación <span
+class="math inline">\langle x, y \rangle_A = x^T A y</span> define un
+producto interno en <span class="math inline">\mathbb{R}^n</span>,
+probando previamente la identidad de simetría <span
+class="math inline">x^T A y = y^T A x</span>.</p></li>
+<li><p><strong>(c)</strong> En un espacio vectorial real con producto
+interno <span class="math inline">V</span> y norma inducida <span
+class="math inline">\lVert x \rVert = \sqrt{\langle x, x
+\rangle}</span>, demuestre la <strong>Identidad del
+Paralelogramo</strong> <span class="math inline">\lVert u + v \rVert^2 +
+\lVert u - v \rVert^2 = 2\lVert u \rVert^2 + 2\lVert v \rVert^2</span> y
+deduzca a partir de ella que <span class="math inline">\lVert u + v
+\rVert = \lVert u - v \rVert \implies u \perp v</span>.</p></li>
+</ul>
+  </div>
+</div>
+<p>El propósito de este caso de estudio es dominar las tres
+demostraciones geométrico-algebraicas recurrentes en las evaluaciones de
+la cátedra. En el apartado <strong>(a)</strong> explotamos el producto
+interno como «filtro aislador» de coordenadas para anular todos los
+sumandos de una combinación lineal excepto uno; en el apartado
+<strong>(b)</strong> verificamos cómo una matriz simétrica definida
+positiva distorsiona la métrica euclídea sin violar ninguno de los
+axiomas de producto interno; y en el apartado <strong>(c)</strong>
+vinculamos la igualdad de diagonales de un paralelogramo con la
+ortogonalidad de sus lados.</p>
+<ol type="1">
+<li><strong>Demostración de (a): Ortogonalidad de vectores no nulos
+<span class="math inline">\implies</span> Independencia
+lineal:</strong></li>
+</ol>
+<p>Planteamos una combinación lineal arbitraria de los vectores <span
+class="math inline">\{v_1, v_2, \dots, v_n\}</span> igualada al vector
+nulo <span class="math inline">\mathbf{0} \in V</span>:</p>
+<p><span class="math display">\sum_{i=1}^n \alpha_i v_i = \alpha_1 v_1 +
+\alpha_2 v_2 + \dots + \alpha_n v_n = \mathbf{0}</span></p>
+<p>Fijemos un índice arbitrario <span class="math inline">k \in \{1, 2,
+\dots, n\}</span> y tomemos el producto interno de ambos lados de la
+ecuación contra el vector <span class="math inline">v_k</span>:</p>
+<p><span class="math display">\left\langle \sum_{i=1}^n \alpha_i v_i,\;
+v_k \right\rangle = \langle \mathbf{0}, v_k \rangle = 0</span></p>
+<p>Aplicando la linealidad del producto interno en su primera
+componente, extraemos la sumatoria y los escalares <span
+class="math inline">\alpha_i</span>:</p>
+<p><span class="math display">\sum_{i=1}^n \alpha_i \langle v_i, v_k
+\rangle = 0</span></p>
+<p>Por la hipótesis de ortogonalidad, <span class="math inline">\langle
+v_i, v_k \rangle = 0</span> para todo índice <span class="math inline">i
+\neq k</span>, de modo que todos los términos de la suma desaparecen
+excepto el término correspondiente a <span class="math inline">i =
+k</span>:</p>
+<p><span class="math display">\alpha_k \langle v_k, v_k \rangle =
+0</span></p>
+<p>Finalmente, dado que por hipótesis <span class="math inline">v_k \neq
+\mathbf{0}</span>, el axioma de definitividad del producto interno
+garantiza que <span class="math inline">\langle v_k, v_k \rangle =
+\lVert v_k \rVert^2 &gt; 0</span>. Dividiendo por este número
+estrictamente positivo, concluimos que <span
+class="math inline">\alpha_k = 0</span>. Como la elección de <span
+class="math inline">k \in \{1, \dots, n\}</span> fue arbitraria, resulta
+<span class="math inline">\alpha_1 = \alpha_2 = \dots = \alpha_n =
+0</span>, lo que demuestra que <span class="math inline">\{v_1, \dots,
+v_n\}</span> es linealmente independiente.</p>
+<ol start="2" type="1">
+<li><strong>Demostración de (b): Producto interno ponderado <span
+class="math inline">\langle x, y \rangle_A = x^T A y</span> con <span
+class="math inline">A \in \text{SPD}</span>:</strong></li>
+</ol>
+<p>En primer lugar, probamos la simetría <span class="math inline">x^T A
+y = y^T A x</span> para cualesquiera <span class="math inline">x, y \in
+\mathbb{R}^n</span>. Observamos que el producto <span
+class="math inline">x^T A y</span> tiene dimensiones <span
+class="math inline">(1 \times n)(n \times n)(n \times 1) = 1 \times
+1</span>, es decir, es un escalar real, y todo escalar coincide con su
+propia matriz traspuesta (<span class="math inline">c = c^T</span>).
+Aplicando la regla de transposición de productos matriciales <span
+class="math inline">(XYZ)^T = Z^T Y^T X^T</span> y la simetría de <span
+class="math inline">A</span> (<span class="math inline">A^T =
+A</span>):</p>
+<p><span class="math display">\langle x, y \rangle_A = x^T A y = (x^T A
+y)^T = y^T A^T (x^T)^T = y^T A x = \langle y, x \rangle_A</span></p>
+<p>A continuación verificamos los tres axiomas de producto interno
+real:</p>
+<ul>
+<li><p><strong>Positividad y definitividad:</strong> Por hipótesis <span
+class="math inline">A \in \text{SPD}</span>, de modo que <span
+class="math inline">\langle x, x \rangle_A = x^T A x &gt; 0</span> para
+todo <span class="math inline">x \neq \mathbf{0}</span>. Además, si
+<span class="math inline">x = \mathbf{0}</span>, entonces <span
+class="math inline">\langle \mathbf{0}, \mathbf{0} \rangle_A =
+\mathbf{0}^T A \mathbf{0} = 0</span>; recíprocamente, si <span
+class="math inline">x^T A x = 0</span>, necesariamente <span
+class="math inline">x = \mathbf{0}</span> (pues todo <span
+class="math inline">x \neq \mathbf{0}</span> cumple <span
+class="math inline">x^T A x &gt; 0</span>).</p></li>
+<li><p><strong>Linealidad en la primera componente:</strong> Para
+cualesquiera <span class="math inline">x, y, z \in \mathbb{R}^n</span> y
+escalares <span class="math inline">\alpha, \beta \in \mathbb{R}</span>,
+utilizando la distributividad del producto matricial y la
+transposición:</p></li>
+</ul>
+<p><span class="math display">\langle \alpha x + \beta y, z \rangle_A =
+(\alpha x + \beta y)^T A z = (\alpha x^T + \beta y^T) A z = \alpha (x^T
+A z) + \beta (y^T A z) = \alpha \langle x, z \rangle_A + \beta \langle
+y, z \rangle_A</span></p>
+<ul>
+<li><strong>Simetría:</strong> Ya demostrada previamente (<span
+class="math inline">\langle x, y \rangle_A = \langle y, x
+\rangle_A</span>). Por tanto, <span class="math inline">\langle x, y
+\rangle_A = x^T A y</span> es un producto interno válido en <span
+class="math inline">\mathbb{R}^n</span>, cuya norma inducida asociada es
+<span class="math inline">\lVert x \rVert_A = \sqrt{x^T A
+x}</span>.</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Demostración de (c): Identidad del Paralelogramo y deducción
+de ortogonalidad:</strong></li>
+</ol>
+<p>Expandimos el cuadrado de la norma inducida de la suma <span
+class="math inline">u + v</span> y de la diferencia <span
+class="math inline">u - v</span> empleando la bilinealidad y simetría
+del producto interno real (<span class="math inline">\langle u, v
+\rangle = \langle v, u \rangle</span>):</p>
+<p><span class="math display">\lVert u + v \rVert^2 = \langle u + v, u +
+v \rangle = \langle u, u \rangle + 2\langle u, v \rangle + \langle v, v
+\rangle = \lVert u \rVert^2 + 2\langle u, v \rangle + \lVert v
+\rVert^2</span></p>
+<p><span class="math display">\lVert u - v \rVert^2 = \langle u - v, u -
+v \rangle = \langle u, u \rangle - 2\langle u, v \rangle + \langle v, v
+\rangle = \lVert u \rVert^2 - 2\langle u, v \rangle + \lVert v
+\rVert^2</span></p>
+<p>Sumando ambas identidades miembro a miembro, los términos cruzados
+<span class="math inline">+2\langle u, v \rangle</span> y <span
+class="math inline">-2\langle u, v \rangle</span> se cancelan
+exactamente, obteniendo la Identidad del Paralelogramo:</p>
+<p><span class="math display">\lVert u + v \rVert^2 + \lVert u - v
+\rVert^2 = 2\lVert u \rVert^2 + 2\lVert v \rVert^2</span></p>
+<p>Finalmente, si restamos ambas expansiones en lugar de sumarlas:</p>
+<p><span class="math display">\lVert u + v \rVert^2 - \lVert u - v
+\rVert^2 = 4\langle u, v \rangle</span></p>
+<p>Al cumplirse la hipótesis <span class="math inline">\lVert u + v
+\rVert = \lVert u - v \rVert</span>, también se cumple <span
+class="math inline">\lVert u + v \rVert^2 = \lVert u - v
+\rVert^2</span>, por lo que el miembro izquierdo es igual a cero:</p>
+<p><span class="math display">4\langle u, v \rangle = 0 \implies \langle
+u, v \rangle = 0 \implies u \perp v</span></p>
+<h3 
+id="cálculo-de-normas-matriciales-y-caracterización-de-la-norma-de-frobenius">5.2.
+Cálculo de Normas Matriciales y Caracterización de la Norma de
+Frobenius</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Evaluación de Normas
+Matriciales y No Inducibilidad de Frobenius</span>
+  </div>
+  <div class="callout-content">
+<p>Considere la matriz real <span class="math inline">A \in
+\mathbb{R}^{3 \times 3}</span> definida por: <span
+class="math display">A = \begin{pmatrix} 2 &amp; -1 &amp; 3 \\ -4 &amp;
+0 &amp; 2 \\ 1 &amp; 5 &amp; -2 \end{pmatrix}</span></p>
+<ol type="1">
+<li><p>Calcule analíticamente <span class="math inline">\lVert A
+\rVert_1</span>, <span class="math inline">\lVert A \rVert_\infty</span>
+y <span class="math inline">\lVert A \rVert_F</span>, y establezca una
+cota superior garantizada para la norma espectral <span
+class="math inline">\lVert A \rVert_2</span> sin calcular
+autovalores.</p></li>
+<li><p>Demuestre de forma general que para la matriz identidad <span
+class="math inline">I_n \in \mathbb{R}^{n \times n}</span> (<span
+class="math inline">n \ge 2</span>) se cumple <span
+class="math inline">\lVert I_n \rVert_F = \sqrt{n}</span> mientras que
+<span class="math inline">\lVert I_n \rVert_2 = 1</span>, concluyendo
+por qué la norma de Frobenius no puede ser inducida por ninguna norma
+vectorial.</p></li>
+</ol>
+  </div>
+</div>
+<p>El objetivo de este ejercicio es aplicar las fórmulas operativas de
+las normas matriciales inducidas y de Frobenius sobre una matriz
+numérica concreta, contrastando la sencillez de su evaluación frente a
+la norma espectral, y demostrar formalmente la diferencia estructural
+que separa a la norma de Frobenius de toda la familia de normas
+subordinadas.</p>
+<ol type="1">
+<li><strong>Cálculo de <span class="math inline">\lVert A
+\rVert_1</span>, <span class="math inline">\lVert A
+\rVert_\infty</span>, <span class="math inline">\lVert A \rVert_F</span>
+y cota para <span class="math inline">\lVert A
+\rVert_2</span>:</strong></li>
+</ol>
+<ul>
+<li><p><strong>Norma uno (<span class="math inline">\lVert A
+\rVert_1</span>, máxima suma absoluta por columna):</strong> Sumamos los
+valores absolutos de las entradas en cada una de las tres columnas de
+<span class="math inline">A</span>:</p></li>
+<li><p>Columna <span class="math inline">1</span>: <span
+class="math inline">\lvert 2 \rvert + \lvert -4 \rvert + \lvert 1 \rvert
+= 2 + 4 + 1 = 7</span>.</p></li>
+<li><p>Columna <span class="math inline">2</span>: <span
+class="math inline">\lvert -1 \rvert + \lvert 0 \rvert + \lvert 5 \rvert
+= 1 + 0 + 5 = 6</span>.</p></li>
+<li><p>Columna <span class="math inline">3</span>: <span
+class="math inline">\lvert 3 \rvert + \lvert 2 \rvert + \lvert -2 \rvert
+= 3 + 2 + 2 = 7</span>.</p></li>
+<li><p>Tomando el máximo: <span class="math inline">\lVert A \rVert_1 =
+\max\{7, 6, 7\} = 7</span>.</p></li>
+<li><p><strong>Norma infinito (<span class="math inline">\lVert A
+\rVert_\infty</span>, máxima suma absoluta por fila):</strong> Sumamos
+los valores absolutos de las entradas en cada una de las tres filas de
+<span class="math inline">A</span>:</p></li>
+<li><p>Fila <span class="math inline">1</span>: <span
+class="math inline">\lvert 2 \rvert + \lvert -1 \rvert + \lvert 3 \rvert
+= 2 + 1 + 3 = 6</span>.</p></li>
+<li><p>Fila <span class="math inline">2</span>: <span
+class="math inline">\lvert -4 \rvert + \lvert 0 \rvert + \lvert 2 \rvert
+= 4 + 0 + 2 = 6</span>.</p></li>
+<li><p>Fila <span class="math inline">3</span>: <span
+class="math inline">\lvert 1 \rvert + \lvert 5 \rvert + \lvert -2 \rvert
+= 1 + 5 + 2 = 8</span>.</p></li>
+<li><p>Tomando el máximo: <span class="math inline">\lVert A
+\rVert_\infty = \max\{6, 6, 8\} = 8</span>.</p></li>
+<li><p><strong>Norma de Frobenius (<span class="math inline">\lVert A
+\rVert_F</span>):</strong> Calculamos la raíz cuadrada de la suma de los
+cuadrados de todas las <span class="math inline">9</span> entradas de
+<span class="math inline">A</span>:</p></li>
+</ul>
+<p><span class="math display">\lVert A \rVert_F = \sqrt{2^2 + (-1)^2 +
+3^2 + (-4)^2 + 0^2 + 2^2 + 1^2 + 5^2 + (-2)^2} = \sqrt{4 + 1 + 9 + 16 +
+0 + 4 + 1 + 25 + 4} = \sqrt{64} = 8</span></p>
+<ul>
+<li><strong>Cota superior para <span class="math inline">\lVert A
+\rVert_2</span>:</strong> Dado que la norma espectral satisface <span
+class="math inline">\lVert A \rVert_2 \le \lVert A \rVert_F</span> y
+también la desigualdad de Hölder matricial <span
+class="math inline">\lVert A \rVert_2 \le \sqrt{\lVert A \rVert_1 \lVert
+A \rVert_\infty}</span>, aseguramos sin calcular autovalores que:</li>
+</ul>
+<p><span class="math display">\lVert A \rVert_2 \le \sqrt{7 \times 8} =
+\sqrt{56} \approx 7.483 &lt; 8</span></p>
+<ol start="2" type="1">
+<li><strong>Demostración de <span class="math inline">\lVert I_n
+\rVert_F = \sqrt{n}</span> frente a <span class="math inline">\lVert I_n
+\rVert_2 = 1</span>:</strong></li>
+</ol>
+<p>Recordemos que la matriz identidad <span class="math inline">I_n \in
+\mathbb{R}^{n \times n}</span> tiene entradas <span
+class="math inline">(I_n)_{ij} = \delta_{ij}</span> (<span
+class="math inline">1</span> en las <span class="math inline">n</span>
+posiciones de la diagonal principal y <span class="math inline">0</span>
+fuera de ella).</p>
+<ul>
+<li><strong>Cálculo de <span class="math inline">\lVert I_n
+\rVert_2</span>:</strong> Para cualquier vector <span
+class="math inline">x \in \mathbb{R}^n</span>, se cumple <span
+class="math inline">I_n x = x</span>. Aplicando la definición de norma
+matricial inducida por la norma euclídea:</li>
+</ul>
+<p><span class="math display">\lVert I_n \rVert_2 = \max_{\lVert x
+\rVert_2 = 1} \lVert I_n x \rVert_2 = \max_{\lVert x \rVert_2 = 1}
+\lVert x \rVert_2 = 1</span></p>
+<ul>
+<li><strong>Cálculo de <span class="math inline">\lVert I_n
+\rVert_F</span>:</strong> Aplicando la fórmula de traza <span
+class="math inline">\lVert I_n \rVert_F = \sqrt{\operatorname{tr}(I_n^T
+I_n)}</span> y sabiendo que <span class="math inline">I_n^T I_n =
+I_n</span>:</li>
+</ul>
+<p><span class="math display">\lVert I_n \rVert_F =
+\sqrt{\operatorname{tr}(I_n)} = \sqrt{\sum_{i=1}^n (I_n)_{ii}} =
+\sqrt{\underbrace{1 + 1 + \dots + 1}_{n \text{ veces}}} =
+\sqrt{n}</span></p>
+<ul>
+<li><strong>Conclusión sobre no inducibilidad:</strong> Como toda norma
+matricial inducida por cualquier norma vectorial <span
+class="math inline">\lVert \cdot \rVert_v</span> debe satisfacer
+obligatoriamente <span class="math inline">\lVert I_n \rVert =
+\max_{\lVert x \rVert_v = 1} \lVert I_n x \rVert_v = 1</span>, mientras
+que <span class="math inline">\lVert I_n \rVert_F = \sqrt{n} &gt;
+1</span> para todo <span class="math inline">n \ge 2</span>, queda
+demostrado por reducción al absurdo que la norma de Frobenius no puede
+ser inducida por ninguna norma vectorial.</li>
+</ul>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><strong>Burden, Hernández L., Faires, J. D.</strong> <em>Análisis
+numérico</em> (10.ª ed.). Cengage Learning.</li>
+<li><strong>De Boor, C.</strong> <em>A Practical Guide to Splines</em>.
+Springer-Verlag.</li>
+<li><strong>Hildebrand, F. B.</strong> <em>Introduction to Numerical
+Analysis</em>. Dover Publications.</li>
+<li><strong>Powell, M. J. D.</strong> <em>Approximation Theory and
+Methods</em>. Cambridge University Press.</li>
+<li><strong>Schultz, M. H.</strong> <em>Spline Analysis</em>.
+Prentice-Hall.</li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

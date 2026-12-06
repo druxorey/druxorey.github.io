@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos Discretos III - Hipergeométrica, Multinomial y Proceso de Poisson Discreto | Druxorey</title>
+  <meta name="description" content="La distribución Hipergeométrica, la distribución Multinomial y el proceso de Poisson extienden la teoría de probabilidad hacia escenarios donde las condiciones de independencia o dicotomía estricta dejan de cumplirse. Estos modelos matemáticos permiten analizar con precisión el muestreo sin reemplazo en poblaciones finitas, la clasificación simultánea en múltiples categorías mutuamente excluyentes y el conteo de eventos raros que ocurren a una tasa promedio constante.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#distribución-hipergeométrica">1. Distribución
+Hipergeométrica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#muestreo-sin-reemplazo-en-poblaciones-finitas">1.1. Muestreo sin
+Reemplazo en Poblaciones Finitas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-fdp">1.2. Deducción de la FDP</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática">1.3. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza">1.4. Deducción de la Varianza</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-multinomial">2. Distribución Multinomial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#generalización-multivariada-del-modelo-binomial">2.1.
+Generalización Multivariada del Modelo Binomial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#distribuciones-marginales-esperanzas-y-covarianza-negativa">2.2.
+Distribuciones Marginales, Esperanzas y Covarianza Negativa</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-de-poisson-y-proceso-de-poisson-discreto">3.
+Distribución de Poisson y Proceso de Poisson Discreto</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-analítica-como-límite-de-la-distribución-binomial">3.1.
+Deducción Analítica como Límite de la Distribución Binomial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#formulación-paramétrica-y-proceso-de-poisson-discreto">3.2.
+Formulación Paramétrica y Proceso de Poisson Discreto</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostración-de-la-propiedad-de-identidad-de-momentos">3.3.
+Demostración de la Propiedad de Identidad de Momentos</a></li>
+<li class="toc-item"><a class="toc-link" href="#síntesis-comparativa">4. Síntesis Comparativa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#compromisos-entre-exactitud-analítica-y-eficiencia-de-cálculo">4.2.
+Compromisos entre Exactitud Analítica y Eficiencia de Cálculo</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#evaluación-de-saturación-en-una-central-de-atención-de-emergencias">5.1.
+Evaluación de Saturación en una Central de Atención de Emergencias</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Probabilidad y Estadistica</div>
+          <h1 class="article-title">Modelos Discretos III - Hipergeométrica, Multinomial y Proceso de Poisson Discreto</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 4.3</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>distribución Hipergeométrica</strong>,
+la <strong>distribución Multinomial</strong> y el <strong>proceso de
+Poisson</strong> extienden la teoría de probabilidad hacia escenarios
+donde las condiciones de independencia o dicotomía estricta dejan de
+cumplirse. Estos modelos matemáticos permiten analizar con precisión el
+muestreo sin reemplazo en poblaciones finitas, la clasificación
+simultánea en múltiples categorías mutuamente excluyentes y el conteo de
+eventos raros que ocurren a una tasa promedio constante.</p>
+  </div>
+</div>
+<p>Muchas situaciones cotidianas rompen las condiciones ideales bajo las
+cuales opera la <a href="#3-distribucion-binomial">distribución
+Binomial</a>. En un control de calidad industrial, inspeccionar varias
+piezas extraídas de una caja cerrada no se realiza devolviendo cada
+pieza al lote antes de sacar la siguiente: cada extracción modifica la
+proporción interna de unidades defectuosas disponibles. De manera
+similar, clasificar productos en tres o más niveles de calidad o contar
+cuántas llamadas llegan a una central telefónica durante una hora exige
+herramientas que superan el marco de una cantidad fija de ensayos
+binarios independientes.</p>
+<p>El primer obstáculo surge precisamente al extraer una muestra de un
+universo cerrado sin reposición. Si se aplicara directamente la fórmula
+binomial suponiendo que la probabilidad de éxito permanece inalterada
+tras cada selección, se cometería un error sistemático porque el tamaño
+de la población y la cantidad de elementos favorables disminuyen con
+cada extracción. Para modelar con exactitud esta dependencia entre
+selecciones sucesivas es necesario formular la distribución
+Hipergeométrica.</p>
+<h2  id="distribución-hipergeométrica">1. Distribución
+Hipergeométrica</h2>
+<p>Cuando se extrae una muestra de tamaño fijo <span
+class="math inline">n</span> de una población finita de tamaño <span
+class="math inline">N</span> sin reemplazo, los ensayos dejan de ser
+estadísticamente independientes. Si la población contiene inicialmente
+<span class="math inline">M</span> elementos considerados como «éxitos»
+y <span class="math inline">N - M</span> elementos considerados como
+«fracasos», en la primera extracción la probabilidad de obtener un éxito
+es <span class="math inline">\frac{M}{N}</span>; sin embargo, en la
+segunda extracción dicha probabilidad pasa a ser <span
+class="math inline">\frac{M - 1}{N - 1}</span> si el primer elemento fue
+un éxito, o <span class="math inline">\frac{M}{N - 1}</span> si fue un
+fracaso.</p>
+<h3  id="muestreo-sin-reemplazo-en-poblaciones-finitas">1.1. Muestreo sin
+Reemplazo en Poblaciones Finitas</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 1:</strong> Distribución
+Hipergeométrica</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una <a
+href="#1-variable-aleatoria">variable aleatoria discreta</a> que
+contabiliza el número de éxitos obtenidos al extraer una muestra
+aleatoria de tamaño <span class="math inline">n</span> <strong>sin
+reemplazo</strong> de una población finita de tamaño <span
+class="math inline">N</span> que contiene <span
+class="math inline">M</span> éxitos y <span class="math inline">N -
+M</span> fracasos. Se dice que <span class="math inline">X</span> sigue
+una <strong>distribución Hipergeométrica</strong> con parámetros <span
+class="math inline">N</span>, <span class="math inline">M</span> y <span
+class="math inline">n</span>, denotada como <span class="math inline">X
+\sim \mathrm{Hipergeométrica}(N; M; n)</span>.</p>
+<ul>
+<li><strong>Parámetros y recorrido:</strong> <span class="math inline">N
+\in \mathbb{N}</span>, <span class="math inline">M \in \{0, 1, \dots,
+N\}</span> y <span class="math inline">n \in \{1, 2, \dots, N\}</span>,
+con recorrido entero acotado:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = \big\{\max(0, n - (N - M)),
+\dots, \min(n, M)\big\}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x) = \mathbb{P}(X = x) = \begin{cases}
+\dfrac{\dbinom{M}{x}\dbinom{N - M}{n - x}}{\dbinom{N}{n}} &amp; \text{si
+} x \in \mathbb{R}_X \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; \max(0, n - (N - M)) \\
+\displaystyle\sum_{t=\max(0, n - (N - M))}^{\lfloor x \rfloor}
+\dfrac{\dbinom{M}{t}\dbinom{N - M}{n - t}}{\dbinom{N}{n}} &amp; \text{si
+} \max(0, n - (N - M)) \le x &lt; \min(n, M) \\ 1 &amp; \text{si } x \ge
+\min(n, M) \end{cases}</span></p>
+  </div>
+</div>
+<p>Una variable hipergeométrica funciona exactamente como extraer de
+golpe un puñado de <span class="math inline">n</span> metras de una
+bolsa que contiene <span class="math inline">M</span> metras rojas y
+<span class="math inline">N - M</span> metras azules. Como las <span
+class="math inline">n</span> metras se toman sin devolver ninguna a la
+bolsa, la cantidad de metras rojas que terminan en la mano no puede
+superar ni el tamaño del puñado <span class="math inline">n</span> ni el
+total de metras rojas que había en la bolsa <span
+class="math inline">M</span>, lo que fija el límite superior del
+recorrido en <span class="math inline">\min(n, M)</span>. De igual
+forma, si tomamos más metras que el total de metras azules disponibles
+(<span class="math inline">n &gt; N - M</span>), es inevitable atrapar
+al menos <span class="math inline">n - (N - M)</span> metras rojas,
+estableciendo el límite inferior <span class="math inline">\max(0, n -
+(N - M))</span>. Cuando <span class="math inline">n \le M</span> y <span
+class="math inline">n \le N - M</span>, el recorrido se simplifica al
+conjunto habitual <span class="math inline">\{0, 1, \dots,
+n\}</span>.</p>
+<h3  id="deducción-de-la-fdp">1.2. Deducción de la FDP</h3>
+<p>Para construir la <a
+href="#2-funcion-de-densidad-de-probabilidad">función de masa de
+probabilidad</a> <span class="math inline">p(x)</span> sin necesidad de
+multiplicar probabilidades condicionales a lo largo de múltiples ramas
+de un árbol, basta observar que seleccionar <span
+class="math inline">n</span> elementos sin reemplazo de una población de
+<span class="math inline">N</span> objetos distinguibles equivale a
+elegir un subconjunto desordenado de tamaño <span
+class="math inline">n</span> donde todos los subconjuntos posibles
+tienen exactamente la misma probabilidad.</p>
+<p>Aplicamos el <a
+href="#3-enfoques-metodologicos-de-asignacion-probabilistica">modelo
+clásico de Laplace</a>, definiendo la probabilidad como el cociente
+entre el número de muestras favorables y el número total de muestras
+posibles:</p>
+<ol type="1">
+<li><strong>Dimensión del espacio muestral (<span
+class="math inline">\lVert \Omega \rVert</span>):</strong> El número
+total de maneras distintas de seleccionar una muestra sin orden de <span
+class="math inline">n</span> elementos a partir de los <span
+class="math inline">N</span> disponibles en la población viene dado por
+el <a
+href="#2-selecciones-sin-orden-y-estructura-de-los-coeficientes-binomiales">coeficiente
+binomial</a>:</li>
+</ol>
+<p><span class="math display">\lVert \Omega \rVert =
+\binom{N}{n}</span></p>
+<ol start="2" type="1">
+<li><strong>Conteo de configuraciones favorables (<span
+class="math inline">\lVert E_x \rVert</span>):</strong> Para que la
+muestra contenga exactamente <span class="math inline">x</span> éxitos,
+debemos escoger <span class="math inline">x</span> elementos del grupo
+de <span class="math inline">M</span> éxitos disponibles (lo cual puede
+hacerse de <span class="math inline">\binom{M}{x}</span> formas) y,
+simultáneamente, escoger los <span class="math inline">n - x</span>
+elementos restantes del grupo de <span class="math inline">N - M</span>
+fracasos (lo cual puede hacerse de <span class="math inline">\binom{N -
+M}{n - x}</span> formas). Por el principio multiplicativo, el total de
+muestras favorables es:</li>
+</ol>
+<p><span class="math display">\lVert E_x \rVert = \binom{M}{x}\binom{N -
+M}{n - x}</span></p>
+<ol start="3" type="1">
+<li><strong>Cociente de Laplace:</strong> Dividiendo los casos
+favorables entre el total de casos equiprobables se obtiene directamente
+la FDP hipergeométrica:</li>
+</ol>
+<p><span class="math display">p(x) = \frac{\lVert E_x \rVert}{\lVert
+\Omega \rVert} = \frac{\dbinom{M}{x}\dbinom{N - M}{n -
+x}}{\dbinom{N}{n}}</span></p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">Identidad de Vandermonde y Normalización de la FDP</span>
+  </div>
+  <div class="callout-content">
+<p>La suma de las probabilidades hipergeométricas sobre todo el
+recorrido <span class="math inline">\mathbb{R}_X</span> es igual a la
+unidad gracias a la <strong>identidad combinatoria de
+Vandermonde</strong>:</p>
+<p><span class="math display">\sum_{x \in \mathbb{R}_X}
+\binom{M}{x}\binom{N - M}{n - x} = \binom{N}{n}</span></p>
+<p>Esta identidad refleja que particionar una población de tamaño <span
+class="math inline">N</span> en dos subgrupos de tamaños <span
+class="math inline">M</span> y <span class="math inline">N - M</span> y
+contar todas las formas de elegir <span class="math inline">n</span>
+elementos repartidos entre ambos subgrupos reconstruye el total exacto
+de subconjuntos <span class="math inline">\binom{N}{n}</span>.</p>
+  </div>
+</div>
+<h3  id="deducción-de-la-esperanza-matemática">1.3. Deducción de la
+Esperanza Matemática</h3>
+<p>Para determinar el valor esperado de <span class="math inline">X \sim
+\mathrm{Hipergeométrica}(N; M; n)</span> sin manipular factoriales
+combinatorios complejos, representamos la variable total como la suma de
+<span class="math inline">n</span> variables indicadoras binarias
+asociadas a cada posición de extracción:</p>
+<p><span class="math display">X = \sum_{i=1}^{n} X_i, \quad \text{donde
+} X_i = \begin{cases} 1 &amp; \text{si el } i\text{-ésimo elemento
+extraído es un éxito} \\ 0 &amp; \text{si el } i\text{-ésimo elemento
+extraído es un fracaso} \end{cases}</span></p>
+<p>Aunque las variables <span class="math inline">X_1, X_2, \dots,
+X_n</span> <strong>no son independientes</strong>, la simetría del
+muestreo aleatorio garantiza que, antes de observar ningún resultado,
+cualquier posición <span class="math inline">i</span> de la muestra
+tiene exactamente la misma probabilidad marginal de recibir uno de los
+<span class="math inline">M</span> éxitos de la población:</p>
+<p><span class="math display">\mathbb{P}(X_i = 1) = \frac{M}{N} \implies
+\mathbb{E}[X_i] = 1 \cdot \frac{M}{N} + 0 \cdot \left(1 -
+\frac{M}{N}\right) = \frac{M}{N} \quad \forall i \in \{1, \dots,
+n\}</span></p>
+<p>Aplicamos ahora la propiedad de <a
+href="#1-esperanza-matematica">linealidad de la esperanza</a> (la cual
+se cumple siempre para cualquier suma de variables aleatorias, sin
+importar si son dependientes o independientes):</p>
+<p><span class="math display">\mathbb{E}[X] =
+\mathbb{E}\left[\sum_{i=1}^{n} X_i\right] = \sum_{i=1}^{n}
+\mathbb{E}[X_i] = \sum_{i=1}^{n} \frac{M}{N} =
+n\left(\frac{M}{N}\right)</span></p>
+<p>En consecuencia, el número promedio esperado de éxitos en una muestra
+sin reemplazo coincide exactamente con el de una distribución Binomial
+de parámetro <span class="math inline">p = \frac{M}{N}</span>.</p>
+<h3  id="deducción-de-la-varianza">1.4. Deducción de la Varianza</h3>
+<p>A diferencia de la esperanza, la <a
+href="#3-medidas-de-dispersion-y-escalamiento">varianza</a> sí se ve
+afectada por la dependencia entre extracciones. Al aplicar el operador
+varianza sobre la suma de las variables indicadoras <span
+class="math inline">X = \sum_{i=1}^{n} X_i</span>, debemos incluir las
+covarianzas entre todos los pares distintos de extracciones (<span
+class="math inline">i \neq j</span>):</p>
+<p><span class="math display">\mathrm{Var}(X) =
+\mathrm{Var}\left(\sum_{i=1}^{n} X_i\right) = \sum_{i=1}^{n}
+\mathrm{Var}(X_i) + 2\sum_{1 \le i &lt; j \le n} \mathrm{Cov}(X_i,
+X_j)</span></p>
+<ol type="1">
+<li><strong>Varianza individual de cada extracción:</strong> Cada
+indicadora sigue marginalmente una distribución de Bernoulli con
+parámetro <span class="math inline">p = \frac{M}{N}</span>, por lo
+que:</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X_i) =
+\left(\frac{M}{N}\right)\left(1 - \frac{M}{N}\right)</span></p>
+<ol start="2" type="1">
+<li><strong>Covarianza entre dos extracciones distintas (<span
+class="math inline">i \neq j</span>):</strong> Calculamos primero el
+producto esperado <span class="math inline">\mathbb{E}[X_i X_j] =
+\mathbb{P}(X_i = 1 \cap X_j = 1)</span> aplicando la <a
+href="#3-ley-multiplicativa-de-la-probabilidad">ley
+multiplicativa</a>:</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X_i X_j] = \mathbb{P}(X_i =
+1)\,\mathbb{P}(X_j = 1 \mid X_i = 1) =
+\left(\frac{M}{N}\right)\left(\frac{M - 1}{N - 1}\right)</span></p>
+<p>Restamos el producto de las esperanzas marginales <span
+class="math inline">\mathbb{E}[X_i]\mathbb{E}[X_j] =
+\left(\frac{M}{N}\right)^2</span> para obtener la covarianza:</p>
+<p><span class="math display">\mathrm{Cov}(X_i, X_j) = \frac{M(M -
+1)}{N(N - 1)} - \frac{M^2}{N^2} = \frac{M}{N}\left(\frac{N(M - 1) - M(N
+- 1)}{N(N - 1)}\right) = -\frac{M(N - M)}{N^2(N - 1)}</span></p>
+<p><span class="math display">\mathrm{Cov}(X_i, X_j) = -\frac{1}{N -
+1}\left(\frac{M}{N}\right)\left(1 - \frac{M}{N}\right)</span></p>
+<ol start="3" type="1">
+<li><strong>Agrupación de términos y factor de corrección:</strong> Dado
+que existen exactamente <span class="math inline">\binom{n}{2} =
+\frac{n(n - 1)}{2}</span> pares distintos <span class="math inline">(i,
+j)</span> con <span class="math inline">i &lt; j</span>, sustituimos
+ambas expresiones en la ecuación de la varianza total:</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) =
+n\left(\frac{M}{N}\right)\left(1 - \frac{M}{N}\right) + 2 \cdot
+\frac{n(n - 1)}{2}\left[-\frac{1}{N - 1}\left(\frac{M}{N}\right)\left(1
+- \frac{M}{N}\right)\right]</span></p>
+<p>Factorizamos <span
+class="math inline">n\left(\frac{M}{N}\right)\left(1 -
+\frac{M}{N}\right)</span> y simplificamos el paréntesis resultante:</p>
+<p><span class="math display">\mathrm{Var}(X) =
+n\left(\frac{M}{N}\right)\left(1 - \frac{M}{N}\right)\left(1 - \frac{n -
+1}{N - 1}\right) = n\left(\frac{M}{N}\right)\left(1 -
+\frac{M}{N}\right)\left(\frac{N - n}{N - 1}\right)</span></p>
+<p>El término multiplicativo <span class="math inline">\frac{N - n}{N -
+1}</span> recibe el nombre de Factor de Corrección por Población Finita
+(FCPF). Como <span class="math inline">n \ge 1</span>, este factor es
+siempre menor o igual a <span class="math inline">1</span>, lo que
+demuestra que muestrear sin reemplazo reduce la incertidumbre en
+comparación con el muestreo con reemplazo: en el caso extremo en que se
+inspecciona toda la población (<span class="math inline">n = N</span>),
+el factor se anula (<span class="math inline">\frac{N - N}{N - 1} =
+0</span>) y la varianza cae a cero porque ya no queda azar alguno. Por
+el contrario, cuando la población es muy grande respecto a la muestra
+(<span class="math inline">N \to \infty</span>, en la práctica <span
+class="math inline">n/N \le 0.05</span>), el factor tiende a <span
+class="math inline">1</span> y la distribución Hipergeométrica converge
+hacia <span class="math inline">\mathrm{Binomial}(n; p =
+M/N)</span>.</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-3 Modelos Discretos III - Hipergeométrica, Multinomial y Proceso de Poisson Discreto - Comparación de la FDP de la Hipergeométrica con la Binomial.webp" alt="Hipergeométrica, Multinomial y Proceso de Poisson Discreto - Comparación de la FDP de la Hipergeométrica con la Binomial" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Hipergeométrica, Multinomial y Proceso de Poisson Discreto - Comparación
+de la FDP de la Hipergeométrica con la Binomial
+</figcaption>
+</figure>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Inspección de Calidad en un
+Lote Cerrado sin Reemplazo</span>
+  </div>
+  <div class="callout-content">
+<p>De un lote cerrado de <span class="math inline">N = 20</span> piezas
+mecánicas fabricadas en un taller, se sabe que <span
+class="math inline">M = 5</span> presentan un defecto de calibración y
+las <span class="math inline">15</span> restantes están en perfecto
+estado. Si un inspector selecciona <span class="math inline">n =
+4</span> piezas al azar sin reemplazo para verificar el lote, calcule la
+probabilidad de elegir exactamente <span class="math inline">2</span>
+piezas defectuosas y evalúe el efecto del factor de corrección por
+población finita en la varianza en comparación con un muestreo con
+reemplazo.</p>
+  </div>
+</div>
+<p>En este ejercicio aplicamos la distribución Hipergeométrica a un
+problema clásico de inspección de calidad sobre una población pequeña y
+cerrada. Dado que las cuatro piezas se retiran sin devolverse al lote
+antes de la siguiente extracción, la composición de piezas defectuosas
+cambia en cada paso, invalidando el modelo binomial.</p>
+<p>Lo que se busca es evaluar primero la probabilidad puntual <span
+class="math inline">\mathbb{P}(X = 2)</span> mediante el cociente de
+coeficientes binomiales de Laplace, y luego calcular tanto el factor de
+corrección por población finita como la varianza exacta, contrastándola
+con la dispersión que tendría el mismo experimento si las piezas se
+reintegraran tras cada revisión.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«cantidad de piezas defectuosas en la muestra de <span
+class="math inline">4</span> unidades», establecemos el modelo <span
+class="math inline">X \sim \mathrm{Hipergeométrica}(N = 20; M = 5; n =
+4)</span> sobre el recorrido <span class="math inline">\mathbb{R}_X =
+\{0, 1, 2, 3, 4\}</span>, y planteamos la FDP en <span
+class="math inline">x = 2</span>.</li>
+</ol>
+<p><span class="math display">p(2) = \mathbb{P}(X = 2) =
+\frac{\dbinom{5}{2}\dbinom{20 - 5}{4 - 2}}{\dbinom{20}{4}} =
+\frac{\dbinom{5}{2}\dbinom{15}{2}}{\dbinom{20}{4}}</span></p>
+<ol start="2" type="1">
+<li>Desarrollamos individualmente los tres coeficientes combinatorios
+que conforman los casos favorables y el espacio muestral total.</li>
+</ol>
+<p><span class="math display">\binom{5}{2} = \frac{5 \cdot 4}{2 \cdot 1}
+= 10, \qquad \binom{15}{2} = \frac{15 \cdot 14}{2 \cdot 1} = 105, \qquad
+\binom{20}{4} = \frac{20 \cdot 19 \cdot 18 \cdot 17}{4 \cdot 3 \cdot 2
+\cdot 1} = 4\,845</span></p>
+<ol start="3" type="1">
+<li>Sustituimos los valores combinatorios y simplificamos la fracción
+resultante para obtener la probabilidad exacta de hallar dos piezas
+defectuosas.</li>
+</ol>
+<p><span class="math display">p(2) = \frac{10 \cdot 105}{4\,845} =
+\frac{1\,050}{4\,845} = \frac{70}{323} \approx 0.2167 \quad
+(21.67\%)</span></p>
+<ol start="4" type="1">
+<li>Calculamos la esperanza matemática <span
+class="math inline">\mathbb{E}[X]</span> y evaluamos el Factor de
+Corrección por Población Finita (FCPF), observando que como la muestra
+representa el <span class="math inline">20\%</span> del lote (<span
+class="math inline">n/N = 4/20 = 0.20 &gt; 0.05</span>), el ajuste tiene
+un impacto significativo.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = n\left(\frac{M}{N}\right)
+= 4\left(\frac{5}{20}\right) = 1\text{ pieza defectuosa}</span></p>
+<p><span class="math display">\mathrm{FCPF} = \frac{N - n}{N - 1} =
+\frac{20 - 4}{20 - 1} = \frac{16}{19} \approx 0.8421</span></p>
+<ol start="5" type="1">
+<li>Calculamos la varianza exacta <span
+class="math inline">\mathrm{Var}(X)</span> multiplicando la varianza
+binomial equivalente (<span class="math inline">p = M/N = 0.25</span>)
+por el factor de corrección, comprobando que el muestreo sin reemplazo
+reduce la varianza en un <span class="math inline">15.79\%</span>
+(pasando de <span class="math inline">0.75</span> a <span
+class="math inline">\approx 0.6316</span>).</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) =
+4\left(\frac{5}{20}\right)\left(1 -
+\frac{5}{20}\right)\left(\frac{16}{19}\right) =
+4(0.25)(0.75)\left(\frac{16}{19}\right) = \frac{3}{4} \cdot
+\frac{16}{19} = \frac{12}{19} \approx 0.6316</span></p>
+<h2  id="distribución-multinomial">2. Distribución Multinomial</h2>
+<p>Tanto la distribución Binomial como la Hipergeométrica dividen los
+resultados posibles de cada observación en una dicotomía estricta: éxito
+o fracaso. Sin embargo, en muchos experimentos cotidianos cada ensayo
+independiente puede desembocar en una de <span
+class="math inline">m</span> categorías distintas y mutuamente
+excluyentes (<span class="math inline">m \ge 2</span>), como clasificar
+artículos producidos en «óptimos», «con defecto leve» o «descartables»,
+o registrar el medio de transporte elegido por cada pasajero de una
+muestra. Para modelar simultáneamente el conteo de frecuencias de todas
+estas categorías se introduce la distribución Multinomial.</p>
+<h3  id="generalización-multivariada-del-modelo-binomial">2.1.
+Generalización Multivariada del Modelo Binomial</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 2:</strong> Distribución
+Multinomial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">\mathbf{X} = (X_1, X_2, \dots,
+X_m)</span> un vector aleatorio discreto de dimensión <span
+class="math inline">m</span>, donde cada componente <span
+class="math inline">X_i</span> contabiliza el número de veces que ocurre
+la categoría <span class="math inline">i</span> al realizar <span
+class="math inline">n</span> ensayos independientes e idénticamente
+distribuidos, cada uno con <span class="math inline">m</span> resultados
+posibles mutuamente excluyentes y colectivamente exhaustivos. Se dice
+que <span class="math inline">\mathbf{X}</span> sigue una
+<strong>distribución Multinomial</strong> con parámetros <span
+class="math inline">n</span> y <span class="math inline">(q_1, q_2,
+\dots, q_m)</span>, denotada como <span class="math inline">\mathbf{X}
+\sim \mathrm{Multinomial}(n; q_1, \dots, q_m)</span>.</p>
+<ul>
+<li><strong>Parámetros y restricciones:</strong> <span
+class="math inline">n \in \mathbb{N}</span> y <span
+class="math inline">q_i \in (0, 1)</span> para todo <span
+class="math inline">i \in \{1, \dots, m\}</span> sujetos a <span
+class="math inline">\sum_{i=1}^{m} q_i = 1</span>. El soporte del vector
+aleatorio está formado por todas las <span
+class="math inline">m</span>-tuplas de enteros no negativos que suman
+<span class="math inline">n</span>:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_{\mathbf{X}} = \left\{(x_1,
+x_2, \dots, x_m) \in \mathbb{Z}_{\ge 0}^m \;\middle\vert{}\;
+\sum_{i=1}^{m} x_i = n\right\}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad Conjunta
+(FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x_1,\dots, x_m) = \mathbb{P}(X_1 =
+x_1,\dots, X_m = x_m) = \begin{cases} \dfrac{n!}{x_1!\,x_2!\cdots x_m!}
+q_1^{x_1} \cdots q_m^{x_m} &amp; \text{si } (x_1, \dots, x_m) \in
+\mathbb{R}_{\mathbf{X}} \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+  </div>
+</div>
+<p>Una distribución Multinomial equivale a lanzar <span
+class="math inline">n</span> veces consecutivas un dado de <span
+class="math inline">m</span> caras posiblemente cargado, donde la cara
+<span class="math inline">i</span> tiene probabilidad constante <span
+class="math inline">q_i</span> de salir en cada lanzamiento, y anotar al
+final cuántas veces apareció cada una de las <span
+class="math inline">m</span> caras.</p>
+<p>La deducción de su FDP conjunta sigue exactamente la misma lógica
+combinatoria del modelo binomial:</p>
+<ol type="1">
+<li><p><strong>Probabilidad de una secuencia ordenada
+específica:</strong> Por la <a
+href="#2-independencia-estadistica">independencia estadística</a> de los
+<span class="math inline">n</span> ensayos, cualquier secuencia ordenada
+que contenga <span class="math inline">x_1</span> resultados de la
+primera categoría, <span class="math inline">x_2</span> de la segunda, y
+así hasta <span class="math inline">x_m</span> de la última tiene
+probabilidad conjunta <span class="math inline">q_1^{x_1} q_2^{x_2}
+\cdots q_m^{x_m}</span>.</p></li>
+<li><p><strong>Multiplicidad de reordenamientos:</strong> El número
+total de secuencias distinguibles que comparten exactamente esas
+frecuencias <span class="math inline">(x_1, x_2, \dots, x_m)</span>
+viene dado por el <a
+href="#3-agrupamientos-con-repeticion-y-restricciones-de-identidad">coeficiente
+multinomial</a> <span class="math inline">\binom{n}{x_1, x_2, \dots,
+x_m} = \frac{n!}{x_1!\,x_2!\cdots x_m!}</span>.</p></li>
+</ol>
+<p>Además, el teorema multinomial del álgebra garantiza que la suma de
+<span class="math inline">p(x_1, \dots, x_m)</span> sobre todas las
+particiones enteras <span class="math inline">\sum_{i=1}^m x_i =
+n</span> iguala a <span class="math inline">(q_1 + q_2 + \dots + q_m)^n
+= 1^n = 1</span>, validando la normalización de la FDP. Nótese que
+cuando <span class="math inline">m = 2</span>, fijar <span
+class="math inline">X_1 = x</span> obliga a que <span
+class="math inline">X_2 = n - x</span> y <span class="math inline">q_2 =
+1 - q_1</span>, reduciendo la fórmula exactamente a la distribución
+<span class="math inline">\mathrm{Binomial}(n; q_1)</span>.</p>
+<h3  id="distribuciones-marginales-esperanzas-y-covarianza-negativa">2.2.
+Distribuciones Marginales, Esperanzas y Covarianza Negativa</h3>
+<p>Si en un experimento multinomial centramos nuestra atención
+únicamente en una categoría específica <span
+class="math inline">i</span> (etiquetándola como «éxito» con
+probabilidad <span class="math inline">q_i</span>) y agrupamos las
+restantes <span class="math inline">m - 1</span> categorías en una sola
+clase complementaria («fracaso» con probabilidad <span
+class="math inline">1 - q_i</span>), la variable individual <span
+class="math inline">X_i</span> sigue exactamente una distribución <span
+class="math inline">\mathrm{Binomial}(n; q_i)</span>. En consecuencia,
+sus momentos marginales son inmediatos:</p>
+<p><span class="math display">\mathbb{E}[X_i] = n q_i, \qquad
+\mathrm{Var}(X_i) = n q_i (1 - q_i) \quad \forall i \in \{1, 2, \dots,
+m\}</span></p>
+<p>Sin embargo, las componentes del vector <span
+class="math inline">(X_1, \dots, X_m)</span> no son independientes entre
+sí, pues están atadas por la restricción lineal <span
+class="math inline">\sum_{i=1}^m X_i = n</span>. Si en una muestra de
+<span class="math inline">10</span> lanzamientos una categoría aparece
+más veces de lo esperado, inevitablemente deja menos intentos
+disponibles para las demás categorías, generando una covarianza negativa
+entre cualquier par de variables distintas <span
+class="math inline">X_i</span> y <span class="math inline">X_j</span>
+(<span class="math inline">i \neq j</span>).</p>
+<p>Para demostrar analíticamente el valor exacto de <span
+class="math inline">\mathrm{Cov}(X_i, X_j)</span>, agrupamos las
+categorías <span class="math inline">i</span> y <span
+class="math inline">j</span> en un evento combinado cuya probabilidad
+por ensayo es <span class="math inline">q_i + q_j</span>. La suma <span
+class="math inline">X_i + X_j</span> contabiliza cuántas veces ocurre
+cualquiera de ambas categorías en los <span class="math inline">n</span>
+ensayos independientes, por lo que <span class="math inline">X_i + X_j
+\sim \mathrm{Binomial}(n; q_i + q_j)</span> y su varianza es:</p>
+<p><span class="math display">\mathrm{Var}(X_i + X_j) = n(q_i +
+q_j)\big(1 - q_i - q_j\big)</span></p>
+<p>Por otra parte, la identidad general de la varianza de una suma de
+dos variables aleatorias establece que:</p>
+<p><span class="math display">\mathrm{Var}(X_i + X_j) =
+\mathrm{Var}(X_i) + \mathrm{Var}(X_j) + 2\,\mathrm{Cov}(X_i,
+X_j)</span></p>
+<p>Igualamos ambas expresiones y despejamos <span
+class="math inline">2\,\mathrm{Cov}(X_i, X_j)</span> sustituyendo las
+varianzas binomiales marginales:</p>
+<p><span class="math display">2\,\mathrm{Cov}(X_i, X_j) = n(q_i + q_j)(1
+- q_i - q_j) - n q_i(1 - q_i) - n q_j(1 - q_j)</span></p>
+<p>Expandimos los productos algebraicos dentro del corchete y cancelamos
+los términos cuadráticos <span class="math inline">q_i^2</span> y <span
+class="math inline">q_j^2</span> junto con los lineales <span
+class="math inline">q_i</span> y <span
+class="math inline">q_j</span>:</p>
+<p><span class="math display">2\,\mathrm{Cov}(X_i, X_j) = n\Big[\big(q_i
++ q_j - q_i^2 - 2q_i q_j - q_j^2\big) - \big(q_i - q_i^2\big) - \big(q_j
+- q_j^2\big)\Big] = -2n q_i q_j</span></p>
+<p>Dividiendo ambos miembros entre <span class="math inline">2</span> se
+obtiene la estructura de covarianza negativa del modelo Multinomial:</p>
+<p><span class="math display">\mathrm{Cov}(X_i, X_j) = -n q_i q_j \quad
+(\text{para todo } i \neq j)</span></p>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Clasificación de Calidad en
+una Muestra de Producción</span>
+  </div>
+  <div class="callout-content">
+<p>En una planta embotelladora, cada botella inspeccionada al final de
+la línea de envasado se clasifica de manera independiente en una de tres
+categorías mutuamente excluyentes: «óptima» (<span
+class="math inline">q_1 = 0.70</span>), «con defecto estético en la
+etiqueta» (<span class="math inline">q_2 = 0.20</span>) o «con defecto
+estructural» (<span class="math inline">q_3 = 0.10</span>). Si se revisa
+una muestra aleatoria de <span class="math inline">n = 10</span>
+botellas, calcule la probabilidad de obtener exactamente <span
+class="math inline">6</span> botellas óptimas, <span
+class="math inline">3</span> con defecto estético y <span
+class="math inline">1</span> con defecto estructural, y determine la
+covarianza entre la cantidad de botellas con defecto estético y la
+cantidad con defecto estructural.</p>
+  </div>
+</div>
+<p>En este ejercicio modelamos un experimento de inspección donde cada
+unidad evaluada admite tres clasificaciones posibles con probabilidades
+constantes a lo largo de la muestra. Dado que el tamaño de la muestra
+está fijado en <span class="math inline">n = 10</span> y se busca
+conocer la probabilidad de observar un reparto específico entre las tres
+categorías simultáneamente, corresponde aplicar la distribución
+Multinomial.</p>
+<p>Adicionalmente, el problema pide cuantificar la covarianza entre los
+dos tipos de defectos para comprobar cómo la restricción de tamaño fijo
+de la muestra impone una correlación negativa entre las frecuencias
+observadas de distintas categorías.</p>
+<ol type="1">
+<li>Definimos el vector aleatorio <span class="math inline">\mathbf{X} =
+(X_1, X_2, X_3) \sim \mathrm{Multinomial}(n = 10; q_1 = 0.70, q_2 =
+0.20, q_3 = 0.10)</span>, verificamos que <span class="math inline">x_1
++ x_2 + x_3 = 6 + 3 + 1 = 10</span>, y planteamos la FDP conjunta en
+<span class="math inline">(6, 3, 1)</span>.</li>
+</ol>
+<p><span class="math display">p(6, 3, 1) = \mathbb{P}(X_1 = 6, X_2 = 3,
+X_3 = 1) = \frac{10!}{6!\,3!\,1!}(0.70)^6(0.20)^3(0.10)^1</span></p>
+<ol start="2" type="1">
+<li>Calculamos el coeficiente multinomial simplificando los factoriales
+y evaluamos cada una de las potencias de probabilidad.</li>
+</ol>
+<p><span class="math display">\frac{10!}{6!\,3!\,1!} = \frac{10 \cdot 9
+\cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 840, \qquad (0.70)^6 = 0.117649,
+\qquad (0.20)^3 = 0.008, \qquad (0.10)^1 = 0.10</span></p>
+<ol start="3" type="1">
+<li>Multiplicamos todos los factores para obtener la probabilidad
+conjunta exacta de observar dicha combinación de frecuencias en la
+muestra.</li>
+</ol>
+<p><span class="math display">p(6, 3, 1) = 840 \cdot (0.117649) \cdot
+(0.008) \cdot (0.10) \approx 0.0791 \quad (7.91\%)</span></p>
+<ol start="4" type="1">
+<li>Aplicamos la fórmula de covarianza multinomial <span
+class="math inline">\mathrm{Cov}(X_i, X_j) = -n q_i q_j</span> entre las
+categorías de defecto estético (<span class="math inline">X_2</span>) y
+defecto estructural (<span class="math inline">X_3</span>), confirmando
+su dependencia lineal negativa.</li>
+</ol>
+<p><span class="math display">\mathrm{Cov}(X_2, X_3) = -n q_2 q_3 =
+-10(0.20)(0.10) = -0.20</span></p>
+<h2  id="distribución-de-poisson-y-proceso-de-poisson-discreto">3.
+Distribución de Poisson y Proceso de Poisson Discreto</h2>
+<p>En los modelos anteriores el experimento estaba estructurado
+alrededor de una cantidad conocida de ensayos discretos (<span
+class="math inline">n</span>). Sin embargo, muchos fenómenos cotidianos
+consisten en contar cuántas veces ocurre un evento aislado a lo largo de
+un soporte continuo, como el número de llamadas recibidas en una central
+telefónica durante una hora, la cantidad de clientes que llegan a una
+taquilla bancaria en quince minutos o el número de imperfecciones en un
+metro cuadrado de tela. En estos escenarios no existe un parámetro <span
+class="math inline">n</span> natural de «intentos realizados», sino
+únicamente una tasa promedio constante <span
+class="math inline">\lambda</span> de ocurrencias por unidad de tiempo,
+longitud o área.</p>
+<h3 
+id="deducción-analítica-como-límite-de-la-distribución-binomial">3.1.
+Deducción Analítica como Límite de la Distribución Binomial</h3>
+<p>Para construir el modelo matemático de este conteo continuo,
+dividimos un intervalo de observación (por ejemplo, una unidad de
+tiempo) en <span class="math inline">n</span> subintervalos idénticos
+tan breves que la probabilidad de que ocurran dos o más eventos en un
+mismo subintervalo sea despreciable. Si la tasa promedio total esperada
+en el intervalo completo es constante e igual a <span
+class="math inline">\lambda &gt; 0</span>, cada subintervalo funciona
+como un ensayo de Bernoulli con probabilidad de éxito <span
+class="math inline">q = \frac{\lambda}{n}</span>, de modo que el número
+total de eventos sigue aproximadamente una distribución <span
+class="math inline">\mathrm{Binomial}(n; q = \lambda/n)</span>.</p>
+<p>Al hacer que la partición temporal sea infinitamente fina (<span
+class="math inline">n \to \infty</span>), la probabilidad individual
+<span class="math inline">q = \frac{\lambda}{n} \to 0</span> mientras el
+producto <span class="math inline">nq = \lambda</span> permanece
+constante. Evaluamos el límite de la FDP binomial para un número fijo de
+<span class="math inline">x</span> ocurrencias (<span
+class="math inline">x \in \{0, 1, 2, \dots\}</span>):</p>
+<p><span class="math display">p(x) = \lim_{n \to \infty} \binom{n}{x}
+q^x (1 - q)^{n - x} = \lim_{n \to \infty} \frac{n!}{x!(n - x)!}
+\left(\frac{\lambda}{n}\right)^x \left(1 - \frac{\lambda}{n}\right)^{n -
+x}</span></p>
+<ol type="1">
+<li><strong>Reorganización algebraica:</strong> Expandimos <span
+class="math inline">\frac{n!}{(n - x)!} = n(n - 1)(n - 2)\cdots(n - x +
+1)</span> (que contiene exactamente <span class="math inline">x</span>
+factores), agrupamos cada uno de esos <span class="math inline">x</span>
+factores con una potencia de <span
+class="math inline">\frac{1}{n}</span> proveniente de <span
+class="math inline">\frac{\lambda^x}{n^x}</span>, y separamos el término
+exponencial en dos potencias:</li>
+</ol>
+<p><span class="math display">p(x) = \frac{\lambda^x}{x!} \lim_{n \to
+\infty} \left[ \frac{n}{n} \cdot \frac{n - 1}{n} \cdot \frac{n - 2}{n}
+\cdots \frac{n - x + 1}{n} \right] \cdot \left(1 -
+\frac{\lambda}{n}\right)^n \cdot \left(1 -
+\frac{\lambda}{n}\right)^{-x}</span></p>
+<ol start="2" type="1">
+<li><strong>Evaluación paso a paso de los tres límites:</strong> Dado
+que <span class="math inline">x</span> es una constante fija mientras
+<span class="math inline">n \to \infty</span>:</li>
+</ol>
+<ul>
+<li>Cada fracción en el primer bloque converge a la unidad: <span
+class="math inline">\lim_{n \to \infty} \left(1 - \frac{k}{n}\right) =
+1</span> para todo <span class="math inline">k \in \{0, 1, \dots, x -
+1\}</span>.</li>
+<li>El segundo bloque corresponde a la definición clásica de la función
+exponencial de Euler: <span class="math inline">\lim_{n \to \infty}
+\left(1 - \frac{\lambda}{n}\right)^n = e^{-\lambda}</span>.</li>
+<li>El tercer bloque converge a uno al tender <span
+class="math inline">\frac{\lambda}{n} \to 0</span>: <span
+class="math inline">\lim_{n \to \infty} \left(1 -
+\frac{\lambda}{n}\right)^{-x} = 1^{-x} = 1</span>.</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Consolidación de la fórmula límite:</strong> Sustituyendo
+los tres límites obtenemos la función de masa de probabilidad de
+Poisson:</li>
+</ol>
+<p><span class="math display">\lim_{\substack{n \to \infty \\ q \to 0,
+\, nq=\lambda}} \binom{n}{x} q^x (1 - q)^{n - x} = \frac{\lambda^x}{x!}
+\cdot (1) \cdot e^{-\lambda} \cdot (1) = \frac{e^{-\lambda}
+\lambda^x}{x!}</span></p>
+<h3  id="formulación-paramétrica-y-proceso-de-poisson-discreto">3.2.
+Formulación Paramétrica y Proceso de Poisson Discreto</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 3:</strong> Distribución de
+Poisson</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una variable aleatoria
+discreta que contabiliza el número de ocurrencias de un evento
+independiente que sucede a una tasa promedio constante <span
+class="math inline">\lambda &gt; 0</span> en un intervalo continuo
+fijado. Se dice que <span class="math inline">X</span> sigue una
+<strong>distribución de Poisson</strong> con parámetro <span
+class="math inline">\lambda</span>, denotada como <span
+class="math inline">X \sim \mathrm{Poisson}(\lambda)</span>.</p>
+<ul>
+<li><strong>Parámetro y recorrido:</strong> <span
+class="math inline">\lambda \in \mathbb{R}^+</span> (<span
+class="math inline">\lambda &gt; 0</span>), y recorrido infinito
+numerable sobre los enteros no negativos:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = \{0, 1, 2, 3, \dots\} =
+\mathbb{N}_0</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x) = \mathbb{P}(X = x) = \begin{cases}
+\dfrac{e^{-\lambda} \lambda^x}{x!} &amp; \text{si } x \in \{0, 1, 2,
+\dots\} \\ 0 &amp; \text{en otro caso} \end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; 0 \\ e^{-\lambda}
+\displaystyle\sum_{t=0}^{\lfloor x \rfloor} \frac{\lambda^t}{t!} &amp;
+\text{si } x \ge 0 \end{cases}</span></p>
+  </div>
+</div>
+<p>La validez de <span class="math inline">p(x)</span> como función de
+masa legítima queda confirmada recordando la expansión en serie de
+Maclaurin de la función exponencial <span
+class="math inline">e^{\lambda} = \sum_{x=0}^{\infty}
+\frac{\lambda^x}{x!}</span>:</p>
+<p><span class="math display">\sum_{x=0}^{\infty} p(x) =
+\sum_{x=0}^{\infty} \frac{e^{-\lambda} \lambda^x}{x!} = e^{-\lambda}
+\sum_{x=0}^{\infty} \frac{\lambda^x}{x!} = e^{-\lambda} \cdot
+e^{\lambda} = 1</span></p>
+<p>Cuando el fenómeno se observa a lo largo de un soporte continuo de
+magnitud variable <span class="math inline">T</span> (como un lapso de
+<span class="math inline">T</span> horas, una longitud de <span
+class="math inline">T</span> metros o un área de <span
+class="math inline">T</span> hectáreas) bajo una tasa unitaria constante
+<span class="math inline">\lambda_0</span> de ocurrencias por unidad de
+medida, se configura un Proceso de Poisson homogéneo. En este marco, la
+variable aleatoria <span class="math inline">W =</span> «cantidad total
+de ocurrencias en el intervalo <span class="math inline">[0, T]</span>»
+sigue una distribución <span class="math inline">W \sim
+\mathrm{Poisson}(\lambda = \lambda_0 T)</span>, ajustando linealmente el
+parámetro a la escala observada.</p>
+<p>Asimismo, la distribución de Poisson es la única distribución
+discreta con la propiedad reproductiva (o regenerativa): si <span
+class="math inline">X_1, X_2, \dots, X_k</span> son variables aleatorias
+independientes tales que <span class="math inline">X_i \sim
+\mathrm{Poisson}(\lambda_i)</span>, entonces su suma <span
+class="math inline">S = \sum_{i=1}^k X_i</span> sigue también una
+distribución de Poisson con parámetro igual a la suma de las tasas
+individuales, <span class="math inline">S \sim
+\mathrm{Poisson}\left(\sum_{i=1}^k \lambda_i\right)</span>.</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-3 Modelos Discretos III - Hipergeométrica, Multinomial y Proceso de Poisson Discreto - Evolución de la FDP de Poisson y su Aproximación a la Binomial.webp" alt="Hipergeométrica, Multinomial y Proceso de Poisson Discreto - Evolución de la FDP de Poisson y su Aproximación a la Binomial" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Hipergeométrica, Multinomial y Proceso de Poisson Discreto - Evolución
+de la FDP de Poisson y su Aproximación a la Binomial
+</figcaption>
+</figure>
+<h3  id="demostración-de-la-propiedad-de-identidad-de-momentos">3.3.
+Demostración de la Propiedad de Identidad de Momentos</h3>
+<p>Una característica analítica distintiva de la distribución de Poisson
+es que su esperanza matemática y su varianza son exactamente iguales al
+parámetro <span class="math inline">\lambda</span>. Ambos resultados se
+demuestran explotando la expansión de Maclaurin de <span
+class="math inline">e^\lambda</span>.</p>
+<h4 id="demostración-de-la-esperanza-matemática">3.3.1. Demostración de
+la Esperanza Matemática</h4>
+<p>Partimos de la definición formal de <a
+href="#1-esperanza-matematica">esperanza matemática</a> discreta sobre
+todo el recorrido <span class="math inline">\mathbb{R}_X = \{0, 1, 2,
+\dots\}</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{x=0}^{\infty} x
+\cdot p(x) = \sum_{x=0}^{\infty} x \frac{e^{-\lambda}
+\lambda^x}{x!}</span></p>
+<p>Observamos que el primer sumando correspondiente a <span
+class="math inline">x = 0</span> es nulo (<span class="math inline">0
+\cdot p(0) = 0</span>), por lo que podemos iniciar la sumatoria en <span
+class="math inline">x = 1</span>. Para todo <span class="math inline">x
+\ge 1</span>, aplicamos la identidad factorial <span
+class="math inline">x! = x(x - 1)!</span> para simplificar el factor
+<span class="math inline">x</span> del numerador con el denominador:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{x=1}^{\infty} x
+\frac{e^{-\lambda} \lambda^x}{x(x - 1)!} = \sum_{x=1}^{\infty}
+\frac{e^{-\lambda} \lambda^x}{(x - 1)!}</span></p>
+<p>Extraemos los factores constantes <span
+class="math inline">e^{-\lambda}</span> y una potencia <span
+class="math inline">\lambda</span> fuera de la sumatoria:</p>
+<p><span class="math display">\mathbb{E}[X] = \lambda e^{-\lambda}
+\sum_{x=1}^{\infty} \frac{\lambda^{x - 1}}{(x - 1)!}</span></p>
+<p>Realizamos el cambio de índice <span class="math inline">t = x -
+1</span> (de modo que cuando <span class="math inline">x = 1</span>,
+<span class="math inline">t = 0</span>) y reconocemos la serie de
+Maclaurin de <span class="math inline">e^\lambda</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \lambda e^{-\lambda}
+\sum_{t=0}^{\infty} \frac{\lambda^t}{t!} = \lambda e^{-\lambda} \cdot
+e^{\lambda} = \lambda</span></p>
+<h4 id="demostración-de-la-varianza">3.3.2. Demostración de la
+Varianza</h4>
+<p>Para hallar la varianza mediante el <a
+href="#3-medidas-de-dispersion-y-escalamiento">teorema de König</a>,
+calculamos primero el segundo momento factorial <span
+class="math inline">\mathbb{E}[X(X - 1)]</span>, dado que los términos
+correspondientes a <span class="math inline">x = 0</span> y <span
+class="math inline">x = 1</span> se anulan idénticamente:</p>
+<p><span class="math display">\mathbb{E}[X(X - 1)] = \sum_{x=0}^{\infty}
+x(x - 1) \frac{e^{-\lambda} \lambda^x}{x!} = \sum_{x=2}^{\infty} x(x -
+1) \frac{e^{-\lambda} \lambda^x}{x(x - 1)(x - 2)!}</span></p>
+<p>Simplificamos <span class="math inline">x(x - 1)</span> y extraemos
+las constantes <span class="math inline">\lambda^2 e^{-\lambda}</span>
+fuera de la sumatoria:</p>
+<p><span class="math display">\mathbb{E}[X(X - 1)] = \lambda^2
+e^{-\lambda} \sum_{x=2}^{\infty} \frac{\lambda^{x - 2}}{(x -
+2)!}</span></p>
+<p>Aplicamos el cambio de variable <span class="math inline">u = x -
+2</span> para devolver el índice inicial a cero y sustituimos la serie
+de Maclaurin <span class="math inline">\sum_{u=0}^{\infty}
+\frac{\lambda^u}{u!} = e^\lambda</span>:</p>
+<p><span class="math display">\mathbb{E}[X(X - 1)] = \lambda^2
+e^{-\lambda} \sum_{u=0}^{\infty} \frac{\lambda^u}{u!} = \lambda^2
+e^{-\lambda} \cdot e^{\lambda} = \lambda^2</span></p>
+<p>Expandimos <span class="math inline">\mathbb{E}[X(X - 1)] =
+\mathbb{E}[X^2] - \mathbb{E}[X]</span> para despejar el segundo momento
+ordinario <span class="math inline">\mathbb{E}[X^2]</span>:</p>
+<p><span class="math display">\mathbb{E}[X^2] = \mathbb{E}[X(X - 1)] +
+\mathbb{E}[X] = \lambda^2 + \lambda</span></p>
+<p>Finalmente, aplicamos el teorema de König restando el cuadrado de la
+esperanza matemática (<span class="math inline">\mathbb{E}[X] =
+\lambda</span>):</p>
+<p><span class="math display">\mathrm{Var}(X) = \mathbb{E}[X^2] -
+\big(\mathbb{E}[X]\big)^2 = (\lambda^2 + \lambda) - \lambda^2 =
+\lambda</span></p>
+<p>Queda así demostrada la identidad fundamental <span
+class="math inline">\mathbb{E}[X] = \mathrm{Var}(X) = \lambda</span>: a
+medida que crece la tasa promedio de ocurrencias de un proceso de
+Poisson, la dispersión alrededor de dicha media aumenta en exactamente
+la misma proporción.</p>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 3:</strong> Reemplazo Continuo de
+Bombillas en un Proceso de Poisson</span>
+  </div>
+  <div class="callout-content">
+<p>En una instalación industrial, cada bombilla funciona de manera
+continua e ininterrumpida hasta que se quema, siendo reemplazada
+inmediatamente por otra nueva e idéntica. La vida útil de cada bombilla
+sigue una distribución continua con tiempo esperado entre fallos de
+<span class="math inline">1\,200\text{ horas}</span> (equivalente a
+<span class="math inline">\frac{5}{3}\text{ meses}</span> asumiendo
+meses de <span class="math inline">30\text{ días}</span>), generando un
+proceso de Poisson homogéneo. Sea <span class="math inline">Y</span> la
+cantidad de bombillas reemplazadas en un lapso de <span
+class="math inline">T = 5\text{ meses}</span>. Determine el parámetro
+<span class="math inline">\lambda</span> de la distribución de <span
+class="math inline">Y</span>, la probabilidad de usar <span
+class="math inline">2</span> bombillas o menos en esos <span
+class="math inline">5\text{ meses}</span>, y la probabilidad de requerir
+más de <span class="math inline">2</span> bombillas.</p>
+  </div>
+</div>
+<p>En este caso clásico extraído de la guía de clase analizamos un
+proceso de conteo de eventos (fallos de bombillas) a lo largo de un
+intervalo temporal continuo. Dado que cada bombilla quemada se sustituye
+al instante y los fallos ocurren de forma independiente a una tasa
+unitaria constante, el número de reemplazos acumulados en una ventana de
+tiempo fija sigue una distribución de Poisson.</p>
+<p>Lo que se busca es transformar primero el tiempo promedio entre
+ocurrencias en una tasa unitaria mensual, escalar dicha tasa al
+horizonte de <span class="math inline">5\text{ meses}</span> para fijar
+el parámetro <span class="math inline">\lambda</span>, y evaluar
+posteriormente la función de distribución acumulada en <span
+class="math inline">y = 2</span> junto con su complemento.</p>
+<ol type="1">
+<li>Calculamos la tasa unitaria de reemplazos <span
+class="math inline">\lambda_0</span> (en bombillas por mes) como el
+inverso del tiempo esperado de duración de una bombilla (<span
+class="math inline">\frac{5}{3}\text{ meses}</span>), y multiplicamos
+por <span class="math inline">T = 5\text{ meses}</span> para obtener el
+parámetro <span class="math inline">\lambda</span> del modelo <span
+class="math inline">Y \sim \mathrm{Poisson}(\lambda = 3)</span>.</li>
+</ol>
+<p><span class="math display">\lambda_0 = \frac{1}{\frac{5}{3}\text{
+meses}} = \frac{3}{5}\text{ bombillas/mes} \implies \lambda = \lambda_0
+\cdot T = \left(\frac{3}{5}\right)(5) = 3\text{ bombillas}</span></p>
+<ol start="2" type="1">
+<li>Planteamos la probabilidad de utilizar <span
+class="math inline">2</span> bombillas o menos (<span
+class="math inline">\mathbb{P}(Y \le 2)</span>) como la suma de las
+probabilidades puntuales en <span class="math inline">y = 0</span>,
+<span class="math inline">y = 1</span> y <span class="math inline">y =
+2</span> mediante la FDP de Poisson con <span
+class="math inline">\lambda = 3</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(Y \le 2) = F(2) = p(0) + p(1) +
+p(2) = \frac{e^{-3} 3^0}{0!} + \frac{e^{-3} 3^1}{1!} + \frac{e^{-3}
+3^2}{2!}</span></p>
+<ol start="3" type="1">
+<li>Evaluamos numéricamente cada término factorial y efectuamos la suma
+para obtener la probabilidad acumulada.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(Y \le 2) = e^{-3}\left(1 + 3 +
+\frac{9}{2}\right) = 8.5\,e^{-3} \approx 8.5 \cdot (0.049787) \approx
+0.4232 \quad (42.32\%)</span></p>
+<ol start="4" type="1">
+<li>Aplicamos la <a href="#2-la-funcion-probabilistica">regla del
+complemento</a> para hallar la probabilidad de que se consuman más de
+<span class="math inline">2</span> bombillas durante los <span
+class="math inline">5\text{ meses}</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(Y &gt; 2) = 1 - \mathbb{P}(Y
+\le 2) \approx 1 - 0.4232 = 0.5768 \quad (57.68\%)</span></p>
+<h2  id="síntesis-comparativa">4. Síntesis Comparativa</h2>
+<p>Las distribuciones Hipergeométrica, Multinomial y de Poisson
+extienden el análisis discreto cuando se abandona la independencia entre
+extracciones, la dicotomía de dos resultados o el conteo sobre un número
+finito de ensayos. Antes de contrastarlas en detalle, conviene destacar
+tres relaciones estructurales clave:</p>
+<ul>
+<li><p><strong>Reducciones y simetría combinatoria en la
+Hipergeométrica:</strong> Cuando se extrae una muestra de tamaño <span
+class="math inline">n = 1</span>, la distribución Hipergeométrica
+colapsa en un ensayo de <span class="math inline">\mathrm{Bernoulli}(q =
+M/N)</span>. Asimismo, la FDP hipergeométrica es invariante si se
+intercambian el tamaño de la muestra <span class="math inline">n</span>
+y el total de éxitos poblacionales <span class="math inline">M</span>:
+<span class="math inline">\mathbb{P}(X = x \mid N, M, n) = \mathbb{P}(X
+= x \mid N, n, M)</span>.</p></li>
+<li><p><strong>Reducción de la Multinomial a la Binomial:</strong>
+Cuando el número de categorías se restringe a <span
+class="math inline">m = 2</span>, fijar <span class="math inline">X_1 =
+x</span> obliga a que <span class="math inline">X_2 = n - x</span> y
+<span class="math inline">q_2 = 1 - q_1</span>, reduciendo la
+Multinomial exactamente a <span class="math inline">\mathrm{Binomial}(n;
+q_1)</span>.</p></li>
+<li><p><strong>Adelgazamiento del Proceso de Poisson frente a la
+covarianza Multinomial:</strong> Mientras que en una Multinomial las
+frecuencias de distintas categorías presentan covarianza negativa (<span
+class="math inline">\mathrm{Cov}(X_i, X_j) = -n q_i q_j</span>) debido a
+la restricción <span class="math inline">\sum_{i=1}^m X_i = n</span>, en
+un proceso de Poisson ocurre el fenómeno opuesto: si los eventos llegan
+según <span class="math inline">\mathrm{Poisson}(\lambda)</span> y cada
+evento se clasifica independientemente en la categoría <span
+class="math inline">i</span> con probabilidad <span
+class="math inline">p_i</span> (<span class="math inline">\sum_{i=1}^m
+p_i = 1</span>), los conteos parciales <span class="math inline">X_1,
+\dots, X_m</span> son mutuamente independientes con <span
+class="math inline">X_i \sim \mathrm{Poisson}(\lambda
+p_i)</span>.</p></li>
+</ul>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 32%" />
+<col style="width: 30%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Hipergeométrica</strong></th>
+<th><strong>Multinomial</strong></th>
+<th><strong>Poisson</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notación</strong></td>
+<td><span class="math inline">X \sim \mathrm{Hipergeométrica}(N; M;
+n)</span></td>
+<td><span class="math inline">\mathbf{X} \sim \mathrm{Multinomial}(n;
+q_1, \dots, q_m)</span></td>
+<td><span class="math inline">X \sim
+\mathrm{Poisson}(\lambda)</span></td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><span class="math inline">N \in \mathbb{N}, \; M \in \{0, \dots,
+N\}, \; n \in \{1, \dots, N\}</span></td>
+<td><span class="math inline">n \in \mathbb{N}, \; q_i \in (0, 1)</span>
+con <span class="math inline">\displaystyle\sum_{i=1}^m q_i =
+1</span></td>
+<td><span class="math inline">\lambda \in \mathbb{R}^+</span> (<span
+class="math inline">\lambda &gt; 0</span>)</td>
+</tr>
+<tr>
+<td><strong>Soporte (<span
+class="math inline">\mathbb{R}_X</span>)</strong></td>
+<td><span class="math inline">\{\max(0, n - N + M), \dots, \min(n,
+M)\}</span></td>
+<td><span class="math inline">\left\{(x_1, \dots, x_m) \in
+\mathbb{Z}_{\ge 0}^m \;\middle\vert{}\; \displaystyle\sum_{i=1}^m x_i =
+n\right\}</span></td>
+<td><span class="math inline">\{0, 1, 2, 3, \dots\} =
+\mathbb{N}_0</span></td>
+</tr>
+<tr>
+<td><strong>FDP</strong></td>
+<td><span class="math inline">p(x) = \dfrac{\dbinom{M}{x}\dbinom{N -
+M}{n - x}}{\dbinom{N}{n}}</span></td>
+<td><span class="math inline">p(x_1, \dots, x_m) = \dfrac{n!}{x_1!\cdots
+x_m!} q_1^{x_1}\cdots q_m^{x_m}</span></td>
+<td><span class="math inline">p(x) =
+\dfrac{e^{-\lambda}\lambda^x}{x!}</span></td>
+</tr>
+<tr>
+<td><strong>FDA</strong></td>
+<td><span class="math inline">F(x) = \displaystyle\sum_{t =
+x_{\min}}^{\lfloor x \rfloor} \dfrac{\dbinom{M}{t}\dbinom{N - M}{n -
+t}}{\dbinom{N}{n}}</span></td>
+<td>Acumulación conjunta <span
+class="math inline">\displaystyle\sum_{t_1 \le x_1} \cdots \sum_{t_m \le
+x_m} p(t_1, \dots, t_m)</span></td>
+<td><span class="math inline">F(x) = e^{-\lambda}
+\displaystyle\sum_{t=0}^{\lfloor x \rfloor} \dfrac{\lambda^t}{t!}</span>
+para <span class="math inline">x \ge 0</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathbb{E}[X]</span></td>
+<td><span class="math inline">n\left(\dfrac{M}{N}\right)</span></td>
+<td>Marginal: <span class="math inline">\mathbb{E}[X_i] = n
+q_i</span></td>
+<td><span class="math inline">\lambda</span> (o <span
+class="math inline">\lambda_0 T</span> en intervalo <span
+class="math inline">T</span>)</td>
+</tr>
+<tr>
+<td><span class="math inline">\mathrm{Var}(X)</span></td>
+<td><span class="math inline">n\left(\dfrac{M}{N}\right)\left(1 -
+\dfrac{M}{N}\right)\left(\dfrac{N - n}{N - 1}\right)</span></td>
+<td>Marginal: <span class="math inline">\mathrm{Var}(X_i) = n q_i(1 -
+q_i)</span><br><br> <br><br>Cruzada: <span
+class="math inline">\mathrm{Cov}(X_i, X_j) = -n q_i q_j</span></td>
+<td><span class="math inline">\lambda</span> (idéntica a su
+esperanza)</td>
+</tr>
+<tr>
+<td><strong>Tendencia Central y Asimetría</strong></td>
+<td>Moda en <span class="math inline">\left\lfloor \dfrac{(n + 1)(M +
+1)}{N + 2} \right\rfloor</span>; forma según <span
+class="math inline">M/N</span></td>
+<td>Vector modal cerca de <span class="math inline">(n q_1, \dots, n
+q_m)</span></td>
+<td>Moda en <span class="math inline">\lfloor \lambda \rfloor</span>;
+asimetría positiva que se suaviza al crecer <span
+class="math inline">\lambda</span></td>
+</tr>
+<tr>
+<td><strong>Propiedad Distintiva</strong></td>
+<td>Muestreo sin reposición; incorpora el Factor de Corrección por
+Población Finita</td>
+<td>Generalización multivariada de la Binomial con dependencia lineal
+negativa</td>
+<td>Propiedad reproductiva; única distribución discreta con <span
+class="math inline">\mathbb{E}[X] = \mathrm{Var}(X) =
+\lambda</span></td>
+</tr>
+</tbody>
+</table>
+<h3  id="criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</h3>
+<p>Para distinguir con rapidez cuál de estas tres distribuciones rige un
+problema, basta inspeccionar la estructura del muestreo y el tipo de
+soporte:</p>
+<ul>
+<li><p><strong>Distribución Hipergeométrica:</strong> Se selecciona
+cuando se extrae una muestra de tamaño <span
+class="math inline">n</span> <strong>sin reemplazo</strong> (sin
+devolución) a partir de un lote cerrado o población finita de tamaño
+conocido <span class="math inline">N</span>, dividida en dos grupos
+(<span class="math inline">M</span> elementos con la característica de
+interés y <span class="math inline">N - M</span> sin ella). Se detecta
+por frases como «de un lote de <span class="math inline">N</span>
+artículos se escogen <span class="math inline">n</span> al azar sin
+reposición» o «se forma un comité de <span class="math inline">n</span>
+personas elegido de un grupo de <span class="math inline">M</span>
+hombres y <span class="math inline">N - M</span> mujeres».</p></li>
+<li><p><strong>Distribución Multinomial:</strong> Se selecciona cuando
+se ejecutan <span class="math inline">n</span> ensayos independientes y
+cada observación se clasifica en <span class="math inline">m \ge
+3</span> categorías mutuamente excluyentes con probabilidades constantes
+<span class="math inline">(q_1, \dots, q_m)</span>, pidiendo la
+probabilidad de obtener exactamente <span class="math inline">x_1</span>
+resultados del primer tipo, <span class="math inline">x_2</span> del
+segundo, y así sucesivamente. Se reconoce cuando aparecen tres o más
+etiquetas posibles por ensayo (por ejemplo, «óptimo», «defectuoso leve»
+y «descartable»).</p></li>
+<li><p><strong>Distribución de Poisson:</strong> Se selecciona cuando no
+existe un número fijo de ensayos <span class="math inline">n</span>,
+sino que se cuenta cuántas veces ocurre un evento independiente dentro
+de un intervalo continuo de tiempo, longitud, área o volumen dada una
+tasa promedio constante <span class="math inline">\lambda</span> (o
+<span class="math inline">\lambda_0</span> por unidad de medida). Sus
+señales características son «en promedio ocurren <span
+class="math inline">\lambda</span> llegadas por hora», «tasa media de
+fallos por kilómetro» o «eventos raros en una muestra muy
+grande».</p></li>
+</ul>
+<h3 
+id="compromisos-entre-exactitud-analítica-y-eficiencia-de-cálculo">4.2.
+Compromisos entre Exactitud Analítica y Eficiencia de Cálculo</h3>
+<p>Al aplicar estos modelos en escenarios de gran escala, surgen reglas
+de aproximación y recurrencia que simplifican drásticamente los cálculos
+sin sacrificar rigor:</p>
+<ul>
+<li><p><strong>Aproximación de Poisson a la Binomial y Teorema de Le
+Cam:</strong> Cuando se evalúa una distribución <span
+class="math inline">\mathrm{Binomial}(n; q)</span> con un número muy
+elevado de ensayos (<span class="math inline">n \ge 100</span>) y una
+probabilidad de éxito muy baja (<span class="math inline">q \le
+0.01</span>, manteniendo <span class="math inline">nq \le 10</span>),
+calcular directamente <span class="math inline">\binom{n}{x}</span>
+genera factoriales intratables y riesgo de desbordamiento numérico
+(‘overflow’). Sustituir la Binomial por <span
+class="math inline">\mathrm{Poisson}(\lambda = nq)</span> reduce el
+cálculo a <span
+class="math inline">\frac{e^{-\lambda}\lambda^x}{x!}</span> con un error
+global acotado analíticamente por el <strong>Teorema de Le
+Cam</strong>:</p>
+<p><span class="math display">\sum_{x=0}^{\infty} \left\lvert
+\mathbb{P}(X_{\mathrm{Bin}} = x) - \frac{e^{-\lambda} \lambda^x}{x!}
+\right\rvert &lt; 2 n q^2</span></p>
+<p>Por el contrario, si <span class="math inline">q</span> no es pequeña
+(especialmente si <span class="math inline">q \ge 0.5</span>), ambas
+distribuciones divergen y la aproximación deja de ser válida.</p></li>
+<li><p><strong>Aproximación Binomial a la Hipergeométrica:</strong>
+Cuando se muestrea sin reemplazo sobre una población finita muy grande
+donde la fracción muestreada no excede el <span
+class="math inline">5\%</span> (<span class="math inline">n/N \le
+0.05</span>), el Factor de Corrección por Población Finita <span
+class="math inline">\frac{N - n}{N - 1}</span> se aproxima a <span
+class="math inline">1</span>, permitiendo sustituir la Hipergeométrica
+por <span class="math inline">\mathrm{Binomial}(n; p = M/N)</span> con
+error despreciable.</p></li>
+<li><p><strong>Recurrencia y bimodalidad en Poisson:</strong> Para
+evaluar términos consecutivos de Poisson sin calcular factoriales
+grandes, se emplea <span class="math inline">p(x + 0) = \frac{\lambda}{x
++ 1} p(x)</span> a partir de <span class="math inline">p(0) =
+e^{-\lambda}</span>. Cuando <span class="math inline">\lambda</span> es
+un entero positivo, la distribución alcanza dos máximos iguales en <span
+class="math inline">x_1 = \lambda - 1</span> y <span
+class="math inline">x_2 = \lambda</span>; en caso contrario, su moda
+única es <span class="math inline">\lfloor \lambda
+\rfloor</span>.</p></li>
+</ul>
+<h2  id="ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</h2>
+<h3 
+id="evaluación-de-saturación-en-una-central-de-atención-de-emergencias">5.1.
+Evaluación de Saturación en una Central de Atención de Emergencias</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 4:</strong> Arribo de Llamadas en una
+Central Telefónica</span>
+  </div>
+  <div class="callout-content">
+<p>Una central de atención telefónica recibe llamadas de emergencia de
+manera independiente a una tasa promedio constante de <span
+class="math inline">\lambda = 8</span> llamadas por minuto, modeladas
+mediante un proceso de Poisson. Calcule la probabilidad de recibir
+exactamente <span class="math inline">6</span> llamadas en un minuto
+determinado y la probabilidad de saturación de la central si las líneas
+colapsan al recibir más de <span class="math inline">10</span> llamadas
+en ese lapso.</p>
+  </div>
+</div>
+<p>En este caso de estudio modelamos el flujo de llamadas entrantes a un
+centro de atención durante una ventana temporal fija de un minuto. Dado
+que las llamadas ocurren de forma independiente en el tiempo continuo a
+una tasa promedio conocida (<span class="math inline">\lambda =
+8</span>), la variable aleatoria que cuenta el número de llamadas en el
+minuto sigue una distribución de Poisson.</p>
+<p>Lo que se busca es evaluar primero la probabilidad puntual <span
+class="math inline">\mathbb{P}(X = 6)</span> mediante la FDP de Poisson,
+y posteriormente determinar el riesgo de saturación <span
+class="math inline">\mathbb{P}(X &gt; 10)</span> aprovechando la regla
+del complemento para acotar el cálculo a la suma de los once primeros
+términos del recorrido (<span class="math inline">\mathbb{P}(X \le
+10)</span>).</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«número de llamadas de emergencia recibidas en un minuto» con
+distribución <span class="math inline">X \sim \mathrm{Poisson}(\lambda =
+8)</span> sobre el recorrido <span class="math inline">\mathbb{R}_X =
+\{0, 1, 2, \dots\}</span>, y calculamos la probabilidad puntual de
+recibir exactamente <span class="math inline">6</span> llamadas
+evaluando la FDP en <span class="math inline">x = 6</span>.</li>
+</ol>
+<p><span class="math display">p(6) = \mathbb{P}(X = 6) = \frac{e^{-8}
+\cdot 8^6}{6!} = \frac{e^{-8} \cdot 262\,144}{720} \approx (0.00033546)
+\cdot (364.0889) \approx 0.1221 \quad (12.21\%)</span></p>
+<ol start="2" type="1">
+<li>Planteamos el evento de saturación de las líneas como <span
+class="math inline">\{X &gt; 10\}</span> (recibir más de <span
+class="math inline">10</span> llamadas en el minuto) y aplicamos la <a
+href="#2-la-funcion-probabilistica">regla del complemento</a> para
+expresarlo en términos de la función de distribución acumulada <span
+class="math inline">F(10) = \mathbb{P}(X \le 10)</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 10) = 1 - \mathbb{P}(X
+\le 10) = 1 - F(10) = 1 - e^{-8}\sum_{t=0}^{10}
+\frac{8^t}{t!}</span></p>
+<ol start="3" type="1">
+<li>Evaluamos cada término de la sumatoria <span
+class="math inline">\frac{8^t}{t!}</span> desde <span
+class="math inline">t = 0</span> hasta <span class="math inline">t =
+10</span> y los sumamos para obtener la probabilidad acumulada de
+operación sin colapso.</li>
+</ol>
+<p><span class="math display">\sum_{t=0}^{10} \frac{8^t}{t!} = 1 + 8 +
+32 + \frac{256}{3} + \frac{512}{3} + \frac{4\,096}{15} +
+\frac{16\,384}{45} + \frac{131\,072}{315} + \frac{131\,072}{315} +
+\frac{1\,048\,576}{2\,835} + \frac{4\,194\,304}{14\,175} \approx
+2\,432.1213</span></p>
+<p><span class="math display">F(10) = \mathbb{P}(X \le 10) \approx
+e^{-8} \cdot (2\,432.1213) \approx (0.00033546) \cdot (2\,432.1213)
+\approx 0.8159</span></p>
+<ol start="4" type="1">
+<li>Restamos la probabilidad acumulada de la unidad para obtener la
+probabilidad exacta de saturación de la central telefónica en un minuto
+dado.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 10) \approx 1 - 0.8159 =
+0.1841 \quad (18.41\%)</span></p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><p><strong>Meyer, Paul L.</strong> <em>Probabilidad y Aplicaciones
+Estadísticas</em> (Edición revisada). Addison-Wesley
+Iberoamericana.</p></li>
+<li><p><strong>Feller, William.</strong> <em>An Introduction to
+Probability Theory and Its Applications</em>, Vol. I (3.ª ed.). John
+Wiley &amp; Sons, Inc., Nueva York, 1968. Capítulos 1, 2 y 3.</p></li>
+<li><p><strong>Riordan, John.</strong> <em>An Introduction to
+Combinatorial Analysis</em>. Dover Publications, Mineola, Nueva York,
+2002.</p></li>
+<li><p><strong>Parzen, Emanuel.</strong> <em>Modern Probability Theory
+and Its Applications</em>. John Wiley &amp; Sons, Inc., Nueva York,
+1960.</p></li>
+<li><p><strong>Lipschutz, Seymour.</strong> <em>Probabilidad</em>.
+McGraw-Hill, México, 1970.</p></li>
+<li><p><strong>Universidad Central de Venezuela (UCV), Facultad de
+Ciencias, Escuela de Computación.</strong> <em>Probabilidad y
+Estadística</em>. Caracas, Venezuela, 2023.</p></li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

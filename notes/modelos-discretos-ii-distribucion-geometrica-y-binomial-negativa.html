@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos Discretos II - Distribución Geométrica y Binomial Negativa | Druxorey</title>
+  <meta name="description" content="La distribución Geométrica y la distribución Binomial Negativa modelan el tiempo de espera discreto hasta registrar una cuota específica de eventos en ensayos de Bernoulli independientes. Caracterizadas por un recorrido infinito y el teorema de ausencia de memoria, estas herramientas probabilísticas permiten calcular la esperanza matemática y la varianza en procesos secuenciales donde el horizonte de repeticiones es indefinido.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#modelado-del-tiempo-de-espera">1. Modelado del Tiempo de
+Espera</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-geométrica">2. Distribución Geométrica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#espera-hasta-el-primer-éxito">2.1. Espera hasta el Primer
+Éxito</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-fdp-y-de-la-fda">2.2. Deducción de la FDP y de
+la FDA</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática">2.3. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza">2.4. Deducción de la Varianza</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#teorema-de-ausencia-de-memoria-discreto">2.4. Teorema de
+Ausencia de Memoria Discreto</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-binomial-negativa-pascal">3. Distribución Binomial
+Negativa (Pascal)</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#espera-por-múltiples-éxitos">3.1. Espera por Múltiples
+Éxitos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-fdp">3.2. Deducción de la FDP</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática-1">3.3. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza-1">3.4. Deducción de la Varianza</a></li>
+<li class="toc-item"><a class="toc-link" href="#síntesis-comparativa">4. Síntesis Comparativa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#dualidad-con-la-binomial-y-compromisos-frente-al-desgaste">4.2.
+Dualidad con la Binomial y Compromisos frente al Desgaste</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#duración-de-una-entrada-inning-en-béisbol">5.1. Duración de una
+Entrada (‘Inning’) en Béisbol</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#inspección-de-control-de-calidad-con-cuota-terminal">5.2.
+Inspección de Control de Calidad con Cuota Terminal</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Probabilidad y Estadistica</div>
+          <h1 class="article-title">Modelos Discretos II - Distribución Geométrica y Binomial Negativa</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 4.2</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>distribución Geométrica</strong> y la <strong>distribución
+Binomial Negativa</strong> modelan el tiempo de espera discreto hasta
+registrar una cuota específica de eventos en ensayos de Bernoulli
+independientes. Caracterizadas por un recorrido infinito y
+el <strong>teorema de ausencia de memoria</strong>, estas herramientas
+probabilísticas permiten calcular la <strong>esperanza
+matemática</strong> y la <strong>varianza</strong> en procesos
+secuenciales donde el horizonte de repeticiones es indefinido.</p>
+  </div>
+</div>
+<p>En numerosos procesos de la vida cotidiana el objetivo del observador
+consiste en repetir una acción una y otra vez hasta alcanzar un
+resultado específico, lo único fijo es el criterio de parada. Cuando el
+horizonte de repeticiones pasa a depender del momento aleatorio en que
+se cumple la cuota deseada, los modelos de conteo con tamaño de muestra
+acotado resultan insuficientes porque el experimento podría prolongarse
+indefinidamente. Para describir este comportamiento es necesario
+invertir el enfoque de análisis y construir cronómetros discretos que
+midan la cantidad de iteraciones acumuladas hasta satisfacer la
+condición de éxito.</p>
+<h2  id="modelado-del-tiempo-de-espera">1. Modelado del Tiempo de
+Espera</h2>
+<p>En los experimentos repetitivos basados en <a
+href="#2-distribucion-de-bernoulli">ensayos de Bernoulli</a>, cada
+prueba individual arroja únicamente dos desenlaces mutuamente
+excluyentes («éxito» con probabilidad constante <span
+class="math inline">q \in (0, 1)</span> y «fracaso» con probabilidad
+<span class="math inline">1 - q</span>), manteniendo <a
+href="#2-independencia-estadistica">independencia estadística</a> entre
+intentos consecutivos.</p>
+<p>A diferencia de la <a href="#3-distribucion-binomial">distribución
+Binomial</a>, donde el número total de ensayos <span
+class="math inline">n</span> está fijo y la incertidumbre recae sobre la
+cantidad de éxitos obtenidos, los modelos de tiempo de espera fijan de
+antemano la cantidad objetivo de éxitos <span class="math inline">k \in
+\mathbb{N}</span> y definen la <a
+href="#1-1-variables-aleatorias-discretas">variable aleatoria
+discreta</a> <span class="math inline">X</span> como el número total de
+ensayos ejecutados hasta alcanzar dicho <span
+class="math inline">k</span>-ésimo acierto.</p>
+<p>Esta inversión de perspectiva transforma por completo la estructura
+matemática del problema:</p>
+<ul>
+<li><p><strong>Horizonte no acotado superiormente:</strong> Como
+cualquier sucesión finita de intentos puede resultar en fracaso, no
+existe un límite máximo teórico para la duración del experimento, por lo
+que el recorrido <span class="math inline">\mathbb{R}_X</span> es
+siempre un conjunto infinito numerable.</p></li>
+<li><p><strong>Clausura obligatoria en el último intento:</strong> El
+experimento se detiene exactamente en el instante en que se produce el
+éxito que completa la meta, lo que impone una restricción estricta sobre
+el desenlace del ensayo final.</p></li>
+</ul>
+<h2  id="distribución-geométrica">2. Distribución Geométrica</h2>
+<p>El caso más elemental de espera discreta ocurre cuando el experimento
+finaliza inmediatamente después de observar el primer éxito (<span
+class="math inline">k = 1</span>). Este fenómeno queda modelado por la
+distribución Geométrica.</p>
+<h3  id="espera-hasta-el-primer-éxito">2.1. Espera hasta el Primer
+Éxito</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 1:</strong> Distribución
+Geométrica</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una variable aleatoria
+discreta que representa la cantidad total de ensayos de Bernoulli
+independientes e idénticamente distribuidos (con probabilidad de éxito
+<span class="math inline">q \in (0, 1)</span>) necesarios hasta obtener
+el primer éxito. Se dice que <span class="math inline">X</span> sigue
+una <strong>distribución Geométrica</strong> con parámetro <span
+class="math inline">q</span>, denotada como <span class="math inline">X
+\sim \mathrm{Geom}(q)</span>.</p>
+<ul>
+<li><strong>Parámetro y recorrido:</strong> <span class="math inline">q
+\in (0, 1)</span>, y recorrido infinito numerable sobre los enteros
+positivos:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = \{1, 2, 3, \dots\} =
+\mathbb{N}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x) = \begin{cases} (1 - q)^{x - 1} q
+&amp; \text{si } x \in \{1, 2, 3, \dots\} \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; 1 \\ 1 - (1 - q)^{\lfloor x \rfloor} &amp;
+\text{si } x \ge 1 \end{cases}</span></p>
+<p>donde <span class="math inline">\lfloor x \rfloor</span> denota la
+función parte entera (piso) de <span class="math inline">x</span>
+(escrita también como <span class="math inline">[x]</span> en parte de
+la bibliografía del curso).</p>
+  </div>
+</div>
+<p>Funciona como un reloj de pulsos discretos que avanza un paso cada
+vez que intentamos encender un fósforo: si enciende al primer intento,
+el reloj marca <span class="math inline">X = 0</span>; si falla dos
+veces y enciende al tercero, marca <span class="math inline">X =
+3</span>. Como siempre se requiere al menos un intento para obtener el
+primer acierto, el recorrido arranca en <span
+class="math inline">1</span>, y dado que en teoría una mala racha podría
+extenderse sin fin, el soporte carece de cota superior.</p>
+<h3  id="deducción-de-la-fdp-y-de-la-fda">2.2. Deducción de la FDP y de
+la FDA</h3>
+<p>Para construir la <a
+href="#2-funcion-de-densidad-de-probabilidad">función de masa de
+probabilidad</a> <span class="math inline">p(x) = \mathbb{P}(X =
+x)</span> en cualquier entero <span class="math inline">x \ge 1</span>,
+observamos que obtener el primer éxito precisamente en el ensayo número
+<span class="math inline">x</span> exige una única secuencia cronológica
+posible: los primeros <span class="math inline">x - 1</span> ensayos
+deben terminar en fracaso y el ensayo número <span
+class="math inline">x</span> debe resultar en éxito.</p>
+<p>Denotando por <span class="math inline">F_i</span> el evento «fracaso
+en el ensayo <span class="math inline">i</span>» y por <span
+class="math inline">E_x</span> el evento «éxito en el ensayo <span
+class="math inline">x</span>», expresamos el suceso <span
+class="math inline">\{X = x\}</span> como una intersección
+secuencial:</p>
+<p><span class="math display">\{X = x\} = F_1 \cap F_2 \cap \dots \cap
+F_{x - 1} \cap E_x</span></p>
+<p>Aplicando la <a href="#3-ley-multiplicativa-de-la-probabilidad">ley
+multiplicativa</a> bajo la hipótesis de independencia entre ensayos,
+multiplicamos las <span class="math inline">x - 1</span> probabilidades
+de fracaso <span class="math inline">(1 - q)</span> por la probabilidad
+de éxito <span class="math inline">q</span> en la última posición:</p>
+<p><span class="math display">p(x) = \mathbb{P}(X = x) = \underbrace{(1
+- q)(1 - q)\cdots(1 - q)}_{x - 1\text{ veces}} \cdot q = (1 - q)^{x - 1}
+q</span></p>
+<p>Verificamos que esta expresión define una FDP legítima sumando sobre
+todo el recorrido <span class="math inline">\mathbb{R}_X = \{1, 2, 3,
+\dots\}</span> mediante la suma de una serie geométrica convergente de
+razón <span class="math inline">r = 1 - q \in (0, 1)</span>:</p>
+<p><span class="math display">\sum_{x=1}^{\infty} p(x) =
+\sum_{x=1}^{\infty} (1 - q)^{x - 1} q = q \sum_{j=0}^{\infty} (1 - q)^j
+= q \left(\frac{1}{1 - (1 - q)}\right) = \frac{q}{q} = 1</span></p>
+<p>Por su parte, para deducir la <a
+href="#3-funcion-de-distribucion-acumulada-fda">función de distribución
+acumulada</a> <span class="math inline">F(x) = \mathbb{P}(X \le
+x)</span> sin sumar <span class="math inline">x</span> términos
+individuales, utilizamos la <a href="#2-la-funcion-probabilistica">regla
+del complemento</a>. Para un entero <span class="math inline">x \ge
+1</span>, el evento contrario a «lograr el primer éxito a más tardar en
+el intento <span class="math inline">x</span>» (<span
+class="math inline">\{X \le x\}</span>) es «fracasar en todos y cada uno
+de los primeros <span class="math inline">x</span> intentos
+consecutivos» (<span class="math inline">\{X &gt; x\}</span>):</p>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = 1 -
+\mathbb{P}(X &gt; x)</span></p>
+<p>Como <span class="math inline">\{X &gt; x\} = F_1 \cap F_2 \cap \dots
+\cap F_x</span>, la independencia entre pruebas implica que <span
+class="math inline">\mathbb{P}(X &gt; x) = (1 - q)^x</span>. Al
+sustituir esta probabilidad de supervivencia y extender la expresión a
+cualquier número real <span class="math inline">x \ge 1</span> mediante
+la función parte entera <span class="math inline">\lfloor x
+\rfloor</span>, resulta:</p>
+<p><span class="math display">F(x) = 1 - (1 - q)^{\lfloor x \rfloor}
+\quad (\text{para } x \ge 1)</span></p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-2 Modelos Discretos II - Distribución Geométrica y Binomial Negativa - FDP y FDA de la Distribución Geométrica.webp" alt="Distribución Geométrica y Binomial Negativa - FDP y FDA de la Distribución Geométrica" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribución Geométrica y Binomial Negativa - FDP y FDA de la
+Distribución Geométrica
+</figcaption>
+</figure>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text"><strong>Convención Alternativa de Parametrización (<span
+class="math inline">W = X - 1</span>)</strong></span>
+  </div>
+  <div class="callout-content">
+<p>En parte de la literatura estadística, la variable geométrica se
+define contando únicamente la cantidad de <strong>fracasos
+previos</strong> antes de observar el primer éxito, es decir, <span
+class="math inline">W = X - 1</span>. Bajo esta convención el recorrido
+comienza en cero (<span class="math inline">\mathbb{R}_W = \{0, 1, 2,
+\dots\}</span>), la FDP adopta la forma <span class="math inline">p(w) =
+(1 - q)^w q</span> y la esperanza se desplaza una unidad a la izquierda
+(<span class="math inline">\mathbb{E}[W] = \mathbb{E}[X] - 1 = \frac{1 -
+q}{q}</span>), mientras que la varianza permanece inalterada (<span
+class="math inline">\mathrm{Var}(W) = \mathrm{Var}(X) = \frac{1 -
+q}{q^2}</span>). Al resolver ejercicios es indispensable verificar si el
+enunciado cuenta el ensayo exitoso final o solo los fallos
+anteriores.</p>
+  </div>
+</div>
+<p>El cálculo directo de la <a href="#1-esperanza-matematica">esperanza
+matemática</a> y la <a
+href="#3-medidas-de-dispersion-y-escalamiento">varianza</a> de <span
+class="math inline">X \sim \mathrm{Geom}(q)</span> genera series
+infinitas aritmético-geométricas que se resuelven diferenciando término
+a término la serie geométrica estándar <span
+class="math inline">\sum_{x=0}^{\infty} r^x = \frac{1}{1 - r}</span>
+(válida para <span class="math inline">\vert{}r\vert{} &lt;
+1</span>).</p>
+<h3  id="deducción-de-la-esperanza-matemática">2.3. Deducción de la
+Esperanza Matemática</h3>
+<p>Partimos de la definición de esperanza matemática discreta y
+extraemos el factor constante <span class="math inline">q</span> fuera
+de la sumatoria:</p>
+<p><span class="math display">\mathbb{E}[X] = \sum_{x=1}^{\infty} x
+\cdot p(x) = \sum_{x=1}^{\infty} x (1 - q)^{x - 1} q = q
+\sum_{x=1}^{\infty} x (1 - q)^{x - 1}</span></p>
+<p>Derivamos formalmente ambos miembros de la serie geométrica
+convergente <span class="math inline">\sum_{x=0}^{\infty} r^x =
+\frac{1}{1 - r}</span> respecto a la razón <span
+class="math inline">r</span>:</p>
+<p><span class="math display">\frac{d}{dr}\left(\sum_{x=0}^{\infty}
+r^x\right) = \sum_{x=1}^{\infty} x r^{x - 1} =
+\frac{d}{dr}\left(\frac{1}{1 - r}\right) = \frac{1}{(1 -
+r)^2}</span></p>
+<p>Sustituimos <span class="math inline">r = 1 - q</span> (donde <span
+class="math inline">\vert{}1 - q\vert{} &lt; 1</span> al ser <span
+class="math inline">0 &lt; q &lt; 1</span>), simplificando el
+denominador <span class="math inline">1 - (1 - q) = q</span>:</p>
+<p><span class="math display">\sum_{x=1}^{\infty} x (1 - q)^{x - 1} =
+\frac{1}{\big(1 - (1 - q)\big)^2} = \frac{1}{q^2}</span></p>
+<p>Reemplazamos este resultado en la ecuación inicial de la esperanza y
+cancelamos un factor <span class="math inline">q</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = q
+\left(\frac{1}{q^2}\right) = \frac{1}{q}</span></p>
+<p>Este resultado posee una interpretación intuitiva directa: si un
+evento ocurre con probabilidad <span class="math inline">q =
+\frac{1}{6}</span> (como obtener un seis al lanzar un dado legal), en
+promedio harán falta <span class="math inline">\mathbb{E}[X] =
+\frac{1}{1/6} = 6</span> lanzamientos para observarlo por primera
+vez.</p>
+<h3  id="deducción-de-la-varianza">2.4. Deducción de la Varianza</h3>
+<p>Para aplicar el <a
+href="#3-medidas-de-dispersion-y-escalamiento">teorema de König</a>
+(<span class="math inline">\mathrm{Var}(X) = \mathbb{E}[X^2] -
+(\mathbb{E}[X])^2</span>), calculamos primero el segundo momento
+factorial <span class="math inline">\mathbb{E}[X(X - 1)]</span>, cuyo
+factor <span class="math inline">x(x - 1)</span> encaja de forma natural
+con la segunda derivada de una potencia:</p>
+<p><span class="math display">\mathbb{E}[X(X - 1)] = \sum_{x=1}^{\infty}
+x(x - 1)(1 - q)^{x - 1} q = q(1 - q)\sum_{x=2}^{\infty} x(x - 1)(1 -
+q)^{x - 2}</span></p>
+<p>Diferenciamos por segunda vez la serie geométrica respecto a <span
+class="math inline">r</span>:</p>
+<p><span class="math display">\frac{d^2}{dr^2}\left(\sum_{x=0}^{\infty}
+r^x\right) = \sum_{x=2}^{\infty} x(x - 1)r^{x - 2} =
+\frac{d^2}{dr^2}\left(\frac{1}{1 - r}\right) = \frac{2}{(1 -
+r)^3}</span></p>
+<p>Evaluamos esta identidad en <span class="math inline">r = 1 -
+q</span> para obtener el valor cerrado de la sumatoria:</p>
+<p><span class="math display">\sum_{x=2}^{\infty} x(x - 1)(1 - q)^{x -
+2} = \frac{2}{\big(1 - (1 - q)\big)^3} = \frac{2}{q^3}</span></p>
+<p>Sustituimos este resultado en la expresión del segundo momento
+factorial:</p>
+<p><span class="math display">\mathbb{E}[X(X - 1)] = q(1 - q) \cdot
+\frac{2}{q^3} = \frac{2(1 - q)}{q^2}</span></p>
+<p>Expandimos algebraicamente <span class="math inline">\mathbb{E}[X(X -
+1)] = \mathbb{E}[X^2] - \mathbb{E}[X]</span> para despejar el segundo
+momento ordinario <span class="math inline">\mathbb{E}[X^2]</span>:</p>
+<p><span class="math display">\mathbb{E}[X^2] = \mathbb{E}[X(X - 1)] +
+\mathbb{E}[X] = \frac{2(1 - q)}{q^2} + \frac{1}{q} = \frac{2 - 2q +
+q}{q^2} = \frac{2 - q}{q^2}</span></p>
+<p>Finalmente, aplicamos el teorema de König restando el cuadrado de la
+esperanza matemática:</p>
+<p><span class="math display">\mathrm{Var}(X) = \mathbb{E}[X^2] -
+\big(\mathbb{E}[X]\big)^2 = \frac{2 - q}{q^2} -
+\left(\frac{1}{q}\right)^2 = \frac{2 - q - 1}{q^2} = \frac{1 -
+q}{q^2}</span></p>
+<h3  id="teorema-de-ausencia-de-memoria-discreto">2.4. Teorema de
+Ausencia de Memoria Discreto</h3>
+<p>La distribución Geométrica posee una propiedad estructural única
+dentro de todo el universo de modelos discretos: la ausencia de memoria
+(«memoryless»).</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Ausencia de Memoria de la
+Distribución Geométrica</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X \sim \mathrm{Geom}(q)</span> con
+<span class="math inline">q \in (0, 1)</span>, y sean <span
+class="math inline">s, t \in \mathbb{N}</span> dos enteros positivos
+cualesquiera. La probabilidad condicional de requerir más de <span
+class="math inline">t</span> ensayos adicionales para alcanzar el primer
+éxito, dado que ya han fallado los primeros <span
+class="math inline">s</span> intentos, es idéntica a la probabilidad no
+condicionada de requerir más de <span class="math inline">t</span>
+ensayos desde el inicio:</p>
+<p><span class="math display">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\mathbb{P}(X &gt; t)</span></p>
+  </div>
+</div>
+<p>Este teorema establece que el proceso estocástico no acumula
+desgaste, fatiga ni historial de fallos previos. Si lanzamos una moneda
+equilibrada diez veces seguidas y en todas sale sello (<span
+class="math inline">s = 10</span>), la moneda no «debe» una cara en el
+siguiente lanzamiento ni mejora sus probabilidades por compensación: el
+ensayo número once parte exactamente con las mismas probabilidades que
+el primer lanzamiento del día.</p>
+<p>Para demostrar esta propiedad, partimos de la definición formal de <a
+href="#1-probabilidad-condicional-y-reduccion-del-espacio-muestral">probabilidad
+condicional</a> aplicada sobre los eventos <span class="math inline">\{X
+&gt; s + t\}</span> y <span class="math inline">\{X &gt; s\}</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\frac{\mathbb{P}\big(\{X &gt; s + t\} \cap \{X &gt;
+s\}\big)}{\mathbb{P}(X &gt; s)}</span></p>
+<p>Como <span class="math inline">t \ge 1</span>, todo resultado que
+supera <span class="math inline">s + t</span> intentos supera
+automáticamente los primeros <span class="math inline">s</span> intentos
+(<span class="math inline">\{X &gt; s + t\} \subset \{X &gt;
+s\}</span>), por lo que la intersección coincide con el evento más
+restrictivo <span class="math inline">\{X &gt; s + t\}</span>:</p>
+<p><span class="math display">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\frac{\mathbb{P}(X &gt; s + t)}{\mathbb{P}(X &gt; s)}</span></p>
+<p>Sustituimos tanto el numerador como el denominador mediante la
+probabilidad de supervivencia <span class="math inline">\mathbb{P}(X
+&gt; y) = 1 - F(y) = (1 - q)^y</span> válida para todo entero <span
+class="math inline">y \ge 1</span>:</p>
+<p><span class="math display">\frac{\mathbb{P}(X &gt; s +
+t)}{\mathbb{P}(X &gt; s)} = \frac{(1 - q)^{s + t}}{(1 - q)^s}</span></p>
+<p>Aplicamos la división de potencias de igual base restando los
+exponentes y reconocemos la expresión de <span
+class="math inline">\mathbb{P}(X &gt; t)</span>:</p>
+<p><span class="math display">\frac{(1 - q)^{s + t}}{(1 - q)^s} = (1 -
+q)^{(s + t) - s} = (1 - q)^t = \mathbb{P}(X &gt; t) \quad
+\blacksquare</span></p>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Turnos al Bate hasta el Primer
+Hit y Ausencia de Memoria</span>
+  </div>
+  <div class="callout-content">
+<p>En un juego de béisbol, un bateador posee un promedio de bateo
+histórico (‘Record Average’) de <span class="math inline">200</span>, lo
+que significa que logra conectar un «hit» en una proporción <span
+class="math inline">q = \frac{200}{1000} = 0.20</span> de sus turnos al
+bate (saliendo «out» con probabilidad <span class="math inline">1 - q =
+0.80</span>), asumiendo turnos independientes con probabilidad
+constante. Sea <span class="math inline">X</span> la cantidad de turnos
+al bate consecutivos realizados hasta conectar su primer hit.
+Calcule:</p>
+<ol type="1">
+<li><p>El número promedio de turnos esperados hasta el primer hit y la
+probabilidad de lograrlo exactamente en el cuarto turno.</p></li>
+<li><p>La probabilidad de que el bateador salga «out» en más de <span
+class="math inline">3</span> turnos consecutivos (<span
+class="math inline">\mathbb{P}(X &gt; 3)</span>).</p></li>
+<li><p>La probabilidad de que conecte un hit en alguno de sus próximos
+<span class="math inline">2</span> turnos (es decir, en el cuarto o
+quinto turno), sabiendo que ya lleva <span class="math inline">3</span>
+turnos seguidos saliendo «out».</p></li>
+</ol>
+  </div>
+</div>
+<p>En este ejercicio modelamos la espera discreta de un bateador hasta
+romper una racha. La finalidad es aplicar la distribución Geométrica
+para cuantificar tanto el tiempo medio de espera como la probabilidad de
+una secuencia prolongada de turnos fallidos.</p>
+<p>Asimismo, en el tercer inciso se busca comprobar cómo el teorema de
+ausencia de memoria simplifica drásticamente el cálculo de
+probabilidades condicionales sobre rachas futuras al descartar la
+historia acumulada de los primeros tres turnos fallidos.</p>
+<ol type="1">
+<li>Definimos el modelo <span class="math inline">X \sim \mathrm{Geom}(q
+= 0.20)</span> sobre el recorrido <span class="math inline">\mathbb{R}_X
+= \{1, 2, 3, \dots\}</span> con probabilidad de fracaso <span
+class="math inline">1 - q = 0.80</span>, y calculamos el número promedio
+esperado de turnos hasta el primer hit.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{1}{q} =
+\frac{1}{0.20} = 5\text{ turnos al bate}</span></p>
+<ol start="2" type="1">
+<li>Evaluamos la FDP en <span class="math inline">x = 4</span>
+multiplicando los <span class="math inline">3</span> turnos iniciales
+fallidos por el éxito en el cuarto turno.</li>
+</ol>
+<p><span class="math display">p(4) = \mathbb{P}(X = 4) = (1 - 0.20)^{4 -
+1}(0.20) = (0.80)^3(0.20) = 0.512 \cdot 0.20 = 0.1024</span></p>
+<ol start="3" type="1">
+<li>Calculamos la probabilidad de salir «out» en más de <span
+class="math inline">3</span> turnos consecutivos (<span
+class="math inline">\mathbb{P}(X &gt; 3)</span>) utilizando el
+complemento de la función de distribución acumulada en <span
+class="math inline">x = 3</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 3) = 1 - F(3) = 1 -
+\big[1 - (0.80)^3\big] = (0.80)^3 = 0.512</span></p>
+<ol start="4" type="1">
+<li>Para hallar la probabilidad condicional <span
+class="math inline">\mathbb{P}(X = 4 \lor X = 5 \mid X &gt; 3)</span>,
+aplicamos el teorema de ausencia de memoria: haber fallado los primeros
+<span class="math inline">3</span> turnos reinicia el proceso, por lo
+que acertar en el cuarto o quinto turno equivale a acertar en el primero
+o segundo turno desde el inicio.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X = 4 \lor X = 5 \mid X &gt; 3)
+= \mathbb{P}(X = 1 \lor X = 2) = p(1) + p(2) </span></p>
+<p><span class="math display">\mathbb{P}(X = 4 \lor X = 5 \mid X &gt; 3)
+= (0.20) + (0.80)(0.20) = 0.20 + 0.16 = 0.36</span></p>
+<h2  id="distribución-binomial-negativa-pascal">3. Distribución Binomial
+Negativa (Pascal)</h2>
+<p>Cuando el criterio de detención de un experimento no se satisface con
+un único éxito aislado, sino que exige reunir una cuota plural de <span
+class="math inline">k</span> éxitos (<span class="math inline">k \ge
+1</span>), la distribución Geométrica deja de ser suficiente. Para
+modelar la cantidad total de intentos necesarios hasta completar esa
+meta múltiple se introduce la distribución Binomial Negativa, conocida
+también como distribución de Pascal.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">Origen del Nombre «Binomial Negativa»</span>
+  </div>
+  <div class="callout-content">
+<p>El nombre de esta distribución proviene de la expansión en serie de
+Maclaurin de un binomio con exponente negativo <span
+class="math inline">(1 - r)^{-k}</span> dada por el teorema del binomio
+generalizado de Newton:</p>
+<p><span class="math display">(1 - r)^{-k} = \sum_{j=0}^{\infty}
+\binom{-k}{j} (-r)^j = \sum_{j=0}^{\infty} \binom{k + j - 1}{j}
+r^j</span></p>
+<p>Al hacer el cambio de índice <span class="math inline">x = k +
+j</span> y sustituir <span class="math inline">r = 1 - q</span>, cada
+término de esta serie corresponde exactamente a la probabilidad <span
+class="math inline">p(x) = \binom{x - 1}{k - 1} q^k (1 - q)^{x -
+k}</span>, garantizando además que <span
+class="math inline">\sum_{x=k}^{\infty} p(x) = q^k \big(1 - (1 -
+q)\big)^{-k} = q^k q^{-k} = 1</span>.</p>
+  </div>
+</div>
+<h3  id="espera-por-múltiples-éxitos">3.1. Espera por Múltiples
+Éxitos</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 2:</strong> Distribución Binomial
+Negativa (Pascal)</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una variable aleatoria
+discreta que contabiliza la cantidad total de ensayos de Bernoulli
+independientes e idénticamente distribuidos (con probabilidad de éxito
+<span class="math inline">q \in (0, 1)</span>) realizados hasta obtener
+exactamente <span class="math inline">k</span> éxitos (<span
+class="math inline">k \in \mathbb{N}</span>). Se dice que <span
+class="math inline">X</span> sigue una <strong>distribución Binomial
+Negativa</strong> con parámetros <span class="math inline">k</span> y
+<span class="math inline">q</span>, denotada como <span
+class="math inline">X \sim \mathrm{NegBin}(k; q)</span> (o <span
+class="math inline">X \sim \mathrm{NegBn}(k; q)</span>).</p>
+<ul>
+<li><strong>Parámetros y recorrido:</strong> <span class="math inline">k
+\in \mathbb{N}</span> (<span class="math inline">k \ge 1</span>) y <span
+class="math inline">q \in (0, 1)</span>, con recorrido infinito
+numerable acotado inferiormente por <span
+class="math inline">k</span>:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = \{k, k + 1, k + 2,
+\dots\}</span></p>
+<ul>
+<li><strong>Función de Masa de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">p(x) = \begin{cases} \dbinom{x - 1}{k - 1}
+q^k (1 - q)^{x - k} &amp; \text{si } x \in \{k, k + 1, k + 2, \dots\} \\
+0 &amp; \text{en otro caso} \end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; k \\ \displaystyle\sum_{t=k}^{\lfloor x
+\rfloor} \dbinom{t - 1}{k - 1} q^k (1 - q)^{t - k} &amp; \text{si } x
+\ge k \end{cases}</span></p>
+  </div>
+</div>
+<p>Imaginemos un vendedor que realiza llamadas telefónicas diarias y
+tiene como meta cerrar exactamente <span class="math inline">k =
+4</span> ventas antes de dar por terminada su jornada. Cada llamada es
+independiente y tiene probabilidad <span class="math inline">q</span> de
+concretar una venta. Es lógicamente imposible que el vendedor alcance su
+cuota en menos de <span class="math inline">4</span> llamadas (de ahí
+que el recorrido inicie en <span class="math inline">x = k</span>), pero
+si sufre rechazos intercalados, el cronómetro de llamadas totales irá
+avanzando hasta el preciso instante en que cierre la cuarta venta.
+Nótese que cuando <span class="math inline">k = 1</span>, la fórmula
+colapsa exactamente en la distribución Geométrica (<span
+class="math inline">\mathrm{NegBin}(1; q) \equiv
+\mathrm{Geom}(q)</span>).</p>
+<h3  id="deducción-de-la-fdp">3.2. Deducción de la FDP</h3>
+<p>Para que el experimento culmine exactamente en el ensayo número <span
+class="math inline">x</span> (<span class="math inline">x \ge k</span>),
+deben cumplirse simultáneamente dos condiciones sobre la secuencia de
+resultados:</p>
+<ol type="1">
+<li><p><strong>Clausura en el intento número <span
+class="math inline">x</span>:</strong> El último ensayo ejecutado debe
+ser obligatoriamente el <span class="math inline">k</span>-ésimo éxito,
+ya que es el evento que completa la cuota y detiene el proceso. La
+probabilidad de este suceso puntual es <span
+class="math inline">q</span>.</p></li>
+<li><p><strong>Distribución de los éxitos previos en los primeros <span
+class="math inline">x - 1</span> ensayos:</strong> Antes del ensayo
+final deben haberse producido exactamente <span class="math inline">k -
+1</span> éxitos y <span class="math inline">(x - 1) - (k - 1) = x -
+k</span> fracasos en cualquier orden posible dentro de los <span
+class="math inline">x - 1</span> intentos anteriores. La probabilidad de
+este bloque preliminar queda descrita por una distribución Binomial con
+parámetros <span class="math inline">n&#39; = x - 1</span> y <span
+class="math inline">x&#39; = k - 1</span> mediante el <a
+href="#2-selecciones-sin-orden-y-estructura-de-los-coeficientes-binomiales">coeficiente
+binomial</a> <span class="math inline">\binom{x - 1}{k -
+1}</span>:</p></li>
+</ol>
+<p><span class="math display">\mathbb{P}(k - 1\text{ éxitos en } x -
+1\text{ ensayos}) = \binom{x - 1}{k - 1} q^{k - 1} (1 - q)^{x -
+k}</span></p>
+<p>Dado que los primeros <span class="math inline">x - 1</span> ensayos
+son estocásticamente independientes del ensayo número <span
+class="math inline">x</span>, multiplicamos ambas probabilidades para
+obtener la FDP de la Binomial Negativa:</p>
+<p><span class="math display">p(x) = \left[\binom{x - 1}{k - 1} q^{k -
+1} (1 - q)^{x - k}\right] \cdot q = \binom{x - 1}{k - 1} q^k (1 - q)^{x
+- k}, \quad x \ge k</span></p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">¿Por qué no se puede deducir la FDA de la Binomial
+Negativa?</span>
+  </div>
+  <div class="callout-content">
+<p>Toda variable aleatoria discreta define su fda como la suma acumulada
+de sus probabilidades puntuales hasta un umbral <span
+class="math inline">x</span> inclusive, <span class="math inline">F(x) =
+\mathbb{P}(X \le x) = \sum_{x_i \le x} p(x_i)</span>, generando siempre
+una función escalonada discontinua donde cada peldaño ubicado en <span
+class="math inline">x_i \in \mathbb{R}_X</span> tiene una altura exacta
+igual a <span class="math inline">p(x_i)</span>. Para <span
+class="math inline">X \sim \mathrm{NegBin}(k; q)</span>, esa acumulación
+adopta la forma:</p>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; k \\ \displaystyle\sum_{t=k}^{\lfloor x
+\rfloor} \dbinom{t - 1}{k - 1} q^k (1 - q)^{t - k} &amp; \text{si } x
+\ge k \end{cases}</span></p>
+<p>En el caso particular de la distribución Geométrica (<span
+class="math inline">k = 1</span>), el evento contrario a «lograr el
+primer éxito a más tardar en el intento <span
+class="math inline">x</span>» consiste en un único escenario elemental:
+fracasar todos los primeros <span class="math inline">\lfloor x
+\rfloor</span> intentos consecutivos, lo que permite colapsar toda la
+sumatoria en la expresión compacta <span class="math inline">F(x) = 1 -
+(1 - q)^{\lfloor x \rfloor}</span>. Sin embargo, cuando exigimos <span
+class="math inline">k \ge 2</span> éxitos, fracasar en cumplir la cuota
+dentro de los primeros <span class="math inline">\lfloor x
+\rfloor</span> ensayos abarca múltiples configuraciones posibles
+(obtener <span class="math inline">0, 1, 2, \dots, k - 1</span> éxitos),
+por lo que la suma no se simplifica en funciones elementales (en
+estadística avanzada se expresa mediante la función Beta incompleta
+regularizada, de manera análoga a lo que ocurre con la distribución
+Gamma en el dominio continuo).</p>
+  </div>
+</div>
+<h3  id="deducción-de-la-esperanza-matemática-1">3.3. Deducción de la
+Esperanza Matemática</h3>
+<p>El método más directo y transparente para hallar los momentos de
+<span class="math inline">X \sim \mathrm{NegBin}(k; q)</span> consiste
+en descomponer el tiempo de espera total en tramos parciales entre
+éxitos sucesivos.</p>
+<p>Definimos <span class="math inline">Y_1</span> como la cantidad de
+ensayos necesarios hasta el primer éxito, <span
+class="math inline">Y_2</span> como los ensayos adicionales requeridos
+entre el primer y el segundo éxito, y en general <span
+class="math inline">Y_i</span> como los intentos transcurridos entre el
+éxito <span class="math inline">(i - 1)</span>-ésimo y el <span
+class="math inline">i</span>-ésimo éxito. Gracias a la independencia
+entre ensayos de Bernoulli y a la ausencia de memoria de cada espera
+individual, las variables <span class="math inline">Y_1, Y_2, \dots,
+Y_k</span> son independientes e idénticamente distribuidas según <span
+class="math inline">Y_i \sim \mathrm{Geom}(q)</span>, y su suma
+reconstruye exactamente la variable total:</p>
+<p><span class="math display">X = \sum_{i=1}^{k} Y_i, \quad \text{donde
+} Y_i \sim \mathrm{Geom}(q)\text{ i.i.d.}</span></p>
+<p>Aplicamos la propiedad de linealidad de la esperanza matemática sobre
+la suma de las <span class="math inline">k</span> esperas geométricas y
+sustituimos <span class="math inline">\mathbb{E}[Y_i] =
+\frac{1}{q}</span>:</p>
+<p><span class="math display">\mathbb{E}[X] =
+\mathbb{E}\left[\sum_{i=1}^{k} Y_i\right] = \sum_{i=1}^{k}
+\mathbb{E}[Y_i] = \sum_{i=1}^{k} \frac{1}{q} = \frac{k}{q}</span></p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 4-2 Modelos Discretos II - Distribución Geométrica y Binomial Negativa - Comparación de la FDP de la Binomial Negativa.webp" alt="Distribución Geométrica y Binomial Negativa - Comparación de la FDP de la Binomial Negativa" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribución Geométrica y Binomial Negativa - Comparación de la FDP de
+la Binomial Negativa
+</figcaption>
+</figure>
+<h3  id="deducción-de-la-varianza-1">3.4. Deducción de la Varianza</h3>
+<p>Dado que los tramos inter-éxito <span class="math inline">Y_1, \dots,
+Y_k</span> son mutuamente independientes, todas sus covarianzas cruzadas
+se anulan (<span class="math inline">\mathrm{Cov}(Y_i, Y_j) = 0</span>
+para <span class="math inline">i \neq j</span>), permitiendo sumar
+directamente las varianzas individuales <span
+class="math inline">\mathrm{Var}(Y_i) = \frac{1 - q}{q^2}</span>:</p>
+<p><span class="math display">\mathrm{Var}(X) =
+\mathrm{Var}\left(\sum_{i=1}^{k} Y_i\right) = \sum_{i=1}^{k}
+\mathrm{Var}(Y_i) = \sum_{i=1}^{k} \frac{1 - q}{q^2} = \frac{k(1 -
+q)}{q^2}</span></p>
+<h2  id="síntesis-comparativa">4. Síntesis Comparativa</h2>
+<p>Aunque la distribución Geométrica y la Binomial Negativa comparten
+exactamente la misma mecánica generativa basada en ensayos de Bernoulli
+independientes con probabilidad de éxito <span
+class="math inline">q</span>, el paso de esperar un único acierto (<span
+class="math inline">k = 1</span>) a esperar una cuota múltiple (<span
+class="math inline">k \ge 2</span>) modifica propiedades esenciales del
+proceso:</p>
+<ul>
+<li><p><strong>Degeneración y aditividad entre tramos de
+espera:</strong> Cuando la meta de éxitos se fija en <span
+class="math inline">k = 1</span>, la distribución Binomial Negativa
+colapsa exactamente en la distribución Geométrica: <span
+class="math inline">\mathrm{NegBin}(1; q) \equiv
+\mathrm{Geom}(q)</span>. De forma recíproca, si <span
+class="math inline">X_1 \sim \mathrm{NegBin}(k_1; q)</span> y <span
+class="math inline">X_2 \sim \mathrm{NegBin}(k_2; q)</span> son
+variables aleatorias independientes con la misma tasa de éxito <span
+class="math inline">q</span>, la espera acumulada para reunir ambos
+grupos de éxitos sigue una distribución <span
+class="math inline">\mathrm{NegBin}(k_1 + k_2; q)</span>.</p></li>
+<li><p><strong>Pérdida de la ausencia de memoria para <span
+class="math inline">k \ge 2</span>:</strong> Mientras que la
+distribución Geométrica carece por completo de memoria, la Binomial
+Negativa pierde esta propiedad en cuanto <span class="math inline">k \ge
+2</span>. Aunque los fracasos pasados siguen sin influir en los ensayos
+futuros, el proceso sí necesita recordar cuántos éxitos parciales lleva
+acumulados: haber logrado ya <span class="math inline">k - 1</span>
+éxitos reduce el tiempo de espera restante a una variable <span
+class="math inline">\mathrm{Geom}(q)</span>, alterando la distribución
+de los intentos faltantes respecto al inicio del experimento.</p></li>
+<li><p><strong>Convención alternativa de conteo de fracasos (<span
+class="math inline">W = X - k</span>):</strong> Al igual que ocurre en
+la distribución Geométrica con <span class="math inline">W = X -
+1</span>, parte de la literatura define la Binomial Negativa contando
+únicamente los <strong>fracasos previos</strong> antes de alcanzar el
+<span class="math inline">k</span>-ésimo éxito (<span
+class="math inline">W = X - k</span>). Bajo esa parametrización, el
+recorrido arranca en cero (<span class="math inline">\mathbb{R}_W = \{0,
+1, 2, \dots\}</span>), la FDP adopta la forma <span
+class="math inline">p(w) = \binom{w + k - 1}{w} q^k (1 - q)^w</span>, la
+esperanza se desplaza a <span class="math inline">\mathbb{E}[W] =
+\frac{k(1 - q)}{q}</span> y la varianza permanece intacta en <span
+class="math inline">\mathrm{Var}(W) = \frac{k(1 -
+q)}{q^2}</span>.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 43%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Geométrica</strong></th>
+<th><strong>Binomial Negativa (Pascal)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notación</strong></td>
+<td><span class="math inline">X \sim \mathrm{Geom}(q)</span></td>
+<td><span class="math inline">X \sim \mathrm{NegBin}(k; q)</span></td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><span class="math inline">q \in (0, 1)</span></td>
+<td><span class="math inline">k \in \mathbb{N}</span> (<span
+class="math inline">k \ge 1</span>), <span class="math inline">\; q \in
+(0, 1)</span></td>
+</tr>
+<tr>
+<td><strong>Soporte (<span
+class="math inline">\mathbb{R}_X</span>)</strong></td>
+<td><span class="math inline">\{1, 2, 3, \dots\} =
+\mathbb{N}</span></td>
+<td><span class="math inline">\{k, k + 1, k + 2, \dots\}</span></td>
+</tr>
+<tr>
+<td><strong>FDP</strong></td>
+<td><span class="math inline">p(x) = (1 - q)^{x - 1} q</span></td>
+<td><span class="math inline">p(x) = \dbinom{x - 1}{k - 1} q^k (1 -
+q)^{x - k}</span></td>
+</tr>
+<tr>
+<td><strong>FDA</strong></td>
+<td><span class="math inline">F(x) = 1 - (1 - q)^{\lfloor x
+\rfloor}</span> para <span class="math inline">x \ge 1</span></td>
+<td><span class="math inline">F(x) = \displaystyle\sum_{t=k}^{\lfloor x
+\rfloor} \dbinom{t - 1}{k - 1} q^k (1 - q)^{t - k}</span> para <span
+class="math inline">x \ge k</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathbb{E}[X]</span></td>
+<td><span class="math inline">\dfrac{1}{q}</span></td>
+<td><span class="math inline">\dfrac{k}{q}</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathrm{Var}(X)</span></td>
+<td><span class="math inline">\dfrac{1 - q}{q^2}</span></td>
+<td><span class="math inline">\dfrac{k(1 - q)}{q^2}</span></td>
+</tr>
+<tr>
+<td><strong>Tendencia Central y Asimetría</strong></td>
+<td>Moda única en <span class="math inline">x_m = 1</span>;
+estrictamente decreciente con asimetría positiva</td>
+<td>Moda en <span class="math inline">x_m = k + \left\lfloor \dfrac{(k -
+1)(1 - q)}{q} \right\rfloor</span>; asimetría positiva</td>
+</tr>
+<tr>
+<td><strong>Propiedad Distintiva</strong></td>
+<td>Única distribución discreta con ausencia de memoria (<span
+class="math inline">\mathbb{P}(X &gt; s + t \mid X &gt; s) =
+\mathbb{P}(X &gt; t)</span>)</td>
+<td>Suma de <span class="math inline">k</span> variables geométricas
+i.i.d.; exige que el último ensayo sea siempre éxito</td>
+</tr>
+</tbody>
+</table>
+<h3  id="criterios-de-selección-del-modelo">4.1. Criterios de Selección
+del Modelo</h3>
+<p>El rasgo distintivo de ambos modelos frente a la distribución
+Binomial es que el número de intentos no está fijado de antemano, sino
+que es precisamente la incógnita del problema:</p>
+<ul>
+<li><p><strong>Distribución Geométrica:</strong> Se selecciona cuando se
+repiten ensayos independientes de Bernoulli hasta observar el primer
+éxito (<span class="math inline">k = 1</span>), momento en el cual el
+experimento se detiene. Se reconoce por expresiones como «número de
+intentos hasta que ocurra por primera vez…», «cantidad de lanzamientos
+necesarios para lograr el primer acierto» o «probabilidad de que el
+primer fallo ocurra en la prueba número <span
+class="math inline">x</span>».</p></li>
+<li><p><strong>Distribución Binomial Negativa (Pascal):</strong> Se
+selecciona cuando se repiten ensayos independientes de Bernoulli hasta
+acumular una cuota fija de <span class="math inline">k</span> éxitos
+(<span class="math inline">k \ge 2</span>), deteniendo el proceso
+exactamente en el ensayo donde ocurre el <span
+class="math inline">k</span>-ésimo acierto. Se identifica cuando el
+enunciado fija la meta de éxitos <span class="math inline">k</span> y
+pregunta por el total de pruebas necesarias («cantidad de llamadas hasta
+cerrar la cuarta venta», «número de piezas inspeccionadas hasta hallar
+la tercera defectuosa» o «bateadores necesarios hasta registrar el
+tercer out»).</p></li>
+<li><p><strong>Cuidado con la definición de «éxito»:</strong> En ambos
+modelos, el término «éxito» designa el evento que detiene el experimento
+(por ejemplo, hallar una bombilla defectuosa o registrar un fallo), por
+lo que su probabilidad <span class="math inline">q</span> debe
+corresponder siempre a dicho evento de parada y no necesariamente a un
+resultado favorable en sentido coloquial.</p></li>
+</ul>
+<h3  id="dualidad-con-la-binomial-y-compromisos-frente-al-desgaste">4.2.
+Dualidad con la Binomial y Compromisos frente al Desgaste</h3>
+<p>Para resolver cálculos de colas extensas y evaluar la validez física
+de estos modelos en problemas aplicados, resultan fundamentales dos
+propiedades adicionales:</p>
+<ul>
+<li><p><strong>Dualidad exacta con la distribución Binomial:</strong>
+Dado que la FDA de la Binomial Negativa carece de fórmula elemental
+cerrada para <span class="math inline">k \ge 2</span>, las
+probabilidades acumuladas sobre colas largas se calculan mediante su
+equivalencia lógica con una variable <span class="math inline">Y \sim
+\mathrm{Binomial}(n; q)</span>. Tardar <strong>más</strong> de <span
+class="math inline">n</span> ensayos en conseguir <span
+class="math inline">k</span> éxitos (<span class="math inline">\{X &gt;
+n\}</span>) equivale exactamente a obtener <strong>menos</strong> de
+<span class="math inline">k</span> éxitos en los primeros <span
+class="math inline">n</span> ensayos (<span class="math inline">\{Y &lt;
+k\}</span>), cumpliéndose <span class="math inline">\mathbb{P}(X &gt; n)
+= \mathbb{P}(Y \le k - 1)</span> y <span
+class="math inline">\mathbb{P}(X \le n) = \mathbb{P}(Y \ge
+k)</span>.</p></li>
+<li><p><strong>Compromiso de modelado frente al desgaste o
+aprendizaje:</strong> Suponer que <span class="math inline">q</span>
+permanece invariable ensayo tras ensayo implica ignorar cualquier efecto
+de fatiga mecánica o mejora por práctica. En procesos reales donde una
+herramienta pierde filo con cada uso o un operario se fatiga tras
+intentos repetidos, la probabilidad real de éxito <span
+class="math inline">q_i</span> disminuye progresivamente con el índice
+del intento <span class="math inline">i</span>, provocando que los
+modelos Geométrico y Binomial Negativo puros subestimen la probabilidad
+de esperas muy prolongadas.</p></li>
+</ul>
+<h2  id="ejercicios-prácticos-resueltos">5. Ejercicios Prácticos
+Resueltos</h2>
+<h3  id="duración-de-una-entrada-inning-en-béisbol">5.1. Duración de una
+Entrada (‘Inning’) en Béisbol</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Turnos al Bate hasta el Tercer
+Out en un Inning</span>
+  </div>
+  <div class="callout-content">
+<p>Durante una entrada (‘inning’) de un juego de béisbol, los bateadores
+del equipo ofensivo consumen turnos al bate de manera independiente
+hasta que la defensa logra registrar el tercer «out» para cerrar la
+entrada. Suponiendo que cada bateador posee un promedio de bateo de
+<span class="math inline">200</span> (es decir, probabilidad de salir
+«out» <span class="math inline">q = \frac{4}{5} = 0.80</span> y
+probabilidad de conectar «hit» <span class="math inline">1 - q =
+\frac{1}{5} = 0.20</span>), defina la variable aleatoria <span
+class="math inline">W =</span> «cantidad total de bateadores que tienen
+turno al bate hasta ocurrir el tercer out», indique su distribución y
+esperanza matemática, y calcule la probabilidad de que menos de <span
+class="math inline">5</span> bateadores participen en la entrada (<span
+class="math inline">\mathbb{P}(W &lt; 5)</span>).</p>
+  </div>
+</div>
+<p>En este ejercicio cotidiano (tomado de la guía del curso) analizamos
+un proceso de repetición donde el evento que hace avanzar hacia el
+cierre de la entrada es registrar un «out», y la cuota fija necesaria
+para detener el experimento es acumular exactamente <span
+class="math inline">k = 3</span> outs. A diferencia del ejemplo anterior
+donde el éxito era conectar un hit, aquí definimos como «éxito» del
+ensayo elemental el suceso de que el bateador salga out (<span
+class="math inline">q = 0.80</span>).</p>
+<p>Lo que se busca es identificar el modelo de Pascal correspondiente,
+calcular el promedio esperado de bateadores por entrada y evaluar la
+probabilidad acumulada <span class="math inline">\mathbb{P}(W &lt;
+5)</span> sumando las probabilidades puntuales de los únicos dos
+escenarios posibles dentro del soporte que satisfacen dicha desigualdad
+(<span class="math inline">W = 3</span> y <span class="math inline">W =
+4</span>).</p>
+<ol type="1">
+<li>Definimos cada turno al bate como un ensayo de Bernoulli con
+probabilidad de éxito («out») <span class="math inline">q = 0.80</span>
+y probabilidad de fracaso («hit») <span class="math inline">1 - q =
+0.20</span>, establecemos el modelo <span class="math inline">W \sim
+\mathrm{NegBin}(k = 3; q = 0.80)</span> sobre el recorrido <span
+class="math inline">\mathbb{R}_W = \{3, 4, 5, \dots\}</span> y
+calculamos el número esperado de bateadores en la entrada.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[W] = \frac{k}{q} =
+\frac{3}{0.80} = \frac{15}{4} = 3.75\text{ bateadores}</span></p>
+<ol start="2" type="1">
+<li>Descomponemos el evento «menos de <span class="math inline">5</span>
+bateadores tienen turno al bate» (<span class="math inline">\{W &lt;
+5\}</span>) en la unión de los eventos mutuamente excluyentes <span
+class="math inline">\{W = 3\}</span> y <span class="math inline">\{W =
+4\}</span>, dado que el recorrido comienza en <span
+class="math inline">k = 3</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(W &lt; 5) = \mathbb{P}(W \le 4)
+= \mathbb{P}(W = 3) + \mathbb{P}(W = 4) = p(3) + p(4)</span></p>
+<ol start="3" type="1">
+<li>Evaluamos la FDP de la Binomial Negativa en <span
+class="math inline">w = 3</span> (tres outs consecutivos sin hits) y en
+<span class="math inline">w = 4</span> (dos outs y un hit intercalados
+en los primeros tres bateadores, cerrando con el tercer out en el cuarto
+bateador).</li>
+</ol>
+<p><span class="math display">p(3) = \binom{3 - 1}{3 -
+1}(0.80)^3(0.20)^{3 - 3} = \binom{2}{2}(0.80)^3(0.20)^0 = 1 \cdot 0.512
+\cdot 1 = 0.512</span></p>
+<p><span class="math display">p(4) = \binom{4 - 1}{3 -
+1}(0.80)^3(0.20)^{4 - 3} = \binom{3}{2}(0.80)^3(0.20)^1 = 3 \cdot 0.512
+\cdot 0.20 = 0.3072</span></p>
+<ol start="4" type="1">
+<li>Sumamos ambas probabilidades puntuales para obtener la probabilidad
+exacta de que la entrada concluya antes del quinto bateador.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(W &lt; 5) = 0.512 + 0.3072 =
+0.8192 \quad (81.92\%)</span></p>
+<h3  id="inspección-de-control-de-calidad-con-cuota-terminal">5.2.
+Inspección de Control de Calidad con Cuota Terminal</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 3:</strong> Muestreo de Bombillas
+Defectuosas en Línea de Producción</span>
+  </div>
+  <div class="callout-content">
+<p>En una fábrica de iluminación, un inspector de control de calidad
+extrae y prueba bombillas de un lote muy grande de manera independiente
+hasta encontrar exactamente <span class="math inline">k = 3</span>
+bombillas defectuosas para enviarlas a análisis técnico. Si la
+proporción histórica de bombillas defectuosas es <span
+class="math inline">q = 0.08</span>, calcule el número esperado de
+bombillas que deberá probar el inspector, su desviación estándar y la
+probabilidad de que deba inspeccionar exactamente <span
+class="math inline">15</span> bombillas en total para culminar su
+objetivo.</p>
+  </div>
+</div>
+<p>En este problema industrial de control de calidad modelamos una
+inspección secuencial donde el proceso no se detiene tras un número fijo
+de revisiones, sino al completar una muestra objetivo de tres unidades
+defectuosas. Aquí cada prueba individual constituye un ensayo de
+Bernoulli en el que hallar una bombilla defectuosa representa el «éxito»
+(<span class="math inline">q = 0.08</span>) y hallar una bombilla
+funcional representa el «fracaso» (<span class="math inline">1 - q =
+0.92</span>).</p>
+<p>La finalidad del ejercicio es caracterizar primero el esfuerzo
+promedio de inspección (<span class="math inline">\mathbb{E}[X]</span>)
+y la variabilidad esperada del proceso (<span
+class="math inline">\sigma_X</span>), para luego evaluar la probabilidad
+puntual de que el tercer defecto aparezca exactamente en la decimoquinta
+bombilla revisada (<span class="math inline">p(15)</span>).</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«cantidad total de bombillas inspeccionadas hasta encontrar la tercera
+defectuosa», establecemos el modelo <span class="math inline">X \sim
+\mathrm{NegBin}(k = 3; q = 0.08)</span> sobre el recorrido <span
+class="math inline">\mathbb{R}_X = \{3, 4, 5, \dots\}</span> y
+calculamos el número promedio de bombillas revisadas.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{k}{q} =
+\frac{3}{0.08} = 37.5\text{ bombillas}</span></p>
+<ol start="2" type="1">
+<li>Calculamos la varianza <span
+class="math inline">\mathrm{Var}(X)</span> y extraemos su raíz cuadrada
+no negativa para determinar la desviación estándar <span
+class="math inline">\sigma_X</span> del esfuerzo de inspección.</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) = \frac{k(1 - q)}{q^2} =
+\frac{3(1 - 0.08)}{(0.08)^2} = \frac{3 \cdot 0.92}{0.0064} =
+\frac{2.76}{0.0064} = 431.25\text{ bombillas}^2</span></p>
+<p><span class="math display">\sigma_X = \sqrt{431.25} \approx
+20.7666\text{ bombillas}</span></p>
+<ol start="3" type="1">
+<li>Planteamos la FDP de la Binomial Negativa en <span
+class="math inline">x = 15</span>, exigiendo que en las primeras <span
+class="math inline">14</span> bombillas aparezcan exactamente <span
+class="math inline">2</span> defectuosas y <span
+class="math inline">12</span> funcionales, cerrando con la tercera
+defectuosa en la posición <span class="math inline">15</span>.</li>
+</ol>
+<p><span class="math display">p(15) = \binom{15 - 1}{3 - 1}(0.08)^3(1 -
+0.08)^{15 - 3} = \binom{14}{2}(0.08)^3(0.92)^{12}</span></p>
+<ol start="4" type="1">
+<li>Evaluamos el coeficiente binomial y las potencias respectivas para
+obtener la probabilidad exacta solicitada.</li>
+</ol>
+<p><span class="math display">\binom{14}{2} = \frac{14 \cdot 13}{2 \cdot
+1} = 91, \qquad (0.08)^3 = 0.000512, \qquad (0.92)^{12} \approx
+0.367666</span></p>
+<p><span class="math display">p(15) = 91 \cdot (0.000512) \cdot
+(0.367666) \approx 0.01713 \quad (1.71\%)</span></p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><p><strong>Meyer, Paul L.</strong> <em>Probabilidad y Aplicaciones
+Estadísticas</em> (Edición revisada). Addison-Wesley
+Iberoamericana.</p></li>
+<li><p><strong>Feller, William.</strong> <em>An Introduction to
+Probability Theory and Its Applications</em>, Vol. I (3.ª ed.). John
+Wiley &amp; Sons, Inc., Nueva York, 1968. Capítulos 1, 2 y 3.</p></li>
+<li><p><strong>Riordan, John.</strong> <em>An Introduction to
+Combinatorial Analysis</em>. Dover Publications, Mineola, Nueva York,
+2002.</p></li>
+<li><p><strong>Parzen, Emanuel.</strong> <em>Modern Probability Theory
+and Its Applications</em>. John Wiley &amp; Sons, Inc., Nueva York,
+1960.</p></li>
+<li><p><strong>Lipschutz, Seymour.</strong> <em>Probabilidad</em>.
+McGraw-Hill, México, 1970.</p></li>
+<li><p><strong>Universidad Central de Venezuela (UCV), Facultad de
+Ciencias, Escuela de Computación.</strong> <em>Probabilidad y
+Estadística</em>. Caracas, Venezuela, 2023.</p></li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

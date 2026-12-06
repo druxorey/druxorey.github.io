@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos Continuos I - Distribuciones Uniforme Continua y Triangular | Druxorey</title>
+  <meta name="description" content="La distribución Uniforme Continua y la distribución Triangular modelan magnitudes acotadas entre fronteras conocidas cuando se carece de registros históricos profundos o se cuenta con estimaciones heurísticas a tres puntos. Estas variables aleatorias continuas permiten cuantificar la esperanza matemática, la varianza y la probabilidad de eventos específicos mediante curvas de densidad y funciones acumuladas adaptadas a escenarios de ingeniería y simulación.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#distribución-uniforme-continua">1. Distribución Uniforme
+Continua</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#formulación-paramétrica-y-geometría-de-la-densidad">1.1.
+Formulación Paramétrica y Geometría de la Densidad</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-esperanza-matemática">1.2. Deducción de la
+Esperanza Matemática</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-varianza">1.3. Deducción de la Varianza</a></li>
+<li class="toc-item"><a class="toc-link" href="#distribución-triangular">2. Distribución Triangular</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#modelado-heurístico-a-tres-puntos">2.1. Modelado Heurístico a
+Tres Puntos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-fdp">2.2. Deducción de la FDP</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#deducción-de-la-fda">2.3. Deducción de la FDA</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#centroide-varianza-y-análisis-de-asimetría">2.4. Centroide,
+Varianza y Análisis de Asimetría</a></li>
+<li class="toc-item"><a class="toc-link" href="#síntesis-comparativa">3. Síntesis Comparativa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterios-de-selección-del-modelo">3.1. Criterios de Selección
+del Modelo</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#compromisos-en-modelos-de-simulación">3.2. Compromisos en
+Modelos de Simulación</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">4. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#control-de-tolerancia-en-corte-mecánico-de-placas">4.1. Control
+de Tolerancia en Corte Mecánico de Placas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#estimación-heurística-de-migración-de-bases-de-datos">4.2.
+Estimación Heurística de Migración de Bases de Datos</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Probabilidad y Estadistica</div>
+          <h1 class="article-title">Modelos Continuos I - Distribuciones Uniforme Continua y Triangular</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 5.1</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>La <strong>distribución Uniforme Continua</strong> y
+la <strong>distribución Triangular</strong> modelan magnitudes acotadas
+entre fronteras conocidas cuando se carece de registros históricos
+profundos o se cuenta con estimaciones heurísticas a tres puntos.
+Estas <strong>variables aleatorias continuas</strong> permiten
+cuantificar la esperanza matemática, la varianza y la probabilidad de
+eventos específicos mediante curvas de densidad y funciones acumuladas
+adaptadas a escenarios de ingeniería y simulación.</p>
+  </div>
+</div>
+<p>En numerosos casos, el resultado de una medición no puede tomar
+cualquier valor arbitrario sobre la recta real, sino que queda confinado
+dentro de dos fronteras conocidas: el tiempo que tarda un autobús urbano
+en pasar por una parada con frecuencia fija, el espesor de una lámina
+metálica tras pasar por una cortadora calibrada o la duración total de
+una reparación doméstica. Al tratarse de magnitudes continuas donde
+existen infinitos valores decimales posibles dentro del rango, asignar
+probabilidades mediante conteos aislados resulta inviable y exige
+construir curvas de densidad cuya área total sea igual a la unidad.</p>
+<p>El primer problema que surge al modelar una magnitud acotada entre un
+límite inferior <span class="math inline">a</span> y un límite superior
+<span class="math inline">b</span> consiste en decidir cómo repartir esa
+unidad de probabilidad a lo largo del intervalo cuando no se dispone de
+registros históricos previos ni de indicios físicos que favorezcan
+alguna zona en particular. Para evitar introducir sesgos arbitrarios sin
+sustento empírico, el punto de partida natural consiste en asignar
+exactamente el mismo peso probabilístico a cualquier subintervalo de
+igual longitud, dando origen a la distribución Uniforme Continua.</p>
+<h2  id="distribución-uniforme-continua">1. Distribución Uniforme
+Continua</h2>
+<p>Cuando una <a href="#1-variable-aleatoria">variable aleatoria
+continua</a> <span class="math inline">X</span> está restringida al
+intervalo cerrado <span class="math inline">[a, b]</span> y no existe
+ninguna razón física, geométrica o estadística para suponer que ciertos
+valores ocurren con mayor frecuencia que otros, se aplica la
+<strong>hipótesis de indiferencia analítica</strong> (conocida también
+como principio de razón insuficiente). Bajo este criterio, la
+probabilidad de que <span class="math inline">X</span> caiga dentro de
+un subintervalo cualquiera depende única y exclusivamente de la longitud
+de dicho subintervalo, funcionando como la extensión directa del <a
+href="#3-enfoques-metodologicos-de-asignacion-probabilistica">enfoque
+geométrico</a> y la contraparte continua de la <a
+href="#1-distribucion-uniforme-discreta">distribución Uniforme
+Discreta</a>.</p>
+<h3  id="formulación-paramétrica-y-geometría-de-la-densidad">1.1.
+Formulación Paramétrica y Geometría de la Densidad</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 1:</strong> Distribución Uniforme
+Continua</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una variable aleatoria
+continua. Se dice que <span class="math inline">X</span> sigue una
+<strong>distribución Uniforme Continua</strong> sobre el intervalo
+cerrado <span class="math inline">[a, b]</span>, denotada como <span
+class="math inline">X \sim U(a, b)</span> o <span class="math inline">X
+\sim \mathrm{Unif}(a; b)</span>, si su densidad de probabilidad
+permanece constante a lo largo de todo su recorrido.</p>
+<ul>
+<li><strong>Parámetros y recorrido:</strong> <span
+class="math inline">a, b \in \mathbb{R}</span> sujetos a <span
+class="math inline">a &lt; b</span>, con recorrido compacto:</li>
+</ul>
+<p><span class="math display">\mathbb{R}_X = [a, b]</span></p>
+<ul>
+<li><strong>Función de Densidad de Probabilidad (FDP):</strong></li>
+</ul>
+<p><span class="math display">f(x) = \begin{cases} \dfrac{1}{b - a}
+&amp; \text{si } a \le x \le b \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; a \\ \dfrac{x - a}{b - a} &amp; \text{si } a
+\le x \le b \\ 1 &amp; \text{si } x &gt; b \end{cases}</span></p>
+  </div>
+</div>
+<p>Esta distribución funciona exactamente como una regla rígida de
+longitud <span class="math inline">b - a</span> sobre la cual se esparce
+una capa perfectamente pareja de arena fina. Como la cantidad total de
+arena representa la certeza absoluta (<span
+class="math inline">1</span>) y su grosor es idéntico en cada milímetro
+desde <span class="math inline">a</span> hasta <span
+class="math inline">b</span>, la altura de la capa no puede variar de un
+punto a otro. Si el intervalo es muy estrecho, la capa de arena será
+alta; si el intervalo es muy amplio, la misma cantidad de arena deberá
+estirarse y su altura será baja.</p>
+<p>La justificación analítica de la <a
+href="#2-funcion-de-densidad-de-probabilidad">función de densidad de
+probabilidad</a> parte del axioma de normalización de los <a
+href="#2-la-funcion-probabilistica">axiomas de Kolmogórov</a>, el cual
+exige que el área total encerrada bajo <span
+class="math inline">f(x)</span> sea igual a <span
+class="math inline">1</span>. Como la región delimitada sobre <span
+class="math inline">[a, b]</span> es un rectángulo de base <span
+class="math inline">b - a</span> y altura constante <span
+class="math inline">h</span>, imponer que <span
+class="math inline">\text{Base} \times \text{Altura} = (b - a) \cdot h =
+1</span> fija de manera única la altura <span class="math inline">h =
+\frac{1}{b - a}</span>. Además, al tratarse de una variable continua, se
+cumple la <a
+href="#4-operatoria-de-intervalos-e-inversion-analitica">indiferencia de
+extremos en intervalos continuos</a>, por lo que incluir o excluir los
+bordes <span class="math inline">a</span> y <span
+class="math inline">b</span> no altera ninguna probabilidad.</p>
+<p>Para deducir la <a
+href="#3-funcion-de-distribucion-acumulada-fda">función de distribución
+acumulada</a> <span class="math inline">F(x) = \mathbb{P}(X \le
+x)</span> en el tramo activo <span class="math inline">a \le x \le
+b</span>, integramos la densidad constante desde el extremo inferior
+<span class="math inline">a</span> hasta un umbral arbitrario <span
+class="math inline">x</span>:</p>
+<p><span class="math display">F(x) = \int_{-\infty}^{x} f(t)\,dt =
+\int_{a}^{x} \frac{1}{b - a}\,dt = \frac{1}{b - a} \int_{a}^{x} 1\,dt =
+\frac{1}{b - a}\big[t\big]_{a}^{x} = \frac{x - a}{b - a}</span></p>
+<p>Geométricamente, <span class="math inline">F(x)</span> describe una
+recta diagonal con pendiente constante <span
+class="math inline">\frac{1}{b - a}</span> que parte de <span
+class="math inline">(a, 0)</span> y alcanza <span
+class="math inline">(b, 1)</span>, indicando que la probabilidad se
+acumula a ritmo uniforme conforme se avanza a través del soporte.</p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 5-1 Modelos Continuos I - Distribuciones Uniforme Continua y Triangular - Distribución Uniforme Contínua.webp" alt="Distribuciones Uniforme Continua y Triangular - Distribución Uniforme Contínua" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Continua y Triangular - Distribución Uniforme
+Contínua
+</figcaption>
+</figure>
+<h3  id="deducción-de-la-esperanza-matemática">1.2. Deducción de la
+Esperanza Matemática</h3>
+<p>Para determinar el punto de equilibrio de una variable <span
+class="math inline">X \sim U(a, b)</span>, partimos de la definición
+formal de <a href="#1-esperanza-matematica">esperanza matemática</a>
+continua evaluada sobre el intervalo <span class="math inline">[a,
+b]</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \int_{-\infty}^{+\infty} x
+\cdot f(x)\,dx = \int_{a}^{b} x \left(\frac{1}{b - a}\right)
+dx</span></p>
+<p>Extraemos el factor constante <span class="math inline">\frac{1}{b -
+a}</span> fuera de la integral por linealidad e integramos la potencia
+lineal <span class="math inline">x</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \frac{1}{b - a}
+\int_{a}^{b} x\,dx = \frac{1}{b - a}\left[\frac{x^2}{2}\right]_{a}^{b} =
+\frac{b^2 - a^2}{2(b - a)}</span></p>
+<p>Factorizamos el numerador aplicando el producto notable de diferencia
+de cuadrados, <span class="math inline">b^2 - a^2 = (b - a)(a +
+b)</span>, y simplificamos el factor común <span class="math inline">(b
+- a) \neq 0</span>:</p>
+<p><span class="math display">\mathbb{E}[X] = \frac{(b - a)(a + b)}{2(b
+- a)} = \frac{a + b}{2}</span></p>
+<p>En consecuencia, el centro de masa de una distribución uniforme
+continua recae exactamente en el punto medio aritmético del intervalo
+<span class="math inline">[a, b]</span>, reflejando su perfecta simetría
+geométrica.</p>
+<h3  id="deducción-de-la-varianza">1.3. Deducción de la Varianza</h3>
+<p>Para cuantificar la dispersión cuadrática alrededor de la media <span
+class="math inline">\mu = \frac{a + b}{2}</span>, aplicamos el <a
+href="#3-medidas-de-dispersion-y-escalamiento">teorema de König</a>, que
+relaciona la varianza con los dos primeros momentos ordinarios:</p>
+<p><span class="math display">\mathrm{Var}(X) = \mathbb{E}[X^2] -
+\big(\mathbb{E}[X]\big)^2</span></p>
+<p>Calculamos en primer lugar el segundo momento ordinario <span
+class="math inline">\mathbb{E}[X^2]</span> integrando <span
+class="math inline">x^2 f(x)</span> a lo largo del soporte <span
+class="math inline">[a, b]</span>:</p>
+<p><span class="math display">\mathbb{E}[X^2] = \int_{a}^{b} x^2
+\left(\frac{1}{b - a}\right) dx = \frac{1}{b -
+a}\left[\frac{x^3}{3}\right]_{a}^{b} = \frac{b^3 - a^3}{3(b -
+a)}</span></p>
+<p>Aplicamos la identidad algebraica de factorización para la diferencia
+de cubos, <span class="math inline">b^3 - a^3 = (b - a)(a^2 + ab +
+b^2)</span>, y cancelamos el término <span class="math inline">(b -
+a)</span>:</p>
+<p><span class="math display">\mathbb{E}[X^2] = \frac{(b - a)(a^2 + ab +
+b^2)}{3(b - a)} = \frac{a^2 + ab + b^2}{3}</span></p>
+<p>Sustituimos el segundo momento ordinario y el cuadrado de la
+esperanza matemática en la expresión del teorema de König:</p>
+<p><span class="math display">\mathrm{Var}(X) = \frac{a^2 + ab + b^2}{3}
+- \left(\frac{a + b}{2}\right)^2 = \frac{a^2 + ab + b^2}{3} - \frac{a^2
++ 2ab + b^2}{4}</span></p>
+<p>Homogeneizamos las fracciones bajo el mínimo común múltiplo <span
+class="math inline">12</span> y desarrollamos los productos en el
+numerador:</p>
+<p><span class="math display">\mathrm{Var}(X) = \frac{4(a^2 + ab + b^2)
+- 3(a^2 + 2ab + b^2)}{12} = \frac{4a^2 + 4ab + 4b^2 - 3a^2 - 6ab -
+3b^2}{12}</span></p>
+<p>Agrupamos los términos semejantes y reconocemos el trinomio cuadrado
+perfecto <span class="math inline">(b - a)^2</span>:</p>
+<p><span class="math display">\mathrm{Var}(X) = \frac{a^2 - 2ab +
+b^2}{12} = \frac{(b - a)^2}{12}</span></p>
+<p>Este resultado demuestra que la varianza de una variable uniforme
+continua es invariante ante desplazamientos sobre la recta real y
+depende exclusivamente del cuadrado de la longitud del intervalo <span
+class="math inline">(b - a)^2</span>.</p>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Tiempo de Espera en una Parada
+de Autobús Urbano</span>
+  </div>
+  <div class="callout-content">
+<p>Un autobús urbano pasa por una estación con una frecuencia exacta de
+<span class="math inline">12\text{ minutos}</span>. Un pasajero llega a
+la parada en un instante cualquiera sin conocer el horario de salida de
+las unidades, por lo que su tiempo de espera <span
+class="math inline">X</span> (en minutos) sigue una distribución
+uniforme continua en el intervalo <span class="math inline">[0,
+12]</span>. Calcule el tiempo promedio de espera, su desviación estándar
+y la probabilidad de que el pasajero deba esperar más de <span
+class="math inline">9\text{ minutos}</span>.</p>
+  </div>
+</div>
+<p>En este ejercicio cotidiano la llegada aleatoria del pasajero dentro
+de un ciclo regular de <span class="math inline">12\text{
+minutos}</span> hace que cualquier instante de espera sea igualmente
+factible. Lo que se busca es identificar los parámetros extremos del
+intervalo continuo, calcular las medidas de localización y dispersión
+características del modelo uniforme, y evaluar la probabilidad de
+superar un umbral de espera empleando la función de distribución
+acumulada y la regla del complemento.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«tiempo de espera del pasajero en minutos», establecemos el modelo <span
+class="math inline">X \sim U(0, 12)</span> con parámetros <span
+class="math inline">a = 0</span> y <span class="math inline">b =
+12</span>, y calculamos el tiempo esperado de espera.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{a + b}{2} = \frac{0
++ 12}{2} = 6\text{ min}</span></p>
+<ol start="2" type="1">
+<li>Calculamos la varianza <span
+class="math inline">\mathrm{Var}(X)</span> a partir de la amplitud del
+intervalo y extraemos su raíz cuadrada no negativa para obtener la
+desviación estándar <span class="math inline">\sigma</span> en minutos
+lineales.</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) = \frac{(b - a)^2}{12} =
+\frac{(12 - 0)^2}{12} = \frac{144}{12} = 12\text{ min}^2 \implies \sigma
+= \sqrt{12} = 2\sqrt{3} \approx 3.4641\text{ min}</span></p>
+<ol start="3" type="1">
+<li>Planteamos el evento de esperar más de <span
+class="math inline">9\text{ minutos}</span> (<span
+class="math inline">\{X &gt; 9\}</span>) mediante la <a
+href="#2-la-funcion-probabilistica">regla del complemento</a> y
+evaluamos la FDA en <span class="math inline">x = 9</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 9) = 1 - \mathbb{P}(X
+\le 9) = 1 - F(9) = 1 - \frac{9 - 0}{12 - 0} = 1 - \frac{3}{4} =
+\frac{1}{4} = 0.25 \quad (25\%)</span></p>
+<h2  id="distribución-triangular">2. Distribución Triangular</h2>
+<p>Aunque la distribución Uniforme Continua resulta adecuada ante una
+ausencia total de información interna, en la práctica cotidiana y en la
+planificación de proyectos rara vez se opera bajo ignorancia absoluta.
+Con frecuencia se conocen los límites extremos de una magnitud (un
+escenario mínimo optimista y un escenario máximo pesimista), pero la
+experiencia permite identificar además un valor típico o <strong>más
+probable</strong> alrededor del cual tiende a concentrarse el
+fenómeno.</p>
+<p>Utilizar un modelo uniforme en estas circunstancias desperdicia el
+conocimiento acumulado y asigna la misma densidad a los extremos
+improbables que al centro habitual del proceso. Por otro lado, ajustar
+distribuciones suaves complejas requiere grandes volúmenes de datos
+históricos que suelen ser inexistentes cuando se evalúa una tarea nueva
+o un juicio experto. La solución directa a este problema es la
+<strong>distribución Triangular</strong>, construida mediante una
+estimación heurística a tres puntos.</p>
+<h3  id="modelado-heurístico-a-tres-puntos">2.1. Modelado Heurístico a
+Tres Puntos</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición Formal 2:</strong> Distribución
+Triangular</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">X</span> una variable aleatoria
+continua. Se dice que <span class="math inline">X</span> sigue una
+<strong>distribución Triangular</strong> con parámetros <span
+class="math inline">a</span>, <span class="math inline">b</span> y <span
+class="math inline">c</span>, denotada como <span class="math inline">X
+\sim \mathrm{Triangular}(a, b, c)</span>, si su función de densidad
+adopta la forma de un triángulo sustentado sobre el intervalo cerrado
+<span class="math inline">[a, b]</span> con vértice superior en el punto
+modal <span class="math inline">c</span>. * <strong>Parámetros y
+recorrido:</strong> Tres escalares reales <span class="math inline">a,
+b, c \in \mathbb{R}</span> tales que <span class="math inline">a &lt;
+b</span> y <span class="math inline">a \le c \le b</span>, donde <span
+class="math inline">a</span> es el límite inferior (estimación
+optimista), <span class="math inline">b</span> es el límite superior
+(estimación pesimista) y <span class="math inline">c</span> es la <a
+href="#4-medidas-de-tendencia-central-y-asimetria">moda</a> (estimación
+más probable). El recorrido es:</p>
+<p><span class="math display">\mathbb{R}_X = [a, b]</span></p>
+<ul>
+<li><strong>Función de Densidad de Probabilidad (FDP):</strong> Para
+<span class="math inline">a &lt; c &lt; b</span>,</li>
+</ul>
+<p><span class="math display">f(x) = \begin{cases} \dfrac{2(x - a)}{(b -
+a)(c - a)} &amp; \text{si } a \le x \le c \\ \dfrac{2(b - x)}{(b - a)(b
+- c)} &amp; \text{si } c &lt; x \le b \\ 0 &amp; \text{en otro caso}
+\end{cases}</span></p>
+<ul>
+<li><strong>Función de Distribución Acumulada (FDA):</strong></li>
+</ul>
+<p><span class="math display">F(x) = \mathbb{P}(X \le x) = \begin{cases}
+0 &amp; \text{si } x &lt; a \\ \dfrac{(x - a)^2}{(b - a)(c - a)} &amp;
+\text{si } a \le x \le c \\ 1 - \dfrac{(b - x)^2}{(b - a)(b - c)} &amp;
+\text{si } c &lt; x \le b \\ 1 &amp; \text{si } x &gt; b
+\end{cases}</span></p>
+  </div>
+</div>
+<p>Imaginemos un reloj de arena cuya boquilla superior permanece fija
+sobre una marca <span class="math inline">c</span> situada entre dos
+paredes verticales en <span class="math inline">a</span> y <span
+class="math inline">b</span>. Al caer los granos de arena sobre la base
+horizontal, se acumula un montículo triangular cuya cúspide apunta
+directamente hacia <span class="math inline">c</span>: cuanto más cerca
+nos encontramos de <span class="math inline">c</span>, mayor es la
+concentración de arena; conforme avanzamos hacia los bordes <span
+class="math inline">a</span> y <span class="math inline">b</span>, la
+altura del montículo desciende en línea recta hasta anularse por
+completo en los extremos. Si la boquilla está centrada entre las
+paredes, el montículo es simétrico; si está desplazada hacia un lado,
+una ladera resulta más empinada y la otra más extendida.</p>
+<h3  id="deducción-de-la-fdp">2.2. Deducción de la FDP</h3>
+<p>La expresión analítica de <span class="math inline">f(x)</span> se
+obtiene imponiendo el axioma de área unitaria sobre la geometría del
+triángulo formado en el plano cartesiano. La figura posee una base
+horizontal de longitud <span class="math inline">b - a</span> y una
+altura máxima desconocida <span class="math inline">h</span> situada
+exactamente sobre la abscisa modal <span class="math inline">c</span>.
+Igualando el área del triángulo a la unidad:</p>
+<p><span class="math display">\text{Área} = \frac{\text{Base} \cdot
+\text{Altura}}{2} = \frac{(b - a) \cdot h}{2} = 1 \implies h =
+\frac{2}{b - a}</span></p>
+<p>Conocidas las coordenadas de los tres vértices del triángulo —el
+extremo izquierdo <span class="math inline">(a, 0)</span>, el pico modal
+<span class="math inline">\left(c, \frac{2}{b - a}\right)</span> y el
+extremo derecho <span class="math inline">(b, 0)</span>—, deducimos las
+ecuaciones de las dos rectas que delimitan la densidad:</p>
+<p><strong>Tramo ascendente (<span class="math inline">a \le x \le
+c</span>):</strong> Conecta el vértice <span class="math inline">(a,
+0)</span> con la cúspide <span class="math inline">\left(c, \frac{2}{b -
+a}\right)</span>. Su pendiente <span class="math inline">m_1</span>
+es:</p>
+<p><span class="math display">m_1 = \frac{\dfrac{2}{b - a} - 0}{c - a} =
+\frac{2}{(b - a)(c - a)}</span></p>
+<p>Aplicando la ecuación punto-pendiente <span class="math inline">y -
+y_0 = m_1(x - x_0)</span> anclada en <span class="math inline">(a,
+0)</span>, resulta:</p>
+<p><span class="math display">f(x) = \frac{2(x - a)}{(b - a)(c -
+a)}</span></p>
+<p><strong>Tramo descendente (<span class="math inline">c &lt; x \le
+b</span>):</strong> Conecta la cúspide <span
+class="math inline">\left(c, \frac{2}{b - a}\right)</span> con el
+vértice <span class="math inline">(b, 0)</span>. Su pendiente <span
+class="math inline">m_2</span> es:</p>
+<p><span class="math display">m_2 = \frac{0 - \dfrac{2}{b - a}}{b - c} =
+-\frac{2}{(b - a)(b - c)}</span></p>
+<p>Aplicando la ecuación punto-pendiente anclada en <span
+class="math inline">(b, 0)</span>, obtenemos:</p>
+<p><span class="math display">f(x) = -\frac{2(x - b)}{(b - a)(b - c)} =
+\frac{2(b - x)}{(b - a)(b - c)}</span></p>
+<p>(En los casos límite degenerados en que la moda coincide con uno de
+los extremos, <span class="math inline">c = a</span> o <span
+class="math inline">c = b</span>, el triángulo se convierte en un
+triángulo rectángulo y únicamente sobrevive el tramo descendente o el
+ascendente, respectivamente).</p>
+<h3  id="deducción-de-la-fda">2.3. Deducción de la FDA</h3>
+<p>Dado que la función de densidad está compuesta por dos segmentos
+lineales, su integral definida produce dos arcos parabólicos empalmados
+en <span class="math inline">x = c</span>.</p>
+<p><strong>Primer tramo (<span class="math inline">a \le x \le
+c</span>):</strong> Integramos la recta ascendente desde el extremo
+inferior <span class="math inline">a</span> hasta el punto de corte
+<span class="math inline">x</span>:</p>
+<p><span class="math display">F(x) = \int_{a}^{x} \frac{2(t - a)}{(b -
+a)(c - a)}\,dt = \frac{2}{(b - a)(c - a)}\left[\frac{(t -
+a)^2}{2}\right]_{a}^{x} = \frac{(x - a)^2}{(b - a)(c - a)}</span></p>
+<p>Al evaluar la segunda derivada de este primer tramo obtenemos <span
+class="math inline">F&#39;&#39;(x) = \frac{2}{(b - a)(c - a)} &gt;
+0</span>, lo que demuestra que antes de alcanzar la moda la curva
+acumulada es <strong>cóncava hacia arriba</strong> (el ritmo de
+acumulación de probabilidad se acelera cuadráticamente).</p>
+<p><strong>Segundo tramo (<span class="math inline">c &lt; x \le
+b</span>):</strong> Para evitar integrar desde <span
+class="math inline">a</span> pasando por el vértice <span
+class="math inline">c</span>, calculamos directamente el área de la cola
+derecha <span class="math inline">\mathbb{P}(X &gt; x) = 1 - F(x)</span>
+integrando el tramo descendente desde <span class="math inline">x</span>
+hasta <span class="math inline">b</span>:</p>
+<p><span class="math display">1 - F(x) = \int_{x}^{b} \frac{2(b - t)}{(b
+- a)(b - c)}\,dt = \frac{2}{(b - a)(b - c)}\left[-\frac{(b -
+t)^2}{2}\right]_{x}^{b} = \frac{(b - x)^2}{(b - a)(b - c)}</span></p>
+<p>Despejando <span class="math inline">F(x)</span> de la igualdad
+anterior se obtiene:</p>
+<p><span class="math display">F(x) = 1 - \frac{(b - x)^2}{(b - a)(b -
+c)}</span></p>
+<p>En este segundo tramo, la segunda derivada es <span
+class="math inline">F&#39;&#39;(x) = -\frac{2}{(b - a)(b - c)} &lt;
+0</span>, confirmando que después de superar la moda la función
+acumulada pasa a ser <strong>cóncava hacia abajo</strong> (convexa
+respecto al eje superior, desacelerando progresivamente su crecimiento
+hasta volverse tangente a la recta <span class="math inline">y =
+1</span> en <span class="math inline">x = b</span>).</p>
+<p>Al evaluar ambos tramos en el punto de transición <span
+class="math inline">x = c</span>, comprobamos que la FDA empalma de
+manera continua sin saltos:</p>
+<p><span class="math display">F(c^-) = \frac{(c - a)^2}{(b - a)(c - a)}
+= \frac{c - a}{b - a}, \qquad F(c^+) = 1 - \frac{(b - c)^2}{(b - a)(b -
+c)} = 1 - \frac{b - c}{b - a} = \frac{c - a}{b - a}</span></p>
+<figure class="article-figure">
+<img src="/images/notes/PROBA 5-1 Modelos Continuos I - Distribuciones Uniforme Continua y Triangular - Distribución Triangular.webp" alt="Distribuciones Uniforme Continua y Triangular - Distribución Triangular" loading="lazy" class="article-img">
+<figcaption class="article-figcaption">
+Distribuciones Uniforme Continua y Triangular - Distribución Triangular
+</figcaption>
+</figure>
+<h3  id="centroide-varianza-y-análisis-de-asimetría">2.4. Centroide,
+Varianza y Análisis de Asimetría</h3>
+<p>Para calcular la esperanza matemática de <span class="math inline">X
+\sim \mathrm{Triangular}(a, b, c)</span>, particionamos la integral
+<span class="math inline">\int_{a}^{b} x\,f(x)\,dx</span> en los dos
+tramos de la densidad:</p>
+<p><span class="math display">\mathbb{E}[X] = \int_{a}^{c} x \cdot
+\frac{2(x - a)}{(b - a)(c - a)}\,dx + \int_{c}^{b} x \cdot \frac{2(b -
+x)}{(b - a)(b - c)}\,dx</span></p>
+<p>Aplicamos los cambios de variable <span class="math inline">u = x -
+a</span> (<span class="math inline">x = u + a</span>) en la primera
+integral y <span class="math inline">v = b - x</span> (<span
+class="math inline">x = b - v</span>) en la segunda integral para
+simplificar los límites de evaluación:</p>
+<p><span class="math display">I_1 = \frac{2}{(b - a)(c - a)} \int_{0}^{c
+- a} (u^2 + au)\,du = \frac{2}{(b - a)(c - a)}\left[\frac{u^3}{3} +
+\frac{a u^2}{2}\right]_{0}^{c - a} = \frac{(c - a)(a + 2c)}{3(b -
+a)}</span></p>
+<p><span class="math display">I_2 = \frac{2}{(b - a)(b - c)} \int_{0}^{b
+- c} (bv - v^2)\,dv = \frac{2}{(b - a)(b - c)}\left[\frac{b v^2}{2} -
+\frac{v^3}{3}\right]_{0}^{b - c} = \frac{(b - c)(b + 2c)}{3(b -
+a)}</span></p>
+<p>Sumando ambas contribuciones, expandiendo los productos y
+factorizando el numerador mediante diferencia de cuadrados:</p>
+<p><span class="math display">\mathbb{E}[X] = I_1 + I_2 = \frac{(ac +
+2c^2 - a^2 - 2ac) + (b^2 + bc - 2c^2)}{3(b - a)} = \frac{(b^2 - a^2) +
+c(b - a)}{3(b - a)} = \frac{(b - a)(a + b + c)}{3(b - a)}</span></p>
+<p>Tras cancelar el factor común <span class="math inline">(b -
+a)</span>, se obtiene la fórmula del <strong>centroide simple</strong>
+de un triángulo:</p>
+<p><span class="math display">\mathbb{E}[X] = \mu = \frac{a + b +
+c}{3}</span></p>
+<p>De manera análoga, evaluando el segundo momento ordinario <span
+class="math inline">\mathbb{E}[X^2]</span> sobre ambos tramos y restando
+<span class="math inline">\mu^2</span> mediante el teorema de König, se
+deduce la varianza poblacional del modelo triangular:</p>
+<p><span class="math display">\mathrm{Var}(X) = \sigma^2 = \frac{a^2 +
+b^2 + c^2 - ab - ac - bc}{18}</span></p>
+<p>La comparación entre la media <span class="math inline">\mu = \frac{a
++ b + c}{3}</span> y la moda <span class="math inline">c</span>
+caracteriza de forma inmediata la <a
+href="#4-medidas-de-tendencia-central-y-asimetria">asimetría</a> de la
+distribución:</p>
+<ul>
+<li><strong>Simetría perfecta (<span class="math inline">\mu =
+c</span>):</strong> Ocurre cuando la moda coincide exactamente con el
+punto medio del intervalo, <span class="math inline">c = \frac{a +
+b}{2}</span>. El triángulo es isósceles y la media, la mediana y la moda
+coinciden en el mismo punto.</li>
+<li><strong>Asimetría positiva o sesgo a la derecha (<span
+class="math inline">\mu &gt; c</span>):</strong> Ocurre cuando la moda
+está desplazada hacia el extremo optimista (<span class="math inline">c
+&lt; \frac{a + b}{2}</span>). La cola derecha hacia <span
+class="math inline">b</span> es más larga y arrastra el centro de masa
+por encima del valor más probable (<span class="math inline">\mu - c =
+\frac{a + b - 2c}{3} &gt; 0</span>).</li>
+<li><strong>Asimetría negativa o sesgo a la izquierda (<span
+class="math inline">\mu &lt; c</span>):</strong> Ocurre cuando la moda
+está desplazada hacia el extremo pesimista (<span class="math inline">c
+&gt; \frac{a + b}{2}</span>). La cola izquierda hacia <span
+class="math inline">a</span> desplaza el promedio por debajo de la moda
+(<span class="math inline">\mu - c = \frac{a + b - 2c}{3} &lt;
+0</span>).</li>
+</ul>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text"><strong>Génesis Aditiva de la Distribución Triangular
+Simétrica</strong></span>
+  </div>
+  <div class="callout-content">
+<p>Si se suman dos variables aleatorias independientes e idénticamente
+distribuidas según una uniforme estándar, <span class="math inline">S =
+U_1 + U_2</span> con <span class="math inline">U_1, U_2 \sim U(0,
+1)</span>, la variable resultante <span class="math inline">S</span> no
+es uniforme, sino que sigue exactamente una distribución <span
+class="math inline">\mathrm{Triangular}(a = 0, b = 2, c = 1)</span>.
+Esto se debe a que existe una única forma de obtener los extremos <span
+class="math inline">S = 0</span> o <span class="math inline">S =
+2</span>, mientras que los valores intermedios cercanos a <span
+class="math inline">S = 1</span> pueden formarse mediante infinitas
+combinaciones complementarias de ambos sumandos, concentrando allí la
+máxima densidad de probabilidad.</p>
+  </div>
+</div>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Estimación de Tiempo de
+Traslado por Carretera</span>
+  </div>
+  <div class="callout-content">
+<p>Un conductor que viaja diariamente entre dos ciudades estima, con
+base en su experiencia, que el trayecto toma un mínimo absoluto de <span
+class="math inline">a = 40\text{ minutos}</span> cuando la autopista
+está completamente despejada, un máximo pesimista de <span
+class="math inline">b = 100\text{ minutos}</span> cuando ocurren
+congestiones severas, y que lo más probable es tardar <span
+class="math inline">c = 55\text{ minutos}</span>. Modelando el tiempo de
+viaje mediante una distribución triangular, calcule el tiempo promedio
+esperado de traslado, la probabilidad de llegar en menos de <span
+class="math inline">50\text{ minutos}</span> y la probabilidad de que el
+viaje supere los <span class="math inline">70\text{ minutos}</span>.</p>
+  </div>
+</div>
+<p>En este ejercicio cotidiano disponemos de tres anclas heurísticas
+sobre una magnitud continua: un límite mínimo, un límite máximo y una
+moda claramente desplazada hacia el escenario favorable. La finalidad es
+aplicar la distribución Triangular para determinar el tiempo promedio
+esperado verificando el efecto de la asimetría positiva, y evaluar dos
+probabilidades de intervalo ubicadas a distintos lados de la moda
+empleando los dos tramos parabólicos de la función de distribución
+acumulada.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«tiempo de traslado en minutos», establecemos el modelo <span
+class="math inline">X \sim \mathrm{Triangular}(a = 40, b = 100, c =
+55)</span> sobre <span class="math inline">\mathbb{R}_X = [40,
+100]</span>, y calculamos su esperanza matemática mediante la fórmula
+del centroide.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \mu = \frac{40 + 100 +
+55}{3} = \frac{195}{3} = 65\text{ min}</span></p>
+<ol start="2" type="1">
+<li>Observamos que, debido a la extensa cola hacia el escenario
+pesimista de <span class="math inline">100\text{ minutos}</span>, el
+promedio esperado (<span class="math inline">\mu = 65\text{ min}</span>)
+supera en <span class="math inline">10\text{ minutos}</span> al tiempo
+más probable (<span class="math inline">c = 55\text{ min}</span>). Para
+hallar la probabilidad de llegar en menos de <span
+class="math inline">50\text{ minutos}</span>, ubicamos <span
+class="math inline">x = 50</span> en el primer tramo (<span
+class="math inline">40 \le 50 \le 55</span>) y evaluamos la expresión
+cuadrática ascendente de la FDA.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &lt; 50) = F(50) = \frac{(50
+- 40)^2}{(100 - 40)(55 - 40)} = \frac{10^2}{60 \cdot 15} =
+\frac{100}{900} = \frac{1}{9} \approx 0.1111 \quad (11.11\%)</span></p>
+<ol start="3" type="1">
+<li>Para calcular la probabilidad de que el trayecto dure más de <span
+class="math inline">70\text{ minutos}</span>, ubicamos <span
+class="math inline">x = 70</span> en el segundo tramo (<span
+class="math inline">55 &lt; 70 \le 100</span>) y evaluamos directamente
+el complemento de la FDA sobre la cola derecha.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &gt; 70) = 1 - F(70) =
+\frac{(100 - 70)^2}{(100 - 40)(100 - 55)} = \frac{30^2}{60 \cdot 45} =
+\frac{900}{2700} = \frac{1}{3} \approx 0.3333 \quad (33.33\%)</span></p>
+<h2  id="síntesis-comparativa">3. Síntesis Comparativa</h2>
+<p>Las distribuciones Uniforme Continua y Triangular comparten un
+soporte real acotado <span class="math inline">[a, b]</span> y una
+geometría poligonal elemental, lo que les confiere propiedades
+analíticas muy limpias bajo transformaciones lineales y cálculos de
+percentiles:</p>
+<ul>
+<li><p><strong>Invarianza ante transformaciones lineales
+afines:</strong> Ambas familias son cerradas frente a cambios de escala
+y traslación. Si <span class="math inline">X \sim U(a, b)</span> y <span
+class="math inline">\alpha &gt; 0</span>, entonces <span
+class="math inline">Y = \alpha X + \beta \sim U(\alpha a + \beta, \alpha
+b + \beta)</span>; de forma análoga, si <span class="math inline">X \sim
+\mathrm{Triangular}(a, b, c)</span> y <span class="math inline">\alpha
+&gt; 0</span>, entonces <span class="math inline">Y = \alpha X + \beta
+\sim \mathrm{Triangular}(\alpha a + \beta, \alpha b + \beta, \alpha c +
+\beta)</span> (si <span class="math inline">\alpha &lt; 0</span>, los
+límites inferior y superior invierten su orden). En particular, toda
+variable uniforme o triangular puede proyectarse al intervalo estándar
+<span class="math inline">[0, 1]</span> mediante la transformación <span
+class="math inline">Z = \frac{X - a}{b - a}</span>.</p></li>
+<li><p><strong>Cálculo cerrado de la mediana en la distribución
+Triangular:</strong> Mientras que en la Uniforme Continua la mediana
+coincide siempre con el punto medio <span class="math inline">\frac{a +
+b}{2}</span>, en una distribución Triangular asimétrica la mediana <span
+class="math inline">m</span> depende de si la moda <span
+class="math inline">c</span> se ubica a la derecha o a la izquierda del
+centro del intervalo (ya que <span class="math inline">F(c) = \frac{c -
+a}{b - a}</span>):</p></li>
+</ul>
+<p><span class="math display">m = \begin{cases} a + \sqrt{\dfrac{(b -
+a)(c - a)}{2}} &amp; \text{si } c \ge \dfrac{a + b}{2} \\[10pt] b -
+\sqrt{\dfrac{(b - a)(b - c)}{2}} &amp; \text{si } c &lt; \dfrac{a +
+b}{2} \end{cases}</span></p>
+<ul>
+<li><strong>Relación límite de casos degenerados:</strong> Cuando en una
+distribución Triangular la moda coincide con uno de los extremos (<span
+class="math inline">c = a</span> o <span class="math inline">c =
+b</span>), el triángulo se convierte en un triángulo rectángulo y su
+varianza se simplifica exactamente a <span
+class="math inline">\mathrm{Var}(X) = \frac{(b - a)^2}{18}</span>.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 31%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Característica</strong></th>
+<th><strong>Uniforme Continua</strong></th>
+<th><strong>Triangular</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Notación</strong></td>
+<td><span class="math inline">X \sim U(a, b)</span> o <span
+class="math inline">X \sim \mathrm{Unif}(a; b)</span></td>
+<td><span class="math inline">X \sim \mathrm{Triangular}(a, b,
+c)</span></td>
+</tr>
+<tr>
+<td><strong>Parámetros</strong></td>
+<td><span class="math inline">a, b \in \mathbb{R}</span> con <span
+class="math inline">a &lt; b</span></td>
+<td><span class="math inline">a, b, c \in \mathbb{R}</span> con <span
+class="math inline">a &lt; b</span> y <span class="math inline">a \le c
+\le b</span></td>
+</tr>
+<tr>
+<td><strong>Soporte (<span
+class="math inline">\mathbb{R}_X</span>)</strong></td>
+<td><span class="math inline">[a, b]</span></td>
+<td><span class="math inline">[a, b]</span></td>
+</tr>
+<tr>
+<td><strong>FDP</strong></td>
+<td><span class="math inline">f(x) = \dfrac{1}{b - a}</span> para <span
+class="math inline">a \le x \le b</span></td>
+<td><span class="math inline">f(x) = \begin{cases} \dfrac{2(x - a)}{(b -
+a)(c - a)} &amp; a \le x \le c \\ \dfrac{2(b - x)}{(b - a)(b - c)} &amp;
+c &lt; x \le b \end{cases}</span></td>
+</tr>
+<tr>
+<td><strong>FDA</strong></td>
+<td><span class="math inline">F(x) = \dfrac{x - a}{b - a}</span> para
+<span class="math inline">a \le x \le b</span></td>
+<td><span class="math inline">F(x) = \begin{cases} \dfrac{(x - a)^2}{(b
+- a)(c - a)} &amp; a \le x \le c \\ 1 - \dfrac{(b - x)^2}{(b - a)(b -
+c)} &amp; c &lt; x \le b \end{cases}</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathbb{E}[X]</span></td>
+<td><span class="math inline">\dfrac{a + b}{2}</span></td>
+<td><span class="math inline">\dfrac{a + b + c}{3}</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\mathrm{Var}(X)</span></td>
+<td><span class="math inline">\dfrac{(b - a)^2}{12}</span></td>
+<td><span class="math inline">\dfrac{a^2 + b^2 + c^2 - ab - ac -
+bc}{18}</span></td>
+</tr>
+<tr>
+<td><strong>Tendencia Central y Asimetría</strong></td>
+<td>Simétrica perfecta (<span class="math inline">\mu = m = \frac{a +
+b}{2}</span>); sin moda única</td>
+<td>Moda única en <span class="math inline">c</span>; simétrica si <span
+class="math inline">c = \frac{a + b}{2}</span>, sesgada a la derecha si
+<span class="math inline">c &lt; \frac{a + b}{2}</span> y a la izquierda
+si <span class="math inline">c &gt; \frac{a + b}{2}</span></td>
+</tr>
+<tr>
+<td><strong>Propiedad Distintiva</strong></td>
+<td>Densidad constante; la probabilidad de un subintervalo depende solo
+de su longitud</td>
+<td>Modelado heurístico a tres puntos; la suma de dos <span
+class="math inline">U(0, 1)</span> i.i.d. genera <span
+class="math inline">\mathrm{Triangular}(0, 2, 1)</span></td>
+</tr>
+</tbody>
+</table>
+<h3  id="criterios-de-selección-del-modelo">3.1. Criterios de Selección
+del Modelo</h3>
+<p>Ambas distribuciones se aplican exclusivamente a magnitudes continuas
+restringidas entre dos fronteras finitas conocidas, diferenciándose por
+el nivel de información disponible dentro del intervalo:</p>
+<ul>
+<li><p><strong>Distribución Uniforme Continua:</strong> Se selecciona
+cuando una magnitud continua está acotada entre un valor mínimo <span
+class="math inline">a</span> y un máximo <span
+class="math inline">b</span>, y el problema establece o implica que
+todos los subintervalos de igual longitud tienen exactamente la misma
+probabilidad, sin mencionar ningún valor central más frecuente. Se
+detecta mediante expresiones como «se elige un número real al azar en
+<span class="math inline">[a, b]</span>», «el tiempo de llegada se
+distribuye uniformemente entre <span class="math inline">a</span> y
+<span class="math inline">b</span> minutos» o «el error de redondeo
+oscila homogéneamente entre <span class="math inline">-0.5</span> y
+<span class="math inline">0.5</span>».</p></li>
+<li><p><strong>Distribución Triangular:</strong> Se selecciona cuando el
+enunciado proporciona tres anclas numéricas sobre una magnitud continua:
+un límite inferior optimista (<span class="math inline">a</span>), un
+límite superior pesimista (<span class="math inline">b</span>) y un
+valor más probable o moda (<span class="math inline">c</span>). Es el
+modelo estándar cuando se describen estimaciones expertas o tiempos de
+ejecución de tareas con frases como «tarda como mínimo <span
+class="math inline">a</span>, como máximo <span
+class="math inline">b</span>, pero lo más frecuente es que tome <span
+class="math inline">c</span>».</p></li>
+<li><p><strong>Indiferencia de desigualdades estrictas:</strong> Al
+tratarse de variables continuas en ambos casos, expresiones como <span
+class="math inline">\mathbb{P}(X &lt; x_0)</span> y <span
+class="math inline">\mathbb{P}(X \le x_0)</span> son numéricamente
+idénticas y se evalúan directamente con <span
+class="math inline">F(x_0)</span>.</p></li>
+</ul>
+<h3  id="compromisos-en-modelos-de-simulación">3.2. Compromisos en
+Modelos de Simulación</h3>
+<p>Al construir modelos de simulación estocástica (como simulaciones de
+Monte Carlo para estimación de costos, tiempos de entrega o tolerancias
+físicas), elegir entre ambas distribuciones introduce compromisos
+relevantes en la valoración del riesgo:</p>
+<ul>
+<li><p><strong>Sobreestimación de eventos extremos bajo el modelo
+Uniforme:</strong> Suponer una distribución <span
+class="math inline">U(a, b)</span> asigna exactamente la misma densidad
+de muestreo a las vecindades de las fronteras <span
+class="math inline">a</span> y <span class="math inline">b</span> que a
+cualquier punto interior. En simulaciones de planificación o análisis de
+riesgos, esto genera una frecuencia artificialmente elevada de
+escenarios extremos (tanto hiperoptimistas como catastróficos), inflando
+la varianza de salida. De hecho, cuando el vértice modal se ubica en el
+centro (<span class="math inline">c = \frac{a + b}{2}</span>), la
+varianza de la triangular se reduce a <span class="math inline">\frac{(b
+- a)^2}{24}</span>, exactamente la mitad de la varianza uniforme <span
+class="math inline">\frac{(b - a)^2}{12}</span>.</p></li>
+<li><p><strong>Moderación de colas frente a fenómenos no
+acotados:</strong> Sustituir la densidad plana por una triangular
+concentra la masa alrededor del juicio heurístico (<span
+class="math inline">c</span>) y amortigua linealmente la densidad hacia
+cero en ambos extremos, permitiendo capturar sesgos reales sin exagerar
+los límites absolutos. No obstante, si el fenómeno físico carece de
+topes rígidos o presenta colas suaves extendidas, tanto la Uniforme como
+la Triangular truncan artificialmente los valores atípicos, siendo
+preferible recurrir a modelos de soporte infinito o
+semi-infinito.</p></li>
+</ul>
+<h2  id="ejercicios-prácticos-resueltos">4. Ejercicios Prácticos
+Resueltos</h2>
+<h3  id="control-de-tolerancia-en-corte-mecánico-de-placas">4.1. Control
+de Tolerancia en Corte Mecánico de Placas</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 3:</strong> Control de Tolerancia en
+Placas de Circuito Impreso</span>
+  </div>
+  <div class="callout-content">
+<p>El grosor de una placa de circuito impreso sigue una distribución
+uniforme continua <span class="math inline">U(1.8, 2.4)\text{
+mm}</span>. Calcule la media, la desviación estándar y la probabilidad
+de que una placa sea descartada si el cliente exige un espesor mayor a
+<span class="math inline">2.25\text{ mm}</span>.</p>
+  </div>
+</div>
+<p>En este caso de estudio aplicamos la distribución Uniforme Continua a
+un proceso industrial de corte mecánico donde el grosor de las piezas
+fluctúa de manera homogénea dentro de un margen de tolerancia fijado por
+la maquinaria. Lo que se busca es caracterizar el espesor promedio
+esperado y la variabilidad típica de la línea de producción mediante la
+media y la desviación estándar.</p>
+<p>Adicionalmente, el problema plantea una condición de aceptación del
+cliente (<span class="math inline">X &gt; 2.25\text{ mm}</span>), por lo
+que el evento complementario de descarte corresponde a producir una
+placa con espesor menor o igual a <span class="math inline">2.25\text{
+mm}</span> (<span class="math inline">X \le 2.25\text{ mm}</span>),
+magnitud que evaluaremos directamente mediante la función de
+distribución acumulada.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«grosor de la placa en milímetros» con distribución <span
+class="math inline">X \sim U(1.8, 2.4)</span>, identificamos los
+parámetros <span class="math inline">a = 1.8\text{ mm}</span> y <span
+class="math inline">b = 2.4\text{ mm}</span>, y calculamos la media
+poblacional <span class="math inline">\mu = \mathbb{E}[X]</span>.</li>
+</ol>
+<p><span class="math display">\mu = \mathbb{E}[X] = \frac{1.8 + 2.4}{2}
+= \frac{4.2}{2} = 2.1\text{ mm}</span></p>
+<ol start="2" type="1">
+<li>Determinamos la varianza <span
+class="math inline">\mathrm{Var}(X)</span> y extraemos su raíz cuadrada
+no negativa para obtener la desviación estándar <span
+class="math inline">\sigma</span> expresada en milímetros.</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) = \frac{(2.4 - 1.8)^2}{12}
+= \frac{(0.6)^2}{12} = \frac{0.36}{12} = 0.03\text{ mm}^2 \implies
+\sigma = \sqrt{0.03} \approx 0.1732\text{ mm}</span></p>
+<ol start="3" type="1">
+<li>Traducimos la condición de rechazo (no cumplir el requisito <span
+class="math inline">X &gt; 2.25\text{ mm}</span>) como el evento <span
+class="math inline">\{X \le 2.25\}</span> y evaluamos la FDA uniforme en
+<span class="math inline">x = 2.25</span>, concluyendo que el <span
+class="math inline">75\%</span> de las placas producidas bajo esta
+calibración serán descartadas.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(\text{Descarte}) = \mathbb{P}(X
+\le 2.25) = F(2.25) = \frac{2.25 - 1.8}{2.4 - 1.8} = \frac{0.45}{0.60} =
+\frac{3}{4} = 0.75 \quad (75\%)</span></p>
+<h3  id="estimación-heurística-de-migración-de-bases-de-datos">4.2.
+Estimación Heurística de Migración de Bases de Datos</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 4:</strong> Planificación de Tiempo en una
+Migración de Bases de Datos</span>
+  </div>
+  <div class="callout-content">
+<p>El tiempo necesario para ejecutar la migración de un clúster de bases
+de datos se estima mediante tres escenarios: un tiempo mínimo optimista
+de <span class="math inline">a = 2\text{ h}</span>, un tiempo máximo
+pesimista de <span class="math inline">b = 10\text{ h}</span> y un
+escenario más probable de <span class="math inline">c = 5\text{
+h}</span>. Modele el tiempo de migración mediante una distribución
+triangular y deduzca la esperanza de tiempo, su varianza y la
+probabilidad exacta de que el despliegue culmine en menos de <span
+class="math inline">4\text{ horas}</span>.</p>
+  </div>
+</div>
+<p>En este ejercicio modelamos la incertidumbre temporal de una
+operación técnica acotada por estimaciones expertas a tres puntos. Dado
+que el escenario más probable (<span class="math inline">5\text{
+h}</span>) no coincide con el punto medio del intervalo (<span
+class="math inline">6\text{ h}</span>), el fenómeno presenta asimetría
+positiva hacia el límite superior.</p>
+<p>La finalidad es calcular primero el centroide de la distribución para
+obtener el tiempo esperado de ejecución y evaluar su varianza cuadrática
+mediante la fórmula cerrada de los tres parámetros, para luego
+determinar la probabilidad exacta de una finalización temprana (<span
+class="math inline">\mathbb{P}(X &lt; 4)</span>) evaluando el primer
+tramo parabólico de la función de distribución acumulada.</p>
+<ol type="1">
+<li>Definimos la variable aleatoria <span class="math inline">X =</span>
+«tiempo de migración del clúster en horas» con distribución <span
+class="math inline">X \sim \mathrm{Triangular}(a = 2, b = 10, c =
+5)</span> sobre el recorrido <span class="math inline">\mathbb{R}_X =
+[2, 10]</span>, y calculamos su esperanza matemática.</li>
+</ol>
+<p><span class="math display">\mathbb{E}[X] = \frac{a + b + c}{3} =
+\frac{2 + 10 + 5}{3} = \frac{17}{3} \approx 5.6667\text{ h}</span></p>
+<ol start="2" type="1">
+<li>Calculamos la varianza <span
+class="math inline">\mathrm{Var}(X)</span> sustituyendo los parámetros
+<span class="math inline">a = 2</span>, <span class="math inline">b =
+10</span> y <span class="math inline">c = 5</span> en la expresión
+cerrada de dispersión de la distribución triangular.</li>
+</ol>
+<p><span class="math display">\mathrm{Var}(X) = \frac{a^2 + b^2 + c^2 -
+ab - ac - bc}{18} = \frac{2^2 + 10^2 + 5^2 - (2)(10) - (2)(5) -
+(10)(5)}{18}</span></p>
+<p><span class="math display">\mathrm{Var}(X) = \frac{4 + 100 + 25 - 20
+- 10 - 50}{18} = \frac{129 - 80}{18} = \frac{49}{18} \approx
+2.7222\text{ h}^2</span></p>
+<ol start="3" type="1">
+<li>Verificamos que el umbral de corte <span class="math inline">x =
+4\text{ h}</span> se sitúa dentro del primer tramo del soporte (<span
+class="math inline">2 \le 4 \le 5</span>) y evaluamos directamente la
+rama parabólica ascendente de la FDA para hallar la probabilidad exacta
+de culminar en menos de <span class="math inline">4\text{
+horas}</span>.</li>
+</ol>
+<p><span class="math display">\mathbb{P}(X &lt; 4) = F(4) = \frac{(4 -
+2)^2}{(10 - 2)(5 - 2)} = \frac{2^2}{8 \cdot 3} = \frac{4}{24} =
+\frac{1}{6} \approx 0.1667 \quad (16.67\%)</span></p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><p><strong>Meyer, Paul L.</strong> <em>Probabilidad y Aplicaciones
+Estadísticas</em> (Edición revisada). Addison-Wesley
+Iberoamericana.</p></li>
+<li><p><strong>Feller, William.</strong> <em>An Introduction to
+Probability Theory and Its Applications</em>, Vol. I (3.ª ed.). John
+Wiley &amp; Sons, Inc., Nueva York, 1968. Capítulos 1, 2 y 3.</p></li>
+<li><p><strong>Riordan, John.</strong> <em>An Introduction to
+Combinatorial Analysis</em>. Dover Publications, Mineola, Nueva York,
+2002.</p></li>
+<li><p><strong>Parzen, Emanuel.</strong> <em>Modern Probability Theory
+and Its Applications</em>. John Wiley &amp; Sons, Inc., Nueva York,
+1960.</p></li>
+<li><p><strong>Lipschutz, Seymour.</strong> <em>Probabilidad</em>.
+McGraw-Hill, México, 1970.</p></li>
+<li><p><strong>Universidad Central de Venezuela (UCV), Facultad de
+Ciencias, Escuela de Computación.</strong> <em>Probabilidad y
+Estadística</em>. Caracas, Venezuela, 2023.</p></li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacios Vectoriales y Transformaciones Lineales | Druxorey</title>
+  <meta name="description" content="Los espacios vectoriales y las transformaciones lineales constituyen el núcleo algebraico del cálculo científico, proporcionando el marco abstracto necesario para modelar sistemas de ecuaciones de alta dimensionalidad. Mediante el uso de matrices, operaciones por columnas y el análisis del núcleo y la imagen, esta teoría permite determinar la consistencia y unicidad de soluciones en problemas numéricos complejos de la ingeniería y la física moderna.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#fundamentos-matriciales-y-operaciones">1. Fundamentos
+Matriciales y Operaciones</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#escalares-vectores-y-definición-de-matriz">1.1. Escalares,
+Vectores y Definición de Matriz</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#matrices-especiales-vectores-canónicos">1.2. Matrices
+Especiales, Vectores Canónicos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#operadores-de-transposición">1.3. Operadores de
+Transposición</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#suma-de-matrices-y-multiplicación-por-columnas">1.3. Suma de
+Matrices y Multiplicación por Columnas</a></li>
+<li class="toc-item"><a class="toc-link" href="#espacios-vectoriales-y-subespacios">2. Espacios Vectoriales y
+Subespacios</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#axiomas-y-ejemplos-más-allá-de-mathbbrn">2.1. Axiomas y Ejemplos
+Más Allá de \mathbb{R}^n</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#subespacios-vectoriales">2.2. Subespacios Vectoriales</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostraciones-de-subespacios-y-contraejemplos">2.3.
+Demostraciones de Subespacios y Contraejemplos</a></li>
+<li class="toc-item"><a class="toc-link" href="#combinaciones-lineales-independencia-lineal-bases-y-dimensión">3.
+Combinaciones Lineales, Independencia Lineal, Bases y Dimensión</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#espacio-generado-e-independencia-lineal">3.1. Espacio Generado e
+Independencia Lineal</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#verificación-de-independencia-y-dependencia-lineal">3.2.
+Verificación de Independencia y Dependencia Lineal</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#bases-unicidad-de-coordenadas-y-dimensión">3.3. Bases, Unicidad
+de Coordenadas y Dimensión</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostración-de-la-unicidad-de-coordenadas">3.4. Demostración de
+la Unicidad de Coordenadas</a></li>
+<li class="toc-item"><a class="toc-link" href="#transformaciones-lineales-núcleo-e-imagen">4. Transformaciones
+Lineales, Núcleo e Imagen</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#definición-de-transformación-lineal-y-representación-matricial">4.1.
+Definición de Transformación Lineal y Representación Matricial</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#imagen-núcleo-y-caracterización-de-inyectividad">4.2. Imagen,
+Núcleo y Caracterización de Inyectividad</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostraciones-de-imagen-núcleo-e-inyectividad">4.3.
+Demostraciones de Imagen, Núcleo e Inyectividad</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#teorema-de-la-dimensión-rangonulidad-y-rango-de-la-traspuesta">4.4.
+Teorema de la Dimensión (Rango–Nulidad) y Rango de la Traspuesta</a></li>
+<li class="toc-item"><a class="toc-link" href="#existencia-y-unicidad-de-soluciones-de-ax-b">5. Existencia y
+Unicidad de Soluciones de Ax = b</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#criterio-de-consistencia-y-estructura-afín-del-conjunto-solución">5.1.
+Criterio de Consistencia y Estructura Afín del Conjunto Solución</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#análisis-de-sistemas-rectangulares-y-refutación-de-heurísticas-falsas">5.2.
+Análisis de Sistemas Rectangulares y Refutación de Heurísticas
+Falsas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#matrices-cuadradas-no-singulares-e-invertibilidad">5.3. Matrices
+Cuadradas No Singulares e Invertibilidad</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostración-circular-de-equivalencias-de-matrices-no-singulares">6.1.
+Demostración Circular de Equivalencias de Matrices No Singulares</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#diagnóstico-de-sistemas-rectangulares-y-verificación-de-subespacios-y-linealidad">6.2.
+Diagnóstico de Sistemas Rectangulares y Verificación de Subespacios y
+Linealidad</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Calculo Cientifico</div>
+          <h1 class="article-title">Espacios Vectoriales y Transformaciones Lineales</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 2.1</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>Los <strong>espacios vectoriales</strong> y
+las <strong>transformaciones lineales</strong> constituyen el núcleo
+algebraico del <strong>cálculo científico</strong>, proporcionando el
+marco abstracto necesario para modelar sistemas de ecuaciones de alta
+dimensionalidad. Mediante el uso de <strong>matrices</strong>,
+operaciones por columnas y el análisis del <strong>núcleo</strong> y
+la <strong>imagen</strong>, esta teoría permite determinar la
+consistencia y unicidad de soluciones en problemas numéricos complejos
+de la ingeniería y la física moderna.</p>
+  </div>
+</div>
+<p>Gran parte de los fenómenos físicos y de ingeniería se describen
+mediante relaciones no lineales difíciles de resolver de forma cerrada.
+Sin embargo, tal como garantiza el Teorema de Taylor en vecindades
+locales de un punto <span class="math inline">x_0</span>, cualquier
+función suficientemente suave puede aproximarse mediante una recta
+tangente o un polinomio cuyos coeficientes se despejan resolviendo un
+sistema de ecuaciones lineales. Al discretizar ecuaciones diferenciales
+o abordar problemas de optimización multidimensional, los algoritmos
+numéricos reducen el problema continuo original a sistemas lineales
+<span class="math inline">Ax = b</span> que en aplicaciones reales
+alcanzan millones de incógnitas.</p>
+<p>Para diseñar métodos computacionales que resuelvan estos sistemas sin
+fallar ante degeneraciones algebraicas, resulta indispensable dominar la
+arquitectura interna de los arreglos numéricos, extender el concepto de
+vector hacia espacios funcionales y establecer criterios precisos sobre
+cuándo un sistema posee solución única, infinitas soluciones o
+ninguna.</p>
+<h2  id="fundamentos-matriciales-y-operaciones">1. Fundamentos
+Matriciales y Operaciones</h2>
+<h3  id="escalares-vectores-y-definición-de-matriz">1.1. Escalares,
+Vectores y Definición de Matriz</h3>
+<p>Es importante precisar el tipo de objetos numéricos con los que se
+trabaja en el álgebra lineal y definir formalmente las estructuras
+unidimensionales que sirven como bloques constructivos de cualquier
+matriz.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 1:</strong> Cuerpo de Escalares (<span
+class="math inline">\mathbb{F}</span>)</span>
+  </div>
+  <div class="callout-content">
+<p>En todo lo que sigue, <span class="math inline">\mathbb{F}</span>
+denotará el <strong>cuerpo de escalares</strong>, que en las
+aplicaciones científicas corresponde al conjunto de los números reales
+<span class="math inline">\mathbb{R}</span> o al conjunto de los números
+complejos <span class="math inline">\mathbb{C}</span>. Dado un número
+complejo <span class="math inline">z = a + bi \in \mathbb{C}</span> (con
+<span class="math inline">a, b \in \mathbb{R}</span> e <span
+class="math inline">i^2 = -1</span>), su <strong>conjugado
+complejo</strong> se define como <span class="math inline">\bar{z} = a -
+bi</span>.</p>
+  </div>
+</div>
+<p>En lugar de establecer toda la teoría dos veces (una para los números
+reales y otra para los números complejos), se utiliza <span
+class="math inline">\mathbb{F}</span> (del inglés «Field») como etiqueta
+genérica. Si trabajamos con mediciones físicas comunes como distancias,
+masas o temperaturas, <span class="math inline">\mathbb{F}</span>
+representa a <span class="math inline">\mathbb{R}</span>; si modelamos
+ondas, circuitos alternos, procesamiento de señales o fenómenos
+cuánticos donde aparecen raíces de números negativos, <span
+class="math inline">\mathbb{F}</span> representa a <span
+class="math inline">\mathbb{C}</span>.</p>
+<p>Una vez fijado el tipo de escalares, definimos los arreglos
+unidimensionales más elementales.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 2:</strong> Vectores Columna y Vectores
+Fila</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">\mathbb{F}</span> un cuerpo de
+escalares y <span class="math inline">n \in \mathbb{N}</span>:</p>
+<ol type="1">
+<li>Un <strong>vector columna</strong> <span class="math inline">x \in
+\mathbb{F}^n</span> es una lista ordenada vertical de <span
+class="math inline">n</span> escalares <span class="math inline">x_1,
+x_2, \dots, x_n \in \mathbb{F}</span>:</li>
+</ol>
+<p><span class="math display">x = \begin{pmatrix} x_1 \\ x_2 \\ \vdots
+\\ x_n \end{pmatrix}</span></p>
+<ol type="1">
+<li>Un <strong>vector fila</strong> <span class="math inline">w \in
+\mathbb{F}^{1 \times n}</span> es una lista ordenada horizontal de <span
+class="math inline">n</span> escalares <span class="math inline">w_1,
+w_2, \dots, w_n \in \mathbb{F}</span>:</li>
+</ol>
+<p><span class="math display">w = \begin{pmatrix} w_1 &amp; w_2 &amp;
+\cdots &amp; w_n \end{pmatrix}</span></p>
+  </div>
+</div>
+<p>Mientras que en la física elemental un vector se visualiza únicamente
+como una «flecha con magnitud y dirección», en cálculo científico un
+vector es simplemente una lista ordenada de números que podemos sumar
+entre sí y estirar o encoger multiplicándolos por un escalar. Por
+convención, cada vez que mencionemos la palabra «vector» sin especificar
+orientación, nos referiremos siempre a un vector columna.</p>
+<p>Al apilar varios vectores columna uno al lado del otro, obtenemos una
+tabla bidimensional.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 3:</strong> Matriz y Matriz Diagonal</span>
+  </div>
+  <div class="callout-content">
+<p>El conjunto <span class="math inline">\mathbb{F}^{m \times n}</span>
+está formado por todos los arreglos rectangulares <span
+class="math inline">A</span> de <span class="math inline">m</span> filas
+y <span class="math inline">n</span> columnas con entradas <span
+class="math inline">a_{ij} \in \mathbb{F}</span> (<span
+class="math inline">1 \le i \le m</span>, <span class="math inline">1
+\le j \le n</span>):</p>
+<p><span class="math display">A = \begin{pmatrix} a_{11} &amp; a_{12}
+&amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp;
+a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp;
+a_{m2} &amp; \cdots &amp; a_{mn} \end{pmatrix}</span></p>
+<p>Cuando <span class="math inline">m = n</span>, la matriz se denomina
+<strong>cuadrada</strong> de orden <span class="math inline">n</span>, y
+las entradas <span class="math inline">a_{11}, a_{22}, \dots,
+a_{nn}</span> constituyen su <strong>diagonal principal</strong>. En
+particular, una matriz cuadrada <span class="math inline">D \in
+\mathbb{F}^{n \times n}</span> es una <strong>matriz diagonal</strong>
+si todas sus entradas fuera de la diagonal principal son nulas (<span
+class="math inline">d_{ij} = 0</span> para todo <span
+class="math inline">i \neq j</span>), denotándose habitualmente como
+<span class="math inline">D = \operatorname{diag}(d_{11}, d_{22}, \dots,
+d_{nn})</span>.</p>
+  </div>
+</div>
+<p>Una matriz es una tabla rectangular de números organizada en filas
+horizontales y columnas verticales, idéntica a una hoja de cálculo donde
+el primer subíndice <span class="math inline">i</span> indica la fila y
+el segundo subíndice <span class="math inline">j</span> indica la
+columna. Cuando la tabla tiene exactamente el mismo número de filas que
+de columnas, hablamos de una matriz cuadrada, cuya diagonal principal
+traza una línea desde la esquina superior izquierda hasta la esquina
+inferior derecha. Una matriz diagonal es una tabla cuadrada donde los
+únicos números distintos de cero viven sobre esa línea diagonal; su
+efecto al multiplicar un vector es escalar cada coordenada de forma
+independiente sin mezclar unas con otras.</p>
+<h3  id="matrices-especiales-vectores-canónicos">1.2. Matrices
+Especiales, Vectores Canónicos</h3>
+<p>Sobre las matrices y vectores recién definidos distinguimos dos
+objetos que actúan como piezas de referencia en cualquier dimensión:</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 4:</strong> Matriz Identidad y Vectores
+Canónicos</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">n \in \mathbb{N}</span>:</p>
+<ol type="1">
+<li>La <strong>matriz identidad</strong> <span class="math inline">I_n
+\in \mathbb{F}^{n \times n}</span> es la matriz diagonal cuyas entradas
+satisfacen <span class="math inline">(I_n)_{ij} = \delta_{ij}</span>
+(delta de Kronecker, igual a <span class="math inline">1</span> si <span
+class="math inline">i = j</span> y <span class="math inline">0</span> si
+<span class="math inline">i \neq j</span>):</li>
+</ol>
+<p><span class="math display">I_n = \begin{pmatrix} 1 &amp; 0 &amp;
+\cdots &amp; 0 \\ 0 &amp; 1 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots
+&amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; 1
+\end{pmatrix}</span></p>
+<ol type="1">
+<li>La <span class="math inline">j</span>-ésima columna de <span
+class="math inline">I_n</span> se denomina <strong><span
+class="math inline">j</span>-ésimo vector canónico</strong> <span
+class="math inline">e_j \in \mathbb{F}^n</span>, el cual posee un <span
+class="math inline">1</span> en la posición <span
+class="math inline">j</span> y <span class="math inline">0</span> en
+todas las demás coordenadas.</li>
+</ol>
+  </div>
+</div>
+<p>Cada uno de estos dos conceptos cumple una misión muy concreta:</p>
+<ul>
+<li><p><strong>La matriz identidad (<span
+class="math inline">I_n</span>):</strong> Es el equivalente exacto al
+número <span class="math inline">1</span> en el mundo de las matrices
+cuadradas. Está repleta de ceros excepto en su diagonal principal, donde
+tiene sólo unos. Si multiplicas cualquier matriz por la matriz identidad
+adecuada, la matriz original queda completamente intacta.</p></li>
+<li><p><strong>Los vectores canónicos (<span
+class="math inline">e_j</span>):</strong> Son las columnas individuales
+de la matriz identidad. Constituyen la generalización a <span
+class="math inline">n</span> dimensiones de los conocidos vectores
+unitarios <span class="math inline">\hat{\imath}, \hat{\jmath},
+\hat{k}</span> de la geometría tridimensional. En la práctica funcionan
+como «selectores» o interruptores: en un panel de <span
+class="math inline">n</span> canales, el vector <span
+class="math inline">e_3</span> apaga todos los canales excepto el
+tercero, permitiendo aislar únicamente la tercera columna de una matriz
+cuando la multiplicamos por <span
+class="math inline">e_3</span>.</p></li>
+</ul>
+<h3  id="operadores-de-transposición">1.3. Operadores de
+Transposición</h3>
+<p>A continuación formalizamos las dos operaciones estructurales que
+permiten reflejar una matriz respecto a su diagonal principal.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 5:</strong> Matriz Traspuesta y Matriz
+Adjunta Conjugada</span>
+  </div>
+  <div class="callout-content">
+<p>Dada una matriz <span class="math inline">A \in \mathbb{F}^{m \times
+n}</span> con entradas <span class="math inline">a_{ij}</span>:</p>
+<ol type="1">
+<li><p>Su <strong>matriz traspuesta</strong> <span
+class="math inline">A^T \in \mathbb{F}^{n \times m}</span> es la matriz
+obtenida al intercambiar filas por columnas, definida entrada a entrada
+por <span class="math inline">(A^T)_{ij} = a_{ji}</span>.</p></li>
+<li><p>Su <strong>matriz adjunta</strong> (o <strong>traspuesta
+conjugada</strong>) <span class="math inline">A^* = \bar{A}^T \in
+\mathbb{F}^{n \times m}</span> se obtiene al trasponer <span
+class="math inline">A</span> y conjugar cada una de sus entradas,
+definida por <span class="math inline">(A^*)_{ij} =
+\overline{a_{ji}}</span>.</p></li>
+</ol>
+  </div>
+</div>
+<p>Trasponer una matriz (<span class="math inline">A^T</span>) consiste
+en voltear la tabla respecto a su diagonal principal: la primera fila
+pasa a convertirse en la primera columna, la segunda fila en la segunda
+columna, y así sucesivamente. Si en nuestra tabla cotidiana de
+calificaciones (<span class="math inline">3</span> estudiantes <span
+class="math inline">\times</span> <span class="math inline">4</span>
+evaluaciones) calculamos <span class="math inline">A^T</span>,
+simplemente reorganizamos la hoja de cálculo para que ahora las filas
+representen las <span class="math inline">4</span> evaluaciones y las
+columnas representen a los <span class="math inline">3</span>
+estudiantes.</p>
+<p>Por su parte, calcular la adjunta conjugada (<span
+class="math inline">A^*</span>) exige realizar dos pasos seguidos:
+primero traspones la tabla intercambiando filas por columnas, y segundo
+cambias el signo de la parte imaginaria de cada número complejo (<span
+class="math inline">a + bi</span> pasa a ser <span class="math inline">a
+- bi</span>). Cuando todos los números de la matriz son reales (<span
+class="math inline">\mathbb{F} = \mathbb{R}</span>), conjugar no altera
+ningún número, por lo que <span class="math inline">A^*</span> y <span
+class="math inline">A^T</span> son exactamente la misma matriz.</p>
+<p>Cuando una matriz cuadrada permanece inalterada bajo estas
+operaciones de reflexión, adquiere propiedades estructurales
+fundamentales.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 6:</strong> Matrices Simétricas y
+Matrices Hermitianas</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{F}^{n \times n}</span>
+una matriz cuadrada:</p>
+<ol type="1">
+<li><p><span class="math inline">A</span> es <strong>simétrica</strong>
+si coincide con su propia traspuesta: <span class="math inline">A =
+A^T</span> (es decir, <span class="math inline">a_{ij} = a_{ji}</span>
+para todo <span class="math inline">i, j</span>).</p></li>
+<li><p><span class="math inline">A</span> es <strong>hermitiana</strong>
+si coincide con su propia adjunta conjugada: <span class="math inline">A
+= A^*</span> (es decir, <span class="math inline">a_{ij} =
+\overline{a_{ji}}</span> para todo <span class="math inline">i,
+j</span>).</p></li>
+</ol>
+  </div>
+</div>
+<p>La simetría y la hermiticidad son propiedades de «espejo» exclusivas
+de matrices cuadradas:</p>
+<ul>
+<li><p><strong>Matriz simétrica:</strong> Actúa como un espejo perfecto
+respecto a su diagonal principal: el número ubicado en la fila <span
+class="math inline">2</span>, columna <span class="math inline">3</span>
+es idéntico al que está en la fila <span class="math inline">3</span>,
+columna <span class="math inline">2</span>. Un ejemplo cotidiano
+inmediato es una tabla de distancias por carretera entre varias
+ciudades: la distancia de Caracas a Valencia es exactamente igual a la
+distancia de regreso de Valencia a Caracas.</p></li>
+<li><p><strong>Matriz hermitiana:</strong> Es exactamente la misma idea
+de espejo, pero adaptada a matrices con números complejos. Al reflejarla
+respecto a la diagonal y cambiar el signo de las partes imaginarias,
+recuperamos la matriz original (lo que además obliga a que los elementos
+de su diagonal principal sean siempre números reales puros). Si todas
+las entradas son reales, ser hermitiana y ser simétrica significa
+exactamente lo mismo. Como regla práctica de estudio, cada vez que una
+definición o demostración pase de <span
+class="math inline">\mathbb{R}</span> a <span
+class="math inline">\mathbb{C}</span>, basta reemplazar <span
+class="math inline">A^T</span> por <span class="math inline">A^*</span>
+y «simétrica» por «hermitiana».</p></li>
+</ul>
+<h3  id="suma-de-matrices-y-multiplicación-por-columnas">1.3. Suma de
+Matrices y Multiplicación por Columnas</h3>
+<p>Es importante recordar que la suma de matrices <span
+class="math inline">A + B</span> solo está definida cuando ambas
+matrices tienen exactamente el mismo tamaño (<span class="math inline">m
+\times n</span>), y consiste en sumar casilla por casilla: <span
+class="math inline">(A + B)_{ij} = a_{ij} + b_{ij}</span>. Por
+ejemplo:</p>
+<p><span class="math display">\begin{pmatrix} 2 &amp; 3 \\ 1 &amp; 4
+\end{pmatrix} + \begin{pmatrix} 5 &amp; -1 \\ 0 &amp; 2 \end{pmatrix} =
+\begin{pmatrix} 2+5 &amp; 3+(-1) \\ 1+0 &amp; 4+2 \end{pmatrix} =
+\begin{pmatrix} 7 &amp; 2 \\ 1 &amp; 6 \end{pmatrix}</span></p>
+<p>Para el producto matricial, en cambio, particionamos la matriz <span
+class="math inline">A \in \mathbb{F}^{m \times n}</span> en sus <span
+class="math inline">n</span> vectores columna <span
+class="math inline">a_1, a_2, \dots, a_n \in \mathbb{F}^m</span>,
+evitando sumatorias escalares dispersas.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 7:</strong> Interpretación por Columnas
+de los Productos Matriciales</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A = \begin{pmatrix} a_1 &amp; a_2 &amp;
+\cdots &amp; a_n \end{pmatrix} \in \mathbb{F}^{m \times n}</span> una
+matriz particionada por sus columnas <span class="math inline">a_j \in
+\mathbb{F}^m</span>:</p>
+<ol type="1">
+<li><strong>Producto matriz-vector (<span class="math inline">y =
+Ax</span>):</strong> Para todo vector columna <span
+class="math inline">x = (x_1, x_2, \dots, x_n)^T \in
+\mathbb{F}^n</span>, el vector resultante <span class="math inline">y
+\in \mathbb{F}^m</span> es una <strong>combinación lineal de las
+columnas de <span class="math inline">A</span></strong> ponderadas por
+las componentes de <span class="math inline">x</span>:</li>
+</ol>
+<p><span class="math display">Ax = \begin{pmatrix} a_1 &amp; a_2 &amp;
+\cdots &amp; a_n \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\
+x_n \end{pmatrix} = \sum_{j=1}^n x_j a_j = x_1 a_1 + x_2 a_2 + \cdots +
+x_n a_n</span></p>
+<ol type="1">
+<li><strong>Producto matriz-matriz (<span class="math inline">C =
+AB</span>):</strong> Dada <span class="math inline">B = \begin{pmatrix}
+b_1 &amp; b_2 &amp; \cdots &amp; b_p \end{pmatrix} \in \mathbb{F}^{n
+\times p}</span>, la <span class="math inline">k</span>-ésima columna
+<span class="math inline">c_k \in \mathbb{F}^m</span> del producto <span
+class="math inline">C \in \mathbb{F}^{m \times p}</span> se obtiene
+aplicando <span class="math inline">A</span> directamente sobre la <span
+class="math inline">k</span>-ésima columna de <span
+class="math inline">B</span>:</li>
+</ol>
+<p><span class="math display">AB = A \begin{pmatrix} b_1 &amp; b_2 &amp;
+\cdots &amp; b_p \end{pmatrix} = \begin{pmatrix} Ab_1 &amp; Ab_2 &amp;
+\cdots &amp; Ab_p \end{pmatrix}</span></p>
+  </div>
+</div>
+<p>Multiplicar una matriz <span class="math inline">A</span> por un
+vector <span class="math inline">x</span> consite en mezclar las
+columnas de <span class="math inline">A</span> usando los números <span
+class="math inline">x_1, \dots, x_n</span> como recetas de dosificación.
+De igual modo, multiplicar <span class="math inline">A</span> por otra
+matriz <span class="math inline">B</span> (siempre que el número de
+columnas de <span class="math inline">A</span> coincida con el número de
+filas de <span class="math inline">B</span>) equivale a aplicar
+simultáneamente esa misma operación de mezcla sobre cada columna
+individual de <span class="math inline">B</span>.</p>
+<p>Como caso límite de interés, el producto de un vector columna <span
+class="math inline">u \in \mathbb{F}^m</span> por un vector fila <span
+class="math inline">v^T \in \mathbb{F}^{1 \times n}</span> produce el
+producto externo <span class="math inline">uv^T \in \mathbb{F}^{m \times
+n}</span>, una matriz cuyas columnas son todas múltiplos de <span
+class="math inline">u</span> y cuyas filas son todas múltiplos de <span
+class="math inline">v^T</span>. Para ilustrar la multiplicación
+matriz-vector por columnas, consideremos la matriz <span
+class="math inline">A \in \mathbb{R}^{3 \times 3}</span> y el vector
+<span class="math inline">x = (2, 1, 3)^T</span>:</p>
+<p><span class="math display">Ax = \begin{pmatrix} 2 &amp; 4 &amp; 0 \\
+3 &amp; 1 &amp; 0 \\ 5 &amp; 2 &amp; 1 \end{pmatrix} \begin{pmatrix} 2
+\\ 1 \\ 3 \end{pmatrix} = 2 \begin{pmatrix} 2 \\ 3 \\ 5 \end{pmatrix} +
+1 \begin{pmatrix} 4 \\ 1 \\ 2 \end{pmatrix} + 3 \begin{pmatrix} 0 \\ 0
+\\ 1 \end{pmatrix} = \begin{pmatrix} 4 + 4 + 0 \\ 6 + 1 + 0 \\ 10 + 2 +
+3 \end{pmatrix} = \begin{pmatrix} 8 \\ 7 \\ 15 \end{pmatrix}</span></p>
+<p>Esta misma visión por columnas explica inmediatamente qué ocurre al
+multiplicar una matriz cualquiera, por ejemplo <span
+class="math inline">A = \begin{pmatrix} 5 &amp; 8 &amp; -2 \\ 1 &amp; 0
+&amp; 4 \\ 7 &amp; 3 &amp; 9 \end{pmatrix}</span>, por un vector
+canónico o por la matriz identidad:</p>
+<ul>
+<li><strong>Extracción de una columna (<span
+class="math inline">Ae_j</span>):</strong> Al multiplicar <span
+class="math inline">A</span> por el segundo vector canónico <span
+class="math inline">e_2 = (0, 1, 0)^T</span>, los pesos de la
+combinación lineal son <span class="math inline">0</span> para la
+primera columna, <span class="math inline">1</span> para la segunda y
+<span class="math inline">0</span> para la tercera:</li>
+</ul>
+<p><span class="math display">Ae_2 = \begin{pmatrix} 5 &amp; 8 &amp; -2
+\\ 1 &amp; 0 &amp; 4 \\ 7 &amp; 3 &amp; 9 \end{pmatrix} \begin{pmatrix}
+0 \\ 1 \\ 0 \end{pmatrix} = 0 \begin{pmatrix} 5 \\ 1 \\ 7 \end{pmatrix}
++ 1 \begin{pmatrix} 8 \\ 0 \\ 3 \end{pmatrix} + 0 \begin{pmatrix} -2 \\
+4 \\ 9 \end{pmatrix} = \begin{pmatrix} 8 \\ 0 \\ 3
+\end{pmatrix}</span></p>
+<p>El resultado extrae exactamente la segunda columna de <span
+class="math inline">A</span>.</p>
+<ul>
+<li><strong>Invariancia bajo la identidad (<span
+class="math inline">AI_3 = A</span>):</strong> Como las columnas de
+<span class="math inline">I_3</span> son precisamente los tres vectores
+canónicos <span class="math inline">\begin{pmatrix} e_1 &amp; e_2 &amp;
+e_3 \end{pmatrix}</span>, el producto matricial reconstruye intacta cada
+columna de <span class="math inline">A</span>:</li>
+</ul>
+<p><span class="math display">AI_3 = \begin{pmatrix} 5 &amp; 8 &amp; -2
+\\ 1 &amp; 0 &amp; 4 \\ 7 &amp; 3 &amp; 9 \end{pmatrix} \begin{pmatrix}
+1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1
+\end{pmatrix} = \begin{pmatrix} Ae_1 &amp; Ae_2 &amp; Ae_3 \end{pmatrix}
+= \begin{pmatrix} 5 &amp; 8 &amp; -2 \\ 1 &amp; 0 &amp; 4 \\ 7 &amp; 3
+&amp; 9 \end{pmatrix} = A</span></p>
+<h2  id="espacios-vectoriales-y-subespacios">2. Espacios Vectoriales y
+Subespacios</h2>
+<p>Si restringiéramos el concepto de vector únicamente a las listas de
+números en <span class="math inline">\mathbb{R}^n</span>, dejaríamos
+fuera muchos objetos importantes del cálculo científico. Por ello es
+necesario abstraerse de las reglas algebraicas que gobiernan la suma y
+el escalamiento dentro de la estructura de espacio vectorial.</p>
+<h3  id="axiomas-y-ejemplos-más-allá-de-mathbbrn">2.1. Axiomas y Ejemplos
+Más Allá de <span class="math inline">\mathbb{R}^n</span></h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 8:</strong> Espacio Vectorial sobre un
+Cuerpo <span class="math inline">\mathbb{F}</span></span>
+  </div>
+  <div class="callout-content">
+<p>Un <strong>espacio vectorial</strong> (o espacio lineal) es una
+cuaterna <span class="math inline">(V, \mathbb{F}, +, \cdot)</span>
+formada por un cuerpo de escalares <span
+class="math inline">\mathbb{F}</span> (<span
+class="math inline">\mathbb{R}</span> o <span
+class="math inline">\mathbb{C}</span>), un conjunto no vacío <span
+class="math inline">V</span> cuyos elementos se denominan
+<strong>vectores</strong>, una operación de <strong>adición
+vectorial</strong> <span class="math inline">+ : V \times V \to V</span>
+y una operación de <strong>multiplicación por escalar</strong> <span
+class="math inline">\cdot : \mathbb{F} \times V \to V</span> que
+satisfacen los ocho axiomas siguientes para todo <span
+class="math inline">u, v, w \in V</span> y todo <span
+class="math inline">\alpha, \beta \in \mathbb{F}</span>:</p>
+<ol type="1">
+<li><p><strong>Conmutatividad de la suma:</strong> <span
+class="math inline">u + v = v + u</span>.</p></li>
+<li><p><strong>Asociatividad de la suma:</strong> <span
+class="math inline">u + (v + w) = (u + v) + w</span>.</p></li>
+<li><p><strong>Existencia de vector nulo:</strong> Existe un único
+vector <span class="math inline">\mathbf{0} \in V</span> tal que <span
+class="math inline">v + \mathbf{0} = v</span> para todo <span
+class="math inline">v \in V</span>.</p></li>
+<li><p><strong>Existencia de opuesto aditivo:</strong> Para cada <span
+class="math inline">v \in V</span> existe un único vector <span
+class="math inline">-v \in V</span> tal que <span class="math inline">v
++ (-v) = \mathbf{0}</span>.</p></li>
+<li><p><strong>Neutro multiplicativo escalar:</strong> <span
+class="math inline">1 \cdot v = v</span> para todo <span
+class="math inline">v \in V</span>.</p></li>
+<li><p><strong>Asociatividad mixta:</strong> <span
+class="math inline">(\alpha \beta) v = \alpha (\beta v)</span>.</p></li>
+<li><p><strong>Distributividad respecto a la suma vectorial:</strong>
+<span class="math inline">\alpha (u + v) = \alpha u + \alpha
+v</span>.</p></li>
+<li><p><strong>Distributividad respecto a la suma escalar:</strong>
+<span class="math inline">(\alpha + \beta) v = \alpha v + \beta
+v</span>.</p></li>
+</ol>
+  </div>
+</div>
+<p>Un espacio vectorial es cualquier colección de objetos que pueden
+sumarse entre sí y multiplicarse por números sin salirse del conjunto,
+respetando las mismas reglas aritméticas básicas de los números reales.
+Cuando los objetos de un conjunto cumplen estas ocho propiedades,
+cualquier teorema demostrado para vectores abstractos se aplica
+automáticamente a todos ellos sin importar su naturaleza física.</p>
+<p>En el análisis numérico trabajamos habitualmente con cuatro familias
+fundamentales de espacios vectoriales:</p>
+<ul>
+<li><p><strong>Espacios de tuplas <span
+class="math inline">\mathbb{F}^n</span> (<span
+class="math inline">\mathbb{R}^n</span> y <span
+class="math inline">\mathbb{C}^n</span>):</strong> Vectores columna de
+<span class="math inline">n</span> componentes con suma y producto
+escalar componente a componente.</p></li>
+<li><p><strong>Espacios de matrices <span
+class="math inline">\mathbb{F}^{m \times n}</span>:</strong> Matrices de
+dimensiones fijas <span class="math inline">m \times n</span> con suma
+entrada a entrada; por ejemplo, una cuadrícula de temperaturas medidas
+en una placa metálica es una matriz a la que se le aplica toda la teoría
+lineal.</p></li>
+<li><p><strong>Espacios de polinomios <span
+class="math inline">\mathbb{P}_n</span>:</strong> Conjunto de todos los
+polinomios <span class="math inline">p(x) = c_0 + c_1 x + \dots + c_n
+x^n</span> con coeficientes <span class="math inline">c_i \in
+\mathbb{F}</span> de <strong>grado menor o igual a <span
+class="math inline">n</span></strong> (incluyendo el polinomio
+nulo).</p></li>
+<li><p><strong>Espacios de funciones continuas <span
+class="math inline">C[a, b]</span>:</strong> Conjunto de todas las
+funciones continuas <span class="math inline">f: [a, b] \to
+\mathbb{F}</span> con las operaciones puntuales <span
+class="math inline">(f + g)(x) = f(x) + g(x)</span> y <span
+class="math inline">(\alpha f)(x) = \alpha f(x)</span>; en física e
+ingeniería, las ondas sonoras o señales eléctricas continuas viven en
+este espacio.</p></li>
+</ul>
+<h3  id="subespacios-vectoriales">2.2. Subespacios Vectoriales</h3>
+<p>Dentro de un espacio vectorial grande <span
+class="math inline">V</span>, con frecuencia interesa estudiar
+subconjuntos más pequeños <span class="math inline">S \subseteq V</span>
+que conserven por sí mismos la estructura de espacio vectorial.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Subespacio Vectorial y Criterio
+Práctico</span>
+  </div>
+  <div class="callout-content">
+<p>Un subconjunto <span class="math inline">S \subseteq V</span> de un
+espacio vectorial <span class="math inline">V</span> sobre <span
+class="math inline">\mathbb{F}</span> es un <strong>subespacio
+vectorial</strong> (denotado <span class="math inline">S \le V</span>)
+si <span class="math inline">S</span> es un espacio vectorial con las
+mismas operaciones de adición y multiplicación por escalar definidas en
+<span class="math inline">V</span>.</p>
+<p>Un subconjunto <span class="math inline">S \subseteq V</span> es un
+subespacio vectorial si y solo si cumple las tres condiciones
+siguientes:</p>
+<ol type="1">
+<li><p><strong>No vacío:</strong> <span class="math inline">S \neq
+\emptyset</span> (en la práctica, el vector nulo pertenece al
+subconjunto: <span class="math inline">\mathbf{0} \in
+S</span>).</p></li>
+<li><p><strong>Cerradura bajo la suma vectorial:</strong> <span
+class="math inline">\forall x, y \in S \implies x + y \in
+S</span>.</p></li>
+<li><p><strong>Cerradura bajo la multiplicación por escalar:</strong>
+<span class="math inline">\forall x \in S,\; \forall \alpha \in
+\mathbb{F} \implies \alpha x \in S</span>.</p></li>
+</ol>
+  </div>
+</div>
+<p>Como los elementos de <span class="math inline">S</span> ya viven
+dentro de <span class="math inline">V</span>, heredan automáticamente la
+conmutatividad, la asociatividad y las leyes distributivas de <span
+class="math inline">V</span>. Por ello, para demostrar que <span
+class="math inline">S</span> es un subespacio no hace falta comprobar
+los ocho axiomas originales, sino únicamente que el conjunto no está
+vacío (comprobando que contiene al origen <span
+class="math inline">\mathbf{0}</span>) y que es «cerrado», es decir, que
+al sumar dos elementos de <span class="math inline">S</span> o
+multiplicarlos por cualquier número nunca nos salimos de <span
+class="math inline">S</span>.</p>
+<p>Las condiciones de cerradura bajo la suma y bajo producto por escalar
+pueden agruparse en una sola condición equivalente llamada cerradura
+lineal:</p>
+<p><span class="math display">\forall x, y \in S,\; \forall \alpha \in
+\mathbb{F} \implies x + \alpha y \in S</span></p>
+<p>Esta única expresión engloba ambas reglas simultáneamente: al fijar
+<span class="math inline">\alpha = 1</span> recuperamos la cerradura
+bajo la suma (<span class="math inline">x + y \in S</span>), y al fijar
+<span class="math inline">x = \mathbf{0}</span> recuperamos la cerradura
+bajo producto escalar (<span class="math inline">\alpha y \in
+S</span>).</p>
+<h3  id="demostraciones-de-subespacios-y-contraejemplos">2.3.
+Demostraciones de Subespacios y Contraejemplos</h3>
+<h4 id="matrices-simétricas-en-mathbbrn-times-n">2.3.1. Matrices
+simétricas en <span class="math inline">\mathbb{R}^{n \times
+n}</span></h4>
+<p>Consideremos como espacio total <span class="math inline">V =
+\mathbb{R}^{n \times n}</span> (todas las matrices cuadradas reales de
+tamaño <span class="math inline">n \times n</span>) y definamos el
+subconjunto <span class="math inline">S = \{A \in \mathbb{R}^{n \times
+n} : A = A^T\}</span> donde <span class="math inline">S</span> es el
+conjunto de todas las matrices simétricas de orden <span
+class="math inline">n</span>, es decir, aquellas matrices cuadradas que
+no cambian cuando las trasponemos. Queremos verificar si sumar o escalar
+matrices simétricas siempre produce otra matriz simétrica, para ello
+verificamos las siguientes propiedades:</p>
+<ul>
+<li><p><strong>No vacío:</strong> Tomemos la matriz nula <span
+class="math inline">O \in \mathbb{R}^{n \times n}</span> (llena de
+ceros). Al intercambiar sus filas por columnas sigue siendo la matriz
+llena de ceros (<span class="math inline">O^T = O</span>). Esto quiere
+decir que la matriz nula cumple la regla de simetría, por lo que <span
+class="math inline">O \in S</span> y el conjunto <span
+class="math inline">S</span> es un conjunto no vacío (<span
+class="math inline">S \neq \emptyset</span>).</p></li>
+<li><p><strong>Cerradura lineal:</strong> Tomemos dos matrices
+cualesquiera <span class="math inline">A, B \in S</span> (esto quiere
+decir que ambas son simétricas, por lo que sabemos por hipótesis que
+<span class="math inline">A^T = A</span> y <span class="math inline">B^T
+= B</span>) y un número real cualquiera <span class="math inline">\alpha
+\in \mathbb{R}</span>. Queremos comprobar si la nueva matriz <span
+class="math inline">A + \alpha B</span> también es simétrica, es decir,
+si su traspuesta es igual a ella misma. Aplicando la propiedad de
+linealidad de la transposición:</p></li>
+</ul>
+<p><span class="math display">(A + \alpha B)^T = A^T + \alpha B^T = A +
+\alpha B</span></p>
+<p>Esto quiere decir que al trasponer la combinación <span
+class="math inline">A + \alpha B</span> recuperamos exactamente la misma
+matriz original. Por lo tanto, <span class="math inline">A + \alpha B
+\in S</span>, lo que demuestra que las matrices simétricas forman un
+subespacio vectorial de <span class="math inline">\mathbb{R}^{n \times
+n}</span>.</p>
+<h4 id="polinomios-de-grado-menor-o-igual-a-n-mathbbp_n-en-ca-b">2.3.2.
+Polinomios de grado menor o igual a <span class="math inline">n</span>
+(<span class="math inline">\mathbb{P}_n</span>) en <span
+class="math inline">C[a, b]</span></h4>
+<p>Sea <span class="math inline">V = C[a, b]</span> el espacio de todas
+las funciones continuas en el intervalo <span class="math inline">[a,
+b]</span>, y sea el conjunto <span class="math inline">S = \mathbb{P}_n
+= \{p : \deg(p) \le n\}</span>, que representa el conjunto de todos los
+polinomios cuyo grado es a lo sumo <span class="math inline">n</span>
+(incluyendo constantes y polinomios de grado menor) verificamos:</p>
+<ul>
+<li><p><strong>No vacío:</strong> El polinomio nulo <span
+class="math inline">p_0(x) \equiv 0</span> es una función continua y
+pertenece por convenio a <span class="math inline">\mathbb{P}_n</span>.
+Esto quiere decir que el vector cero del espacio vive dentro de <span
+class="math inline">S</span>, por lo que <span class="math inline">S
+\neq \emptyset</span>.</p></li>
+<li><p><strong>Cerradura lineal:</strong> Sean dos polinomios
+cualesquiera <span class="math inline">p(x) = \sum_{k=0}^n c_k
+x^k</span> y <span class="math inline">q(x) = \sum_{k=0}^n d_k
+x^k</span> que pertenezcan a <span
+class="math inline">\mathbb{P}_n</span>, junto con un escalar <span
+class="math inline">\alpha \in \mathbb{R}</span>. Al formar la
+combinación <span class="math inline">(p + \alpha q)(x) = \sum_{k=0}^n
+(c_k + \alpha d_k) x^k</span>, observamos que la mayor potencia de <span
+class="math inline">x</span> que puede aparecer sigue siendo <span
+class="math inline">x^n</span> (incluso si los coeficientes de <span
+class="math inline">x^n</span> se cancelan entre sí, el grado disminuye
+y sigue siendo menor o igual a <span class="math inline">n</span>). Esto
+quiere decir que la combinación nunca supera el grado <span
+class="math inline">n</span>, por lo que <span class="math inline">p +
+\alpha q \in \mathbb{P}_n</span> y queda demostrado que <span
+class="math inline">\mathbb{P}_n</span> es un subespacio de <span
+class="math inline">C[a, b]</span>.</p></li>
+</ul>
+<h4 id="intersección-de-dos-subespacios-s_1-cap-s_2">2.3.3. Intersección
+de dos subespacios (<span class="math inline">S_1 \cap S_2</span>)</h4>
+<p>Supongamos que <span class="math inline">S_1 \le V</span> y <span
+class="math inline">S_2 \le V</span> son dos subespacios vectoriales de
+un mismo espacio <span class="math inline">V</span>. Su intersección
+<span class="math inline">S_1 \cap S_2</span> representa el conjunto de
+todos los vectores que cumplen simultáneamente las condiciones de <span
+class="math inline">S_1</span> y las condiciones de <span
+class="math inline">S_2</span>.</p>
+<ul>
+<li><p><strong>No vacío:</strong> Como tanto <span
+class="math inline">S_1</span> como <span class="math inline">S_2</span>
+son subespacios, el vector nulo <span
+class="math inline">\mathbf{0}</span> pertenece obligatoriamente a <span
+class="math inline">S_1</span> y también pertenece a <span
+class="math inline">S_2</span>. Esto quiere decir que <span
+class="math inline">\mathbf{0}</span> está en ambos conjuntos a la vez
+(<span class="math inline">\mathbf{0} \in S_1 \cap S_2</span>),
+asegurando que la intersección nunca es vacía.</p></li>
+<li><p><strong>Cerradura lineal:</strong> Tomemos dos vectores <span
+class="math inline">x, y \in S_1 \cap S_2</span> y un escalar <span
+class="math inline">\alpha \in \mathbb{F}</span>. Que <span
+class="math inline">x</span> e <span class="math inline">y</span> estén
+en la intersección quiere decir que ambos pertenecen a <span
+class="math inline">S_1</span> y ambos pertenecen a <span
+class="math inline">S_2</span>. Como <span
+class="math inline">S_1</span> es subespacio, la combinación <span
+class="math inline">x + \alpha y</span> permanece dentro de <span
+class="math inline">S_1</span>; del mismo modo, como <span
+class="math inline">S_2</span> es subespacio, <span
+class="math inline">x + \alpha y</span> también permanece dentro de
+<span class="math inline">S_2</span>. Al pertenecer a los dos conjuntos
+simultáneamente, concluimos que <span class="math inline">x + \alpha y
+\in S_1 \cap S_2</span>, demostrando que la intersección de subespacios
+siempre es un subespacio.</p></li>
+</ul>
+<h4 id="polinomios-de-grado-exactamente-n">2.3.4. Polinomios de grado
+exactamente <span class="math inline">n</span></h4>
+<p>Consideremos el conjunto <span class="math inline">W_n = \{p :
+\deg(p) = n\}</span>, formado exclusivamente por los polinomios cuyo
+grado es exactamente igual a <span class="math inline">n</span>. Este
+conjunto no es un subespacio vectorial por dos razones: primero, el
+polinomio nulo no tiene grado <span class="math inline">n</span> (así
+que el origen no pertenece al conjunto); segundo, falla la cerradura
+bajo la suma.</p>
+<p>Para verlo con un ejemplo numérico concreto para <span
+class="math inline">n = 2</span> (polinomios cuadráticos), consideremos
+los polinomios <span class="math inline">p(x) = x^2 + 3x</span> y <span
+class="math inline">q(x) = -x^2 + 5</span>. Ambos pertenecen a <span
+class="math inline">W_2</span> porque ambos tienen grado exactamente
+igual a <span class="math inline">2</span>. Sin embargo, al
+sumarlos:</p>
+<p><span class="math display">(p + q)(x) = (x^2 + 3x) + (-x^2 + 5) = 3x
++ 5</span></p>
+<p>El término cuadrático se cancela y el polinomio resultante tiene
+grado <span class="math inline">1 \neq 2</span>, saliéndose por completo
+del conjunto <span class="math inline">W_2</span>.</p>
+<h4 id="unión-de-dos-subespacios-s_1-cup-s_2">2.3.5. Unión de dos
+subespacios (<span class="math inline">S_1 \cup S_2</span>)</h4>
+<p>A diferencia de la intersección, la unión de dos subespacios
+vectoriales no es en general un subespacio vectorial. Para comprobarlo
+en el plano <span class="math inline">V = \mathbb{R}^2</span>, tomemos
+el eje horizontal <span class="math inline">S_1 = \{(x, 0)^T : x \in
+\mathbb{R}\}</span> y el eje vertical <span class="math inline">S_2 =
+\{(0, y)^T : y \in \mathbb{R}\}</span>. Ambos ejes pasan por el origen y
+son subespacios de <span class="math inline">\mathbb{R}^2</span>.</p>
+<p>Consideremos el vector <span class="math inline">u = (1, 0)^T</span>
+(que está en <span class="math inline">S_1</span>, por lo tanto
+pertenece a la unión <span class="math inline">S_1 \cup S_2</span>) y el
+vector <span class="math inline">v = (0, 1)^T</span> (que está en <span
+class="math inline">S_2</span>, por lo tanto también pertenece a la
+unión <span class="math inline">S_1 \cup S_2</span>). Sin embargo, al
+sumarlos:</p>
+<p><span class="math display">u + v = \begin{pmatrix} 1 \\ 0
+\end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 1
+\\ 1 \end{pmatrix}</span></p>
+<p>El vector resultante <span class="math inline">(1, 1)^T</span> no
+tiene ninguna coordenada igual a cero, así que no pertenece ni al eje
+horizontal ni al eje vertical (<span class="math inline">u + v \notin
+S_1 \cup S_2</span>), violando la cerradura bajo la suma.</p>
+<h2 
+id="combinaciones-lineales-independencia-lineal-bases-y-dimensión">3.
+Combinaciones Lineales, Independencia Lineal, Bases y Dimensión</h2>
+<p>Disponer de un espacio vectorial <span class="math inline">V</span>
+con infinitos elementos plantea un problema operativo inmediato: es
+imposible almacenar o manipular explícitamente cada vector por separado.
+Necesitamos encontrar un conjunto finito de «bloques constructivos»
+elementales a partir de los cuales pueda ensamblarse cualquier vector
+del espacio sin redundancias ni ambigüedades.</p>
+<h3  id="espacio-generado-e-independencia-lineal">3.1. Espacio Generado e
+Independencia Lineal</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 9:</strong> Combinación Lineal, Espacio
+Generado e Independencia Lineal</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial sobre
+<span class="math inline">\mathbb{F}</span> y sea <span
+class="math inline">S = \{v_1, v_2, \dots, v_k\} \subseteq V</span> un
+conjunto finito de vectores:</p>
+<ol type="1">
+<li><strong>Combinación lineal y Espacio generado:</strong> Todo vector
+de la forma <span class="math inline">v = \sum_{i=1}^k \alpha_i
+v_i</span> con escalares <span class="math inline">\alpha_i \in
+\mathbb{F}</span> es una <strong>combinación lineal</strong> de los
+elementos de <span class="math inline">S</span>. El conjunto de todas
+las combinaciones lineales posibles se denomina <strong>espacio
+generado</strong> (o expandido) por <span
+class="math inline">S</span>:</li>
+</ol>
+<p><span class="math display">\operatorname{span}(S) =
+\operatorname{exp}(S) = \left\{ v \in V : v = \sum_{i=1}^k \alpha_i
+v_i,\; \alpha_i \in \mathbb{F} \right\}</span></p>
+<ol type="1">
+<li><strong>Independencia lineal:</strong> El conjunto <span
+class="math inline">S = \{v_1, v_2, \dots, v_k\}</span> es
+<strong>linealmente independiente (LI)</strong> si la única combinación
+lineal que produce el vector nulo es la combinación trivial con todos
+los coeficientes iguales a cero:</li>
+</ol>
+<p><span class="math display">\sum_{i=1}^k \alpha_i v_i = \mathbf{0}
+\implies \alpha_1 = \alpha_2 = \dots = \alpha_k = 0</span></p>
+<p>Si existe al menos un escalar <span class="math inline">\alpha_i \neq
+0</span> tal que <span class="math inline">\sum_{i=1}^k \alpha_i v_i =
+\mathbf{0}</span>, el conjunto se denomina <strong>linealmente
+dependiente (LD)</strong>.</p>
+  </div>
+</div>
+<p>El espacio generado <span
+class="math inline">\operatorname{span}(S)</span> es el catálogo
+completo de todo lo que podemos fabricar mezclando los vectores de <span
+class="math inline">S</span> en distintas proporciones ( <span
+class="math inline">\operatorname{span}(S)</span> siempre constituye un
+subespacio vectorial de <span class="math inline">V</span>, pues sumar
+dos mezclas sigue siendo una mezcla de los mismos ingredientes y fijar
+todos los pesos en cero entrega <span
+class="math inline">\mathbf{0}</span>). Por su parte, la independencia
+lineal mide la ausencia de redundancia, esto quiere decir que ningún
+vector de la lista puede fabricarse combinando los demás. Si algún
+vector fuera redundante, podríamos restarlo de la combinación que lo
+produce y obtener el vector nulo usando pesos distintos de cero.</p>
+<p>Para visualizar ambos conceptos es util usar una cocina como
+analogía: imagine que se desea preparar masas de arepa y se dispone del
+conjunto de ingredientes <span class="math inline">S =
+\{v_{\text{agua}}, v_{\text{sal}}, v_{\text{harina}}\}</span>. Combinar
+linealmente <span class="math inline">\alpha_1 v_{\text{agua}} +
+\alpha_2 v_{\text{sal}} + \alpha_3 v_{\text{harina}}</span> equivale a
+mezclar cantidades proporcionales de cada ingrediente (el amasado es
+lineal, a diferencia de asar la arepa en el budare, que es un proceso
+físico no lineal):</p>
+<ul>
+<li><p>El espacio generado <span
+class="math inline">\operatorname{span}(S)</span> contiene todas las
+mezclas posibles: masa tradicional para arepa, masa más aguada para
+bollitos, masa desabrida (fijando <span class="math inline">\alpha_2 =
+0</span>), e incluso agua pura (<span class="math inline">\alpha_2 =
+\alpha_3 = 0</span>) o sal sola (<span class="math inline">\alpha_1 =
+\alpha_3 = 0</span>). Sin embargo, una «arepa oriental dulce» cae fuera
+de <span class="math inline">\operatorname{span}(S)</span> porque el
+azúcar no pertenece a la despensa <span
+class="math inline">S</span>.</p></li>
+<li><p>Si ahora se añade a la mesa un cuarto recipiente con agua salada
+(<span class="math inline">v_{\text{agua salada}}</span>), el espacio
+generado no crece en absoluto, porque el agua salada ya podía fabricarse
+mezclando agua y sal (<span class="math inline">v_{\text{agua salada}} =
+\beta_1 v_{\text{agua}} + \beta_2 v_{\text{sal}}</span>). El nuevo
+conjunto de elementos se vuelve linealmente dependiente, pues <span
+class="math inline">1 \cdot v_{\text{agua salada}} - \beta_1
+v_{\text{agua}} - \beta_2 v_{\text{sal}} = \mathbf{0}</span>.</p></li>
+</ul>
+<h3  id="verificación-de-independencia-y-dependencia-lineal">3.2.
+Verificación de Independencia y Dependencia Lineal</h3>
+<p>Analicemos paso a paso dos casos matemáticos concretos para dominar
+el procedimiento de verificación:</p>
+<h4 id="un-conjunto-linealmente-dependiente-en-mathbbr2">3.2.1. Un
+Conjunto Linealmente Dependiente en <span
+class="math inline">\mathbb{R}^2</span></h4>
+<p>Consideremos el conjunto <span class="math inline">S_1 = \left\{
+\begin{pmatrix} 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 0 \\ 1
+\end{pmatrix}, \begin{pmatrix} 2 \\ 2 \end{pmatrix} \right\} \subseteq
+\mathbb{R}^2</span>. Para determinar si es LI o LD, planteamos la
+ecuación vectorial de combinación lineal igualada al vector nulo:</p>
+<p><span class="math display">\alpha_1 \begin{pmatrix} 1 \\ 0
+\end{pmatrix} + \alpha_2 \begin{pmatrix} 0 \\ 1 \end{pmatrix} + \alpha_3
+\begin{pmatrix} 2 \\ 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0
+\end{pmatrix}</span></p>
+<p>Al operar componente a componente, obtenemos un sistema de dos
+ecuaciones lineales con tres incógnitas:</p>
+<p><span class="math display">\begin{cases} \alpha_1 + 2\alpha_3 = 0
+\implies \alpha_1 = -2\alpha_3 \\ \alpha_2 + 2\alpha_3 = 0 \implies
+\alpha_2 = -2\alpha_3 \end{cases}</span></p>
+<p>Aquí <span class="math inline">\alpha_3</span> actúa como variable
+libre y puede tomar cualquier valor distinto de cero. Si elegimos, por
+ejemplo, <span class="math inline">\alpha_3 = -1</span>, obtenemos <span
+class="math inline">\alpha_1 = 2</span> y <span
+class="math inline">\alpha_2 = 2</span>. Comprobamos la combinación:</p>
+<p><span class="math display">2 \begin{pmatrix} 1 \\ 0 \end{pmatrix} + 2
+\begin{pmatrix} 0 \\ 1 \end{pmatrix} - 1 \begin{pmatrix} 2 \\ 2
+\end{pmatrix} = \begin{pmatrix} 2 + 0 - 2 \\ 0 + 2 - 2 \end{pmatrix} =
+\begin{pmatrix} 0 \\ 0 \end{pmatrix}</span></p>
+<p>Como encontramos escalares no nulos (<span
+class="math inline">\alpha_1 = 2, \alpha_2 = 2, \alpha_3 = -1</span>)
+que producen el vector nulo, concluimos que <span
+class="math inline">S_1</span> es linealmente dependiente (el tercer
+vector es redundante porque es combinación de los dos primeros).</p>
+<h4 id="un-conjunto-linealmente-independiente-en-mathbbp_2">3.2.2. Un
+Conjunto Linealmente Independiente en <span
+class="math inline">\mathbb{P}_2</span></h4>
+<p>Consideremos ahora los tres monomios básicos <span
+class="math inline">S_2 = \{1, x, x^2\}</span> dentro del espacio de
+polinomios cuadráticos <span class="math inline">\mathbb{P}_2</span>.
+Planteamos la combinación lineal igualada al polinomio nulo (el
+polinomio que vale cero para todo número real <span
+class="math inline">x \in \mathbb{R}</span>):</p>
+<p><span class="math display">a_0 \cdot 1 + a_1 x + a_2 x^2 = 0 \qquad
+\forall x \in \mathbb{R}</span></p>
+<p>Para demostrar que la única solución es <span class="math inline">a_0
+= a_1 = a_2 = 0</span>, evaluamos la identidad en tres valores
+particulares de <span class="math inline">x</span>:</p>
+<ol type="1">
+<li>Evaluando en <span class="math inline">x = 0</span>: <span
+class="math inline">a_0 + a_1(0) + a_2(0)^2 = 0 \implies a_0 =
+0</span>.</li>
+<li>Evaluando en <span class="math inline">x = 1</span> (ya sabiendo que
+<span class="math inline">a_0 = 0</span>): <span
+class="math inline">a_1(1) + a_2(1)^2 = 0 \implies a_1 + a_2 =
+0</span>.</li>
+<li>Evaluando en <span class="math inline">x = -1</span>: <span
+class="math inline">a_1(-1) + a_2(-1)^2 = 0 \implies -a_1 + a_2 =
+0</span>.</li>
+</ol>
+<p>Sumando las dos últimas ecuaciones obtenemos <span
+class="math inline">2a_2 = 0 \implies a_2 = 0</span>, y sustituyendo de
+vuelta resulta <span class="math inline">a_1 = 0</span>. Como la única
+forma de obtener el polinomio nulo es eligiendo <span
+class="math inline">a_0 = a_1 = a_2 = 0</span>, concluimos que <span
+class="math inline">\{1, x, x^2\}</span> es linealmente
+independiente.</p>
+<h3  id="bases-unicidad-de-coordenadas-y-dimensión">3.3. Bases, Unicidad
+de Coordenadas y Dimensión</h3>
+<p>Cuando un conjunto de vectores logra cubrir todo el espacio sin
+contener ni un solo elemento redundante, alcanza el equilibrio óptimo de
+representación. Separamos formalmente la definición de base y dimensión
+del teorema que garantiza la unicidad de las coordenadas.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 10:</strong> Base y Dimensión de un
+Espacio Vectorial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">V</span> un espacio vectorial sobre
+<span class="math inline">\mathbb{F}</span>:</p>
+<ol type="1">
+<li><p><strong>Base:</strong> Un conjunto finito <span
+class="math inline">B = \{v_1, v_2, \dots, v_n\} \subseteq V</span> es
+una <strong>base</strong> de <span class="math inline">V</span> si
+cumple simultáneamente dos condiciones: <span
+class="math inline">B</span> es linealmente independiente y genera todo
+el espacio (<span class="math inline">\operatorname{span}(B) =
+V</span>).</p></li>
+<li><p><strong>Dimensión:</strong> Todas las bases de un espacio
+vectorial finitamente generado poseen exactamente el mismo número de
+elementos <span class="math inline">n</span>, llamado
+<strong>dimensión</strong> de <span class="math inline">V</span> y
+denotado <span class="math inline">\dim(V) = n</span> (por convenio,
+<span class="math inline">\dim(\{\mathbf{0}\}) = 0</span>). Si no existe
+ningún conjunto finito que genere <span class="math inline">V</span>, se
+dice que <span class="math inline">V</span> tiene <strong>dimensión
+infinita</strong> (<span class="math inline">\dim(V) =
+\infty</span>).</p></li>
+</ol>
+  </div>
+</div>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 2:</strong> Unicidad de las Coordenadas en
+una Base</span>
+  </div>
+  <div class="callout-content">
+<p>Si <span class="math inline">B = \{v_1, v_2, \dots, v_n\}</span> es
+una base de un espacio vectorial <span class="math inline">V</span>
+sobre <span class="math inline">\mathbb{F}</span>, entonces cada vector
+<span class="math inline">v \in V</span> se escribe de <strong>manera
+única</strong> como combinación lineal de los elementos de <span
+class="math inline">B</span>:</p>
+<p><span class="math display">v = \sum_{i=1}^n \alpha_i v_i</span></p>
+<p>Los escalares únicos <span class="math inline">(\alpha_1, \alpha_2,
+\dots, \alpha_n)^T \in \mathbb{F}^n</span> se denominan
+<strong>coordenadas</strong> del vector <span
+class="math inline">v</span> respecto a la base <span
+class="math inline">B</span>.</p>
+  </div>
+</div>
+<p>Una base es el «kit mínimo e indispensable» de bloques básicos
+necesarios para construir absolutamente cualquier elemento de <span
+class="math inline">V</span> sin que sobre ni falte ninguna pieza. Para
+visualizarlo, imagine que desea llegar a cualquier punto de un mapa
+plano (<span class="math inline">\mathbb{R}^2</span>):</p>
+<ul>
+<li><p>Si solo dispone de movimiento horizontal (Este-Oeste), quedará
+atrapado en una línea recta y jamás podrá subir ni bajar: le falta un
+bloque (no genera todo el espacio).</p></li>
+<li><p>Si dispone de movimiento horizontal, movimiento vertical y además
+un desplazamiento diagonal (Noreste), el movimiento diagonal sobra
+porque ya podía lograrlo combinando pasos horizontales y verticales: le
+sobra un bloque (es redundante o linealmente dependiente).</p></li>
+<li><p>El conjunto formado únicamente por <span
+class="math inline">\{\text{horizontal}, \text{vertical}\}</span> tiene
+lo justo y necesario: es una base, y como posee <span
+class="math inline">2</span> elementos, la dimensión del plano es <span
+class="math inline">2</span>.</p></li>
+</ul>
+<p>Un mismo espacio vectorial no tiene una única base; cualquier par de
+direcciones que no apunten sobre la misma línea sirve como base del
+plano. Por ejemplo:</p>
+<ul>
+<li><strong>Base canónica de <span
+class="math inline">\mathbb{R}^2</span>:</strong> El conjunto <span
+class="math inline">B_1 = \left\{ \begin{pmatrix} 1 \\ 0 \end{pmatrix},
+\begin{pmatrix} 0 \\ 1 \end{pmatrix} \right\}</span> es independiente y
+genera cualquier vector <span class="math inline">\begin{pmatrix} 5 \\
+-3 \end{pmatrix}</span> mediante los pesos únicos <span
+class="math inline">(5, -3)</span>:</li>
+</ul>
+<p><span class="math display">5 \begin{pmatrix} 1 \\ 0 \end{pmatrix} +
+(-3) \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 5 \\ -3
+\end{pmatrix}</span></p>
+<ul>
+<li><strong>Una base «inclinada» en <span
+class="math inline">\mathbb{R}^2</span>:</strong> El conjunto <span
+class="math inline">B_2 = \left\{ \begin{pmatrix} 1 \\ 1 \end{pmatrix},
+\begin{pmatrix} 1 \\ -1 \end{pmatrix} \right\}</span> también es una
+base de <span class="math inline">\mathbb{R}^2</span>. Para fabricar el
+mismo vector <span class="math inline">\begin{pmatrix} 5 \\ -3
+\end{pmatrix}</span> con esta base, resolvemos <span
+class="math inline">\alpha \begin{pmatrix} 1 \\ 1 \end{pmatrix} + \beta
+\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 5 \\ -3
+\end{pmatrix}</span>, obteniendo el sistema <span
+class="math inline">\alpha + \beta = 5</span> y <span
+class="math inline">\alpha - \beta = -3</span>, cuya única solución es
+<span class="math inline">\alpha = 1</span> y <span
+class="math inline">\beta = 4</span>:</li>
+</ul>
+<p><span class="math display">1 \begin{pmatrix} 1 \\ 1 \end{pmatrix} + 4
+\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ 1
+\end{pmatrix} + \begin{pmatrix} 4 \\ -4 \end{pmatrix} = \begin{pmatrix}
+5 \\ -3 \end{pmatrix}</span></p>
+<p>Los números <span class="math inline">(1, 4)</span> son las
+coordenadas únicas de ese vector en la base <span
+class="math inline">B_2</span>.</p>
+<ul>
+<li><p><strong>Conjuntos que fallan como base:</strong> En <span
+class="math inline">\mathbb{R}^3</span>, el conjunto <span
+class="math inline">\left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix},
+\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \right\}</span> es linealmente
+independiente pero no es base porque cualquier combinación suya deja la
+tercera coordenada en <span class="math inline">0</span>, haciendo
+imposible fabricar vectores con altura como <span
+class="math inline">\begin{pmatrix} 1 \\ 1 \\ 5
+\end{pmatrix}</span>.</p></li>
+<li><p><strong>Base canónica de polinomios <span
+class="math inline">\mathbb{P}_n</span>:</strong> En <span
+class="math inline">\mathbb{P}_2</span>, el conjunto <span
+class="math inline">B = \{1, x, x^2\}</span> es una base de <span
+class="math inline">3</span> elementos (cualquier polinomio <span
+class="math inline">7 - 4x + 3x^2</span> tiene coordenadas únicas <span
+class="math inline">(7, -4, 3)</span>), por lo que <span
+class="math inline">\dim(\mathbb{P}_2) = 3</span>. En general, <span
+class="math inline">\dim(\mathbb{P}_n) = n + 1</span>.</p></li>
+</ul>
+<p>El contraste entre dimensión finita e infinita gobierna la simulación
+computacional: mientras <span class="math inline">\mathbb{R}^n</span> y
+<span class="math inline">\mathbb{P}_n</span> tienen dimensión finita,
+el espacio de funciones continuas <span class="math inline">C[a,
+b]</span> posee dimensión infinita porque ningún conjunto finito de
+funciones puede generar todas las curvas continuas posibles. Cuando
+aproximamos una función continua <span class="math inline">f \in C[a,
+b]</span> mediante un polinomio <span class="math inline">p \in
+\mathbb{P}_n</span>, estamos discretizando el problema: proyectamos un
+objeto de un espacio continuo de dimensión infinita sobre un subespacio
+de dimensión finita <span class="math inline">n + 1</span> manipulable
+por un computador.</p>
+<h3  id="demostración-de-la-unicidad-de-coordenadas">3.4. Demostración de
+la Unicidad de Coordenadas</h3>
+<p>Para demostrar el Teorema 2 por reducción al absurdo, suponemos que
+un mismo vector <span class="math inline">v \in V</span> admite dos
+descomposiciones aparentemente distintas en la base <span
+class="math inline">B = \{v_1, v_2, \dots, v_n\}</span>:</p>
+<p><span class="math display">v = \sum_{i=1}^n \alpha_i v_i \qquad
+\text{y} \qquad v = \sum_{i=1}^n \beta_i v_i</span></p>
+<p>El objetivo es probar que los coeficientes <span
+class="math inline">\alpha_i</span> y los coeficientes <span
+class="math inline">\beta_i</span> tienen que ser idénticos uno por uno.
+Para ello, restamos ambas igualdades miembro a miembro y agrupamos los
+términos semejantes usando la distributividad del espacio vectorial:</p>
+<p><span class="math display">\mathbf{0} = v - v = \sum_{i=1}^n \alpha_i
+v_i - \sum_{i=1}^n \beta_i v_i = \sum_{i=1}^n (\alpha_i - \beta_i)
+v_i</span></p>
+<p>Ahora observamos esta última ecuación: tenemos una combinación lineal
+de los vectores <span class="math inline">v_1, \dots, v_n</span> que da
+como resultado el vector nulo <span
+class="math inline">\mathbf{0}</span>. Como <span
+class="math inline">B</span> es una base, sabemos por definición que sus
+vectores son linealmente independientes, lo cual obliga a que todos los
+escalares que acompañan a los vectores en una suma nula sean iguales a
+cero:</p>
+<p><span class="math display">\alpha_i - \beta_i = 0 \implies \alpha_i =
+\beta_i \quad \forall i = 1, 2, \dots, n</span></p>
+<p>Esto demuestra que no pueden existir dos representaciones distintas:
+las coordenadas de cualquier vector en una base son absolutamente
+únicas.</p>
+<h2  id="transformaciones-lineales-núcleo-e-imagen">4. Transformaciones
+Lineales, Núcleo e Imagen</h2>
+<p>Una vez establecidos los espacios vectoriales donde viven los datos,
+necesitamos estudiar las funciones que transforman vectores de un
+espacio de partida <span class="math inline">V</span> en vectores de un
+espacio de llegada <span class="math inline">W</span> preservando
+intacta la estructura de combinaciones lineales.</p>
+<h3 
+id="definición-de-transformación-lineal-y-representación-matricial">4.1.
+Definición de Transformación Lineal y Representación Matricial</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 11:</strong> Transformación Lineal</span>
+  </div>
+  <div class="callout-content">
+<p>Sean <span class="math inline">V</span> y <span
+class="math inline">W</span> dos espacios vectoriales sobre un mismo
+cuerpo <span class="math inline">\mathbb{F}</span>. Una aplicación <span
+class="math inline">T : V \to W</span> es una <strong>transformación
+lineal</strong> (u operador lineal) si preserva las combinaciones
+lineales, es decir, si satisface:</p>
+<p><span class="math display">\forall x, y \in V,\; \forall \alpha \in
+\mathbb{F}: \quad T(x + \alpha y) = T(x) + \alpha T(y)</span></p>
+<p>equivalentemente expresado mediante las dos propiedades separadas
+<span class="math inline">T(x + y) = T(x) + T(y)</span>
+(<strong>aditividad</strong>) y <span class="math inline">T(\alpha x) =
+\alpha T(x)</span> (<strong>homogeneidad</strong>).</p>
+  </div>
+</div>
+<p>Una transformación lineal es una máquina de procesamiento en la que
+da exactamente lo mismo mezclar y escalar las entradas antes de pasarlas
+por la máquina que pasar cada entrada por separado y mezclar luego los
+resultados. En espacios de dimensión finita (<span
+class="math inline">\mathbb{F}^n \to \mathbb{F}^m</span>), toda
+transformación lineal se representa mediante la multiplicación por una
+matriz <span class="math inline">A \in \mathbb{F}^{m \times n}</span> en
+la forma <span class="math inline">T(x) = Ax</span>. En espacios
+funcionales de dimensión infinita, ejemplos clásicos de transformaciones
+lineales son el operador de derivación <span class="math inline">D(f) =
+f&#39;</span> y el operador de integración <span
+class="math inline">(Tf)(x) = \int_0^x f(t)\,dt</span>.</p>
+<h3  id="imagen-núcleo-y-caracterización-de-inyectividad">4.2. Imagen,
+Núcleo y Caracterización de Inyectividad</h3>
+<p>Al aplicar una transformación <span class="math inline">T : V \to
+W</span> sobre todos los vectores de <span class="math inline">V</span>,
+distinguimos dos subconjuntos críticos:</p>
+<ul>
+<li>El conjunto de salidas que efectivamente logramos alcanzar en <span
+class="math inline">W</span>.</li>
+<li>El conjunto de entradas de <span class="math inline">V</span> que la
+transformación aniquila enviándolas al cero de <span
+class="math inline">W</span>.</li>
+</ul>
+<p>Separamos la definición formal de estos dos conjuntos del teorema que
+recoge sus propiedades estructurales.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 12:</strong> Imagen (Alcance) y Núcleo
+(Kernel)</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">T : V \to W</span> una transformación
+lineal entre espacios vectoriales sobre <span
+class="math inline">\mathbb{F}</span>:</p>
+<ol type="1">
+<li><strong>Imagen o alcance (<span
+class="math inline">\operatorname{Im}(T)</span> o <span
+class="math inline">R(T)</span>):</strong> Es el subconjunto de vectores
+del espacio de llegada <span class="math inline">W</span> que son
+resultado de aplicar <span class="math inline">T</span> a al menos un
+vector de <span class="math inline">V</span>:</li>
+</ol>
+<p><span class="math display">\operatorname{Im}(T) = \{ y \in W :
+\exists\, x \in V \text{ tal que } y = T(x) \}</span></p>
+<p>Para la transformación matricial <span class="math inline">T(x) =
+Ax</span> (<span class="math inline">A \in \mathbb{F}^{m \times
+n}</span>), la imagen <span class="math inline">R(A)</span> coincide con
+el <strong>espacio columna</strong> de <span
+class="math inline">A</span>: <span class="math inline">R(A) =
+\operatorname{span}\{a_1, a_2, \dots, a_n\} \le \mathbb{F}^m</span>.</p>
+<ol type="1">
+<li><strong>Núcleo o kernel (<span class="math inline">\ker(T)</span> o
+<span class="math inline">N(T)</span>):</strong> Es el subconjunto de
+vectores del espacio de partida <span class="math inline">V</span> que
+la transformación envía al vector nulo de <span
+class="math inline">W</span>:</li>
+</ol>
+<p><span class="math display">\ker(T) = \{ x \in V : T(x) = \mathbf{0}_W
+\}</span></p>
+<p>Para una matriz <span class="math inline">A \in \mathbb{F}^{m \times
+n}</span>, el núcleo <span class="math inline">N(A) = \{ x \in
+\mathbb{F}^n : Ax = \mathbf{0} \}</span> es el conjunto solución del
+sistema homogéneo asociado.</p>
+  </div>
+</div>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 3:</strong> Propiedades Estructurales y
+Caracterización de Inyectividad</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">T : V \to W</span> una transformación
+lineal entre espacios vectoriales sobre <span
+class="math inline">\mathbb{F}</span>. Entonces se cumple que:</p>
+<ol type="1">
+<li><p><span class="math inline">T(\mathbf{0}_V) =
+\mathbf{0}_W</span>.</p></li>
+<li><p><span class="math inline">\operatorname{Im}(T)</span> es un
+subespacio vectorial de <span class="math inline">W</span> (<span
+class="math inline">\operatorname{Im}(T) \le W</span>).</p></li>
+<li><p><span class="math inline">\ker(T)</span> es un subespacio
+vectorial de <span class="math inline">V</span> (<span
+class="math inline">\ker(T) \le V</span>).</p></li>
+<li><p><span class="math inline">T</span> es <strong>inyectiva</strong>
+(uno a uno) si y solo si su núcleo contiene únicamente al vector
+nulo:</p></li>
+</ol>
+<p><span class="math display">T \text{ es inyectiva} \iff \ker(T) =
+\{\mathbf{0}_V\}</span></p>
+  </div>
+</div>
+<p>Imagina que <span class="math inline">T : V \to W</span> es una
+máquina procesadora que recibe un vector <span
+class="math inline">x</span> de entrada y entrega un vector transformado
+<span class="math inline">y = T(x)</span> de salida. Para evaluar qué
+tan bien trabaja esta máquina, nos hacemos dos preguntas opuestas:</p>
+<ul>
+<li><p><strong>¿Qué puede fabricar la máquina? <span
+class="math inline">\to</span> La Imagen (<span
+class="math inline">\operatorname{Im}(T)</span>):</strong> Si
+introducimos absolutamente todos los vectores posibles de <span
+class="math inline">V</span> en la máquina y guardamos todas las salidas
+obtenidas en <span class="math inline">W</span>, esa colección completa
+de resultados es la imagen (también llamada alcance o rango). A veces la
+máquina logra cubrir todo el espacio <span class="math inline">W</span>,
+y otras veces solo logra producir una parte (por ejemplo, una prensa que
+aplasta objetos tridimensionales sobre una mesa plana tiene como imagen
+únicamente ese plano). En matrices, como <span
+class="math inline">Ax</span> es una combinación lineal de las columnas
+de <span class="math inline">A</span>, la imagen es todo lo que puede
+construirse mezclando sus columnas.</p></li>
+<li><p><strong>¿Qué destruye o aniquila la máquina? <span
+class="math inline">\to</span> El Núcleo o Kernel (<span
+class="math inline">\ker(T)</span>):</strong> Toda máquina lineal
+convierte el vector cero de entrada en el vector cero de salida. Sin
+embargo, muchas máquinas también toman vectores distintos de cero y los
+aplastan hasta convertirlos en cero. La lista completa de todas las
+entradas de <span class="math inline">V</span> que terminan convertidas
+en <span class="math inline">\mathbf{0}_W</span> es el núcleo.</p></li>
+<li><p><strong>¿Qué significa que sea inyectiva (<span
+class="math inline">\ker(T) = \{\mathbf{0}_V\}</span>)?</strong>
+Significa que la máquina no pierde información ni tiene «puntos ciegos».
+Si dos entradas diferentes <span class="math inline">x \neq y</span>
+produjeran exactamente la misma salida <span class="math inline">T(x) =
+T(y)</span>, entonces al restarlas obtendríamos un vector no nulo <span
+class="math inline">x - y \neq \mathbf{0}_V</span> que la máquina
+aniquila (<span class="math inline">T(x - y) = \mathbf{0}_W</span>),
+entrando en el núcleo. Por lo tanto, exigir que el núcleo solo contenga
+al vector cero garantiza que ninguna entrada distinta colapse sobre otra
+y que podamos reconstruir la entrada a partir de la salida sin
+ambigüedad.</p></li>
+</ul>
+<p>Veamos tres ejemplos prácticos paso a paso para aterrizar estos
+conceptos:</p>
+<h4 id="proyección-que-aplasta-el-espacio-3d-contra-el-suelo">4.2.1.
+Proyección que aplasta el espacio 3D contra el suelo</h4>
+<p>Consideremos <span class="math inline">T : \mathbb{R}^3 \to
+\mathbb{R}^3</span> definida por <span class="math inline">T(x_1, x_2,
+x_3)^T = (x_1, x_2, 0)^T</span>, que borra la tercera coordenada (la
+altura). Sin importar qué números introduzcamos, la salida siempre tiene
+un <span class="math inline">0</span> en la tercera fila, por lo que
+jamás produciremos un vector como <span class="math inline">(2, 5,
+9)^T</span>: la imagen es únicamente el plano horizontal <span
+class="math inline">xy</span> (<span class="math inline">\{(x_1, x_2,
+0)^T : x_1, x_2 \in \mathbb{R}\}</span>). Por otro lado, ¿qué vectores
+producen la salida <span class="math inline">(0, 0, 0)^T</span>?
+Aquellos donde <span class="math inline">x_1 = 0</span> y <span
+class="math inline">x_2 = 0</span>, mientras que <span
+class="math inline">x_3</span> puede valer cualquier número real porque
+la máquina igual lo borra: el núcleo es todo el eje vertical <span
+class="math inline">z</span> (<span class="math inline">\{(0, 0, x_3)^T
+: x_3 \in \mathbb{R}\}</span>). Como el núcleo tiene infinitos vectores
+distintos de cero, <span class="math inline">T</span> no es
+inyectiva.</p>
+<h4 id="una-matriz-numérica-concreta">4.2.2. Una matriz numérica
+concreta</h4>
+<p>Sea <span class="math inline">T(x) = Ax</span> con <span
+class="math inline">A = \begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 4
+\end{pmatrix}</span>. La segunda columna <span
+class="math inline">\binom{2}{4}</span> es exactamente el doble de la
+primera <span class="math inline">\binom{1}{2}</span>, así que no aporta
+una dirección nueva: la imagen es la recta</p>
+<p><span class="math display">\operatorname{Im}(A) = \left\{ t
+\begin{pmatrix} 1 \\ 2 \end{pmatrix} : t \in \mathbb{R}
+\right\}</span></p>
+<p>Para hallar el núcleo, resolvemos <span class="math inline">Ax =
+\mathbf{0}</span>, lo que da <span class="math inline">x_1 + 2x_2 = 0
+\implies x_1 = -2x_2</span>; fijando <span class="math inline">t =
+x_2</span>, el núcleo es la recta:</p>
+<p><span class="math display">\ker(A) = \left\{ t \begin{pmatrix} -2 \\
+1 \end{pmatrix} : t \in \mathbb{R} \right\}</span></p>
+<h4 id="el-operador-derivada-en-polinomios">4.2.3. El operador Derivada
+en polinomios</h4>
+<p>En el espacio <span class="math inline">\mathbb{P}_2</span> de
+polinomios <span class="math inline">p(x) = a + bx + cx^2</span>, sea
+<span class="math inline">D(p) = p&#39;(x) = b + 2cx</span>. El núcleo
+de la derivada son todos los polinomios cuya derivada es cero (<span
+class="math inline">b + 2cx = 0</span>), es decir, todos los polinomios
+constantes <span class="math inline">p(x) = a</span>. La imagen es el
+conjunto de todos los polinomios de grado <span class="math inline">\le
+1</span> (<span class="math inline">\mathbb{P}_1</span>), pues al
+derivar una cuadrática siempre obtenemos una recta.</p>
+<h3  id="demostraciones-de-imagen-núcleo-e-inyectividad">4.3.
+Demostraciones de Imagen, Núcleo e Inyectividad</h3>
+<p>Desarrollamos las demostraciones completas para el Teorema 3:</p>
+<h4 id="demostración-de-que-tmathbf0_v-mathbf0_w">4.3.1. Demostración de
+que <span class="math inline">T(\mathbf{0}_V) = \mathbf{0}_W</span></h4>
+<p>Tomemos cualquier vector <span class="math inline">x \in V</span>.
+Por el axioma del opuesto aditivo en <span class="math inline">V</span>,
+escribimos <span class="math inline">\mathbf{0}_V = x + (-1)x</span>.
+Aplicando <span class="math inline">T</span> y utilizando su
+linealidad:</p>
+<p><span class="math display">T(\mathbf{0}_V) = T(x + (-1)x) = T(x) +
+(-1)T(x) = T(x) - T(x) = \mathbf{0}_W</span></p>
+<h4
+id="demostración-de-que-operatornameimt-es-un-subespacio-de-w">4.3.2.
+Demostración de que <span
+class="math inline">\operatorname{Im}(T)</span> es un subespacio de
+<span class="math inline">W</span></h4>
+<ul>
+<li><p><strong>No vacío:</strong> Por el resultado anterior, <span
+class="math inline">\mathbf{0}_W = T(\mathbf{0}_V)</span> con <span
+class="math inline">\mathbf{0}_V \in V</span>, luego <span
+class="math inline">\mathbf{0}_W \in \operatorname{Im}(T)</span> y <span
+class="math inline">\operatorname{Im}(T) \neq \emptyset</span>.</p></li>
+<li><p><strong>Cerradura lineal:</strong> Sean <span
+class="math inline">y_1, y_2 \in \operatorname{Im}(T)</span> y <span
+class="math inline">\alpha \in \mathbb{F}</span>. Por definición de
+imagen, existen vectores <span class="math inline">x_1, x_2 \in V</span>
+tales que <span class="math inline">y_1 = T(x_1)</span> e <span
+class="math inline">y_2 = T(x_2)</span>. Usando la linealidad de <span
+class="math inline">T</span>:</p></li>
+</ul>
+<p><span class="math display">y_1 + \alpha y_2 = T(x_1) + \alpha T(x_2)
+= T(x_1 + \alpha x_2)</span></p>
+<p>Como <span class="math inline">x_1 + \alpha x_2</span> pertenece al
+espacio vectorial <span class="math inline">V</span>, su imagen <span
+class="math inline">T(x_1 + \alpha x_2)</span> pertenece a <span
+class="math inline">\operatorname{Im}(T)</span>, demostrando que <span
+class="math inline">\operatorname{Im}(T) \le W</span>.</p>
+<h4 id="demostración-de-que-kert-es-un-subespacio-de-v">4.3.3.
+Demostración de que <span class="math inline">\ker(T)</span> es un
+subespacio de <span class="math inline">V</span></h4>
+<ul>
+<li><p><strong>No vacío:</strong> Dado que <span
+class="math inline">T(\mathbf{0}_V) = \mathbf{0}_W</span>, se cumple
+<span class="math inline">\mathbf{0}_V \in \ker(T)</span>, luego <span
+class="math inline">\ker(T) \neq \emptyset</span>.</p></li>
+<li><p><strong>Cerradura lineal:</strong> Sean <span
+class="math inline">x_1, x_2 \in \ker(T)</span> (lo que significa <span
+class="math inline">T(x_1) = \mathbf{0}_W</span> y <span
+class="math inline">T(x_2) = \mathbf{0}_W</span>) y sea <span
+class="math inline">\alpha \in \mathbb{F}</span>. Evaluamos <span
+class="math inline">T(x_1 + \alpha x_2)</span>:</p></li>
+</ul>
+<p><span class="math display">T(x_1 + \alpha x_2) = T(x_1) + \alpha
+T(x_2) = \mathbf{0}_W + \alpha \mathbf{0}_W = \mathbf{0}_W</span></p>
+<p>Por tanto, <span class="math inline">x_1 + \alpha x_2 \in
+\ker(T)</span>, demostrando que <span class="math inline">\ker(T) \le
+V</span>.</p>
+<h4
+id="caracterización-de-inyectividad-t-inyectiva-iff-kert-mathbf0_v">4.3.4.
+Caracterización de inyectividad (<span class="math inline">T</span>
+inyectiva <span class="math inline">\iff \ker(T) =
+\{\mathbf{0}_V\}</span>)</h4>
+<ul>
+<li><p><strong>(<span class="math inline">\implies</span>) Si <span
+class="math inline">T</span> es inyectiva, entonces <span
+class="math inline">\ker(T) = \{\mathbf{0}_V\}</span>:</strong> Sabemos
+que <span class="math inline">\mathbf{0}_V \in \ker(T)</span>. Sea <span
+class="math inline">x \in \ker(T)</span> cualquier vector del núcleo;
+entonces <span class="math inline">T(x) = \mathbf{0}_W =
+T(\mathbf{0}_V)</span>. Al ser <span class="math inline">T</span>
+inyectiva, iguales salidas obligan a iguales entradas, por lo que <span
+class="math inline">x = \mathbf{0}_V</span>.</p></li>
+<li><p><strong>(<span class="math inline">\Longleftarrow</span>) Si
+<span class="math inline">\ker(T) = \{\mathbf{0}_V\}</span>, entonces
+<span class="math inline">T</span> es inyectiva:</strong> Supongamos que
+<span class="math inline">T(x) = T(y)</span> para dos vectores <span
+class="math inline">x, y \in V</span>. Restando y aplicando la
+linealidad de <span class="math inline">T</span>:</p></li>
+</ul>
+<p><span class="math display">T(x) - T(y) = \mathbf{0}_W \implies T(x -
+y) = \mathbf{0}_W \implies x - y \in \ker(T)</span></p>
+<p>Como por hipótesis <span class="math inline">\ker(T) =
+\{\mathbf{0}_V\}</span>, necesariamente <span class="math inline">x - y
+= \mathbf{0}_V</span>, es decir, <span class="math inline">x = y</span>,
+probando que <span class="math inline">T</span> es inyectiva.</p>
+<h3 
+id="teorema-de-la-dimensión-rangonulidad-y-rango-de-la-traspuesta">4.4.
+Teorema de la Dimensión (Rango–Nulidad) y Rango de la Traspuesta</h3>
+<p>Dado que tanto <span class="math inline">\operatorname{Im}(T)</span>
+como <span class="math inline">\ker(T)</span> son subespacios
+vectoriales, ambos poseen una dimensión bien definida que recibe un
+nombre propio. Separamos las definiciones de estos números del teorema
+que los vincula.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 13:</strong> Rango y Nulidad</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">T : V \to W</span> una transformación
+lineal con <span class="math inline">\dim(V) = n &lt; \infty</span>:</p>
+<ol type="1">
+<li><p>El <strong>rango</strong> de <span class="math inline">T</span>
+es la dimensión de su imagen: <span
+class="math inline">\operatorname{rango}(T) =
+\dim(\operatorname{Im}(T))</span>. Para una matriz <span
+class="math inline">A \in \mathbb{F}^{m \times n}</span>, <span
+class="math inline">\operatorname{rango}(A)</span> es el número máximo
+de columnas linealmente independientes de <span
+class="math inline">A</span>.</p></li>
+<li><p>La <strong>nulidad</strong> de <span class="math inline">T</span>
+es la dimensión de su núcleo: <span
+class="math inline">\operatorname{nul}(T) = \dim(\ker(T))</span>. Para
+una matriz <span class="math inline">A \in \mathbb{F}^{m \times
+n}</span>, <span class="math inline">\operatorname{nul}(A)</span>
+coincide con el número de variables libres del sistema homogéneo <span
+class="math inline">Ax = \mathbf{0}</span>.</p></li>
+</ol>
+  </div>
+</div>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 4:</strong> Teorema de la Dimensión
+(Rango–Nulidad) e Invariancia por Transposición</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">T : V \to W</span> una transformación
+lineal donde el espacio de partida <span class="math inline">V</span>
+tiene dimensión finita <span class="math inline">n = \dim(V)</span>:</p>
+<ol start="3" type="1">
+<li><strong>Teorema de Rango–Nulidad:</strong> La suma del rango y la
+nulidad iguala exactamente la dimensión del espacio de partida:</li>
+</ol>
+<p><span class="math display">\operatorname{rango}(T) +
+\operatorname{nul}(T) = \dim(V) = n</span></p>
+<p>En términos de una matriz <span class="math inline">A \in
+\mathbb{F}^{m \times n}</span> (con <span class="math inline">n</span>
+columnas), la identidad adopta la forma:</p>
+<p><span class="math display">\operatorname{rango}(A) +
+\operatorname{nul}(A) = n</span></p>
+<ol start="3" type="1">
+<li><strong>Invariancia del rango bajo transposición:</strong> Para toda
+matriz <span class="math inline">A \in \mathbb{F}^{m \times n}</span>,
+el número máximo de columnas linealmente independientes coincide siempre
+con el número máximo de filas linealmente independientes:</li>
+</ol>
+<p><span class="math display">\operatorname{rango}(A) =
+\operatorname{rango}(A^T) \le \min(m, n)</span></p>
+  </div>
+</div>
+<p>Mientras que la imagen y el núcleo son conjuntos (subespacios de
+vectores), el rango y la nulidad son números enteros que miden el
+«tamaño» o número de dimensiones de cada conjunto:</p>
+<ul>
+<li><p>El <strong>rango</strong> mide cuántas dimensiones independientes
+de información logran sobrevivir tras pasar por la
+transformación.</p></li>
+<li><p>La <strong>nulidad</strong> mide cuántas dimensiones
+independientes son aplastadas hacia el cero.</p></li>
+</ul>
+<p>Para entender por qué siempre suman exactamente <span
+class="math inline">n</span>, imagine una fábrica que recibe <span
+class="math inline">n</span> ingredientes distintos (las <span
+class="math inline">n</span> dimensiones de entrada). Al procesarlos,
+cada ingrediente tiene solo dos destinos posibles: o bien se transforma
+en un producto útil que sale al mercado (rango), o bien se convierte en
+desperdicio que va a la basura (nulidad). No existe un tercer destino.
+Por tanto, las dimensiones que salen más las dimensiones que se pierden
+deben sumar exactamente el total de dimensiones con las que empezamos
+(<span class="math inline">n</span>).</p>
+<p>En la práctica computacional, cuando aplicamos eliminación gaussiana
+sobre una matriz <span class="math inline">A \in \mathbb{F}^{m \times
+n}</span> para llevarla a forma escalonada: el número de pivotes no
+nulos entrega directamente <span
+class="math inline">\operatorname{rango}(A)</span>, y las <span
+class="math inline">n - \operatorname{rango}(A)</span> columnas sin
+pivote corresponden a las variables libres de <span
+class="math inline">Ax = \mathbf{0}</span>, cuya cantidad es <span
+class="math inline">\operatorname{nul}(A)</span>.</p>
+<p>Veamos dos ejemplos prácticos paso a paso:</p>
+<ol type="1">
+<li><strong>Matriz rectangular <span class="math inline">3 \times
+4</span>:</strong> Consideremos la matriz <span class="math inline">A
+\in \mathbb{R}^{3 \times 4}</span> (tiene <span class="math inline">m =
+3</span> filas y <span class="math inline">n = 4</span> columnas, por lo
+que transforma vectores de <span class="math inline">\mathbb{R}^4</span>
+en <span class="math inline">\mathbb{R}^3</span>):</li>
+</ol>
+<p><span class="math display">A = \begin{pmatrix} 1 &amp; 2 &amp; 0
+&amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 4 \\ 0 &amp; 0 &amp; 0 &amp; 0
+\end{pmatrix}</span></p>
+<p>Observamos sus columnas: la columna <span
+class="math inline">1</span> tiene pivote en la fila <span
+class="math inline">1</span> y la columna <span
+class="math inline">3</span> tiene pivote en la fila <span
+class="math inline">2</span>, mientras que la columna <span
+class="math inline">2</span> es el doble de la primera (<span
+class="math inline">c_2 = 2c_1</span>) y la columna <span
+class="math inline">4</span> es combinación de ambas (<span
+class="math inline">c_4 = 3c_1 + 4c_3</span>). Solo hay <span
+class="math inline">2</span> columnas independientes, así que <span
+class="math inline">\operatorname{rango}(A) = 2</span>. Al resolver
+<span class="math inline">Ax = \mathbf{0}</span>, obtenemos <span
+class="math inline">x_1 = -2x_2 - 3x_4</span> y <span
+class="math inline">x_3 = -4x_4</span>, quedando <span
+class="math inline">2</span> variables libres (<span
+class="math inline">x_2</span> y <span class="math inline">x_4</span>),
+por lo que <span class="math inline">\operatorname{nul}(A) = 2</span>.
+Verificamos el teorema: <span
+class="math inline">\operatorname{rango}(A) + \operatorname{nul}(A) = 2
++ 2 = 4 = n</span>.</p>
+<ol start="2" type="1">
+<li><strong>Operador derivada en <span
+class="math inline">\mathbb{P}_3</span>:</strong> Sea <span
+class="math inline">D : \mathbb{P}_3 \to \mathbb{P}_2</span> dada por
+<span class="math inline">D(a + bx + cx^2 + dx^3) = b + 2cx +
+3dx^2</span>. El espacio de partida <span
+class="math inline">\mathbb{P}_3</span> tiene dimensión <span
+class="math inline">4</span> (base <span class="math inline">\{1, x,
+x^2, x^3\}</span>). El núcleo son las constantes (base <span
+class="math inline">\{1\}</span>, luego <span
+class="math inline">\operatorname{nul}(D) = 1</span>) y la imagen son
+los polinomios cuadráticos <span class="math inline">\mathbb{P}_2</span>
+(base <span class="math inline">\{1, x, x^2\}</span>, luego <span
+class="math inline">\operatorname{rango}(D) = 3</span>). Se cumple <span
+class="math inline">3 + 1 = 4 = \dim(\mathbb{P}_3)</span>.</li>
+</ol>
+<h2  id="existencia-y-unicidad-de-soluciones-de-ax-b">5. Existencia y
+Unicidad de Soluciones de <span class="math inline">Ax = b</span></h2>
+<p>Toda la teoría anterior converge en el problema central del álgebra
+lineal computacional: dada una matriz <span class="math inline">A \in
+\mathbb{F}^{m \times n}</span> y un vector de datos <span
+class="math inline">b \in \mathbb{F}^m</span>, determinar si existe al
+menos un vector <span class="math inline">x \in \mathbb{F}^n</span> tal
+que <span class="math inline">Ax = b</span> (existencia o consistencia)
+y, en caso afirmativo, precisar si dicha solución es única o si existen
+infinitas soluciones.</p>
+<h3 
+id="criterio-de-consistencia-y-estructura-afín-del-conjunto-solución">5.1.
+Criterio de Consistencia y Estructura Afín del Conjunto Solución</h3>
+<p>Recordando que <span class="math inline">Ax = \sum_{j=1}^n x_j
+a_j</span> representa una combinación lineal de las columnas de <span
+class="math inline">A</span>, la ecuación <span class="math inline">Ax =
+b</span> tiene solución si y solo si el vector <span
+class="math inline">b</span> pertenece al espacio generado por las
+columnas de <span class="math inline">A</span>, es decir, <span
+class="math inline">b \in \operatorname{Im}(A)</span>. Para verificar
+esta pertenencia sin resolver el sistema completo, se construye la
+matriz ampliada <span class="math inline">[A \mid b] \in \mathbb{F}^{m
+\times (n+1)}</span> adosando el vector <span
+class="math inline">b</span> como columna adicional a la derecha de
+<span class="math inline">A</span>.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 5:</strong> Existencia, Unicidad y
+Estructura Afín de las Soluciones de <span class="math inline">Ax =
+b</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{F}^{m \times n}</span> y
+sea <span class="math inline">b \in \mathbb{F}^m</span>:</p>
+<ol type="1">
+<li><strong>Criterio de Rouché–Frobenius (Consistencia):</strong> El
+sistema <span class="math inline">Ax = b</span> es
+<strong>consistente</strong> (posee al menos una solución <span
+class="math inline">x_p \in \mathbb{F}^n</span>) si y solo si:</li>
+</ol>
+<p><span class="math display">b \in \operatorname{Im}(A) \iff
+\operatorname{rango}([A \mid b]) = \operatorname{rango}(A)</span></p>
+<ol type="1">
+<li><strong>Estructura general del conjunto solución (<span
+class="math inline">\mathcal{S}</span>):</strong> Si el sistema es
+consistente y <span class="math inline">x_p</span> es una
+<strong>solución particular</strong> (<span class="math inline">Ax_p =
+b</span>), entonces el conjunto completo de soluciones es la
+<strong>traslación afín</strong> del núcleo de <span
+class="math inline">A</span> mediante <span
+class="math inline">x_p</span>:</li>
+</ol>
+<p><span class="math display">\mathcal{S} = x_p + \ker(A) = \{ x_p + z :
+z \in \ker(A) \}</span></p>
+<ol type="1">
+<li><strong>Unicidad vs. Multiplicidad:</strong> Suponiendo
+consistencia, la solución <span class="math inline">x_p</span> es
+<strong>única</strong> si y solo si <span class="math inline">\ker(A) =
+\{\mathbf{0}\}</span> (es decir, <span
+class="math inline">\operatorname{nul}(A) = 0 \iff
+\operatorname{rango}(A) = n</span>, columnas de <span
+class="math inline">A</span> linealmente independientes). Si <span
+class="math inline">\operatorname{rango}(A) &lt; n</span> (sobre <span
+class="math inline">\mathbb{R}</span> o <span
+class="math inline">\mathbb{C}</span>), el sistema posee
+<strong>infinitas soluciones</strong> que forman una variedad afín de
+dimensión <span class="math inline">k = \operatorname{nul}(A) = n -
+\operatorname{rango}(A) \ge 1</span>.</li>
+</ol>
+  </div>
+</div>
+<p>Al añadir la columna <span class="math inline">b</span> a la matriz
+<span class="math inline">A</span>, el rango solo puede mantenerse igual
+o aumentar en una unidad. Si <span class="math inline">b</span> ya vivía
+dentro del espacio generado por las columnas de <span
+class="math inline">A</span>, añadirlo aporta un ingrediente redundante
+y el rango no cambia (<span class="math inline">\operatorname{rango}([A
+\mid b]) = \operatorname{rango}(A)</span>), garantizando que existe una
+receta <span class="math inline">x_p</span> para fabricar <span
+class="math inline">b</span>. Si <span class="math inline">b</span>
+vivía fuera del alcance de <span class="math inline">A</span>, añadirlo
+introduce una dirección nueva, el rango sube en <span
+class="math inline">1</span> y el sistema es imposible
+(inconsistente).</p>
+<p>Por su parte, el núcleo <span class="math inline">\ker(A)</span>
+actúa como el conjunto de «movimientos invisibles» <span
+class="math inline">z</span> que puedes sumar a tu respuesta particular
+<span class="math inline">x_p</span> sin alterar el resultado final,
+porque <span class="math inline">A(x_p + z) = Ax_p + Az = b + \mathbf{0}
+= b</span>. Si <span class="math inline">\operatorname{nul}(A) =
+0</span>, el único vector invisible es el cero y la solución es única;
+si <span class="math inline">\operatorname{nul}(A) &gt; 0</span>, tienes
+variables libres que permiten sumar cualquier múltiplo de los vectores
+del núcleo y generar infinitas soluciones.</p>
+<p>Para demostrar la estructura afín <span
+class="math inline">\mathcal{S} = x_p + \ker(A)</span> probamos la
+igualdad de conjuntos por doble inclusión suponiendo que existe una
+solución particular <span class="math inline">x_p</span> tal que <span
+class="math inline">Ax_p = b</span>:</p>
+<ul>
+<li><strong>(<span class="math inline">\supseteq</span>) Todo vector de
+la forma <span class="math inline">x = x_p + z</span> con <span
+class="math inline">z \in \ker(A)</span> es solución:</strong> Aplicando
+<span class="math inline">A</span> sobre <span
+class="math inline">x</span> y usando linealidad junto con la definición
+de núcleo (<span class="math inline">Az = \mathbf{0}</span>):</li>
+</ul>
+<p><span class="math display">Ax = A(x_p + z) = Ax_p + Az = b +
+\mathbf{0} = b</span></p>
+<p>Luego <span class="math inline">x \in \mathcal{S}</span>.</p>
+<ul>
+<li><strong>(<span class="math inline">\subseteq</span>) Toda solución
+<span class="math inline">x \in \mathcal{S}</span> tiene la forma <span
+class="math inline">x_p + z</span> con <span class="math inline">z \in
+\ker(A)</span>:</strong> Si <span class="math inline">Ax = b</span> y
+sabemos que <span class="math inline">Ax_p = b</span>, restamos ambas
+ecuaciones:</li>
+</ul>
+<p><span class="math display">Ax - Ax_p = b - b \implies A(x - x_p) =
+\mathbf{0}</span></p>
+<p>Esto implica que el vector diferencia <span class="math inline">z = x
+- x_p</span> pertenece a <span class="math inline">\ker(A)</span>.
+Despejando <span class="math inline">x</span>, resulta <span
+class="math inline">x = x_p + z</span> con <span class="math inline">z
+\in \ker(A)</span>.</p>
+<p>Geométricamente, <span class="math inline">\ker(A)</span> es un
+subespacio lineal que pasa por el origen, y sumar <span
+class="math inline">x_p</span> simplemente lo traslada paralelamente en
+<span class="math inline">\mathbb{F}^n</span> para que pase por <span
+class="math inline">x_p</span>. Por ello, sobre <span
+class="math inline">\mathbb{R}</span> o <span
+class="math inline">\mathbb{C}</span>, un sistema lineal jamás puede
+tener exactamente dos o tres soluciones: o tiene <span
+class="math inline">0</span>, o tiene <span
+class="math inline">1</span>, o tiene infinitas.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Régimen del Sistema <span class="math inline">Ax = b</span> (<span
+class="math inline">A \in \mathbb{F}^{m\times n}</span>)</th>
+<th>Condición de Consistencia (Existencia)</th>
+<th>Condición de Unicidad (<span
+class="math inline">\operatorname{nul}(A) = n -
+\operatorname{rango}(A)</span>)</th>
+<th>Estructura Geométrica del Conjunto Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inconsistente</strong></td>
+<td><span class="math inline">\operatorname{rango}([A \mid b]) &gt;
+\operatorname{rango}(A)</span></td>
+<td>No aplica (<span class="math inline">b \notin
+\operatorname{Im}(A)</span>).</td>
+<td>Conjunto vacío <span class="math inline">\emptyset</span> (no existe
+<span class="math inline">x_p</span>).</td>
+</tr>
+<tr>
+<td><strong>Determinado (Solución única)</strong></td>
+<td><span class="math inline">\operatorname{rango}([A \mid b]) =
+\operatorname{rango}(A)</span></td>
+<td><span class="math inline">\operatorname{rango}(A) = n \implies
+\operatorname{nul}(A) = 0</span>.</td>
+<td>Punto único <span class="math inline">\{x_p\}</span> (<span
+class="math inline">\ker(A) = \{\mathbf{0}\}</span>).</td>
+</tr>
+<tr>
+<td><strong>Indeterminado (Infinitas soluciones)</strong></td>
+<td><span class="math inline">\operatorname{rango}([A \mid b]) =
+\operatorname{rango}(A)</span></td>
+<td><span class="math inline">\operatorname{rango}(A) &lt; n \implies
+\operatorname{nul}(A) = k \ge 1</span>.</td>
+<td>Variedad afín <span class="math inline">x_p + \ker(A)</span> de
+dimensión <span class="math inline">k</span>.</td>
+</tr>
+</tbody>
+</table>
+<h3 
+id="análisis-de-sistemas-rectangulares-y-refutación-de-heurísticas-falsas">5.2.
+Análisis de Sistemas Rectangulares y Refutación de Heurísticas
+Falsas</h3>
+<p>El Teorema de Rango–Nulidad funciona como un filtro implacable al
+analizar sistemas donde el número de ecuaciones <span
+class="math inline">m</span> difiere del número de incógnitas <span
+class="math inline">n</span>:</p>
+<ul>
+<li><p><strong>Matrices «anchas» (<span class="math inline">m &lt;
+n</span>, más incógnitas que ecuaciones):</strong> Como <span
+class="math inline">\operatorname{rango}(A) = \operatorname{rango}(A^T)
+\le m &lt; n</span>, se cumple que <span
+class="math inline">\operatorname{nul}(A) = n - \operatorname{rango}(A)
+\ge n - m &gt; 0</span>. Siempre sobra al menos una variable libre, por
+lo que es matemáticamente imposible tener solución única. Sin embargo,
+es falso afirmar que siempre existan infinitas soluciones: si las
+ecuaciones se contradicen, el sistema es inconsistente y tiene cero
+soluciones.</p></li>
+<li><p><strong>Matrices «altas» (<span class="math inline">m &gt;
+n</span>, más ecuaciones que incógnitas):</strong> Aquí el rango está
+acotado por el número de columnas (<span
+class="math inline">\operatorname{rango}(A) \le n</span>). Si las <span
+class="math inline">n</span> columnas son linealmente independientes
+(<span class="math inline">\operatorname{rango}(A) = n</span>, rango
+completo por columnas), entonces <span
+class="math inline">\operatorname{nul}(A) = 0</span>: lo más habitual en
+problemas sobredeterminados con datos reales es que el sistema no tenga
+solución exacta, pero si llega a ser consistente, su solución es
+<strong>única</strong>.</p></li>
+</ul>
+<p>A continuación refutamos mediante tres contraejemplos directos de
+clase las afirmaciones erróneas habituales sobre sistemas
+rectangulares:</p>
+<ol type="1">
+<li><strong>Sistema con <span class="math inline">m &lt; n</span> sin
+ninguna solución:</strong></li>
+</ol>
+<p><span class="math display">\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 0
+&amp; 0 &amp; 0 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3
+\end{pmatrix} = \begin{pmatrix} 6 \\ 1 \end{pmatrix}</span></p>
+<p>Aunque hay más incógnitas que ecuaciones (<span class="math inline">n
+= 3 &gt; m = 2</span>), <span
+class="math inline">\operatorname{rango}(A) = 1</span> mientras que
+<span class="math inline">\operatorname{rango}([A \mid b]) = 2</span>
+(la segunda fila exige <span class="math inline">0 = 1</span>), por lo
+que el conjunto solución es <span
+class="math inline">\emptyset</span>.</p>
+<ol start="2" type="1">
+<li><strong>Sistema con <span class="math inline">m &gt; n</span> con
+solución única:</strong></li>
+</ol>
+<p><span class="math display">\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\
+0 &amp; 0 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} =
+\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}</span></p>
+<p>La tercera ecuación (<span class="math inline">0 = 0</span>) es
+redundante. Como <span class="math inline">\operatorname{rango}([A \mid
+b]) = \operatorname{rango}(A) = 2 = n</span>, el sistema es consistente
+con <span class="math inline">\operatorname{nul}(A) = 0</span> y posee
+la solución única <span class="math inline">x_p = (1, 1)^T</span>.</p>
+<ol start="3" type="1">
+<li><strong>Sistema con <span class="math inline">m &gt; n</span> con
+infinitas soluciones:</strong></li>
+</ol>
+<p><span class="math display">\begin{pmatrix} 1 &amp; 2 \\ 2 &amp; 4 \\
+4 &amp; 8 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} =
+\begin{pmatrix} 3 \\ 6 \\ 12 \end{pmatrix}</span></p>
+<p>Las filas segunda y tercera son múltiplos exactos de la primera.
+Tanto <span class="math inline">\operatorname{rango}(A)</span> como
+<span class="math inline">\operatorname{rango}([A \mid b])</span> valen
+<span class="math inline">1 &lt; n = 2</span>, arrojando <span
+class="math inline">\operatorname{nul}(A) = 1</span> y una recta afín de
+infinitas soluciones: <span class="math inline">x = (3, 0)^T + \alpha
+(-2, 1)^T</span> (<span class="math inline">\alpha \in
+\mathbb{R}</span>).</p>
+<h3  id="matrices-cuadradas-no-singulares-e-invertibilidad">5.3. Matrices
+Cuadradas No Singulares e Invertibilidad</h3>
+<p>Cuando la matriz del sistema es cuadrada (<span class="math inline">m
+= n</span>), el Teorema de Rango–Nulidad impone un comportamiento de
+«todo o nada» que vincula la invertibilidad con el rango y el núcleo.
+Separamos la definición formal del teorema de equivalencias.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 14:</strong> Matriz No Singular e Inversa
+Matricial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{F}^{n \times n}</span>
+una matriz cuadrada:</p>
+<ol type="1">
+<li><p><span class="math inline">A</span> es <strong>no
+singular</strong> si sus <span class="math inline">n</span> columnas son
+linealmente independientes (<span
+class="math inline">\operatorname{rango}(A) = n</span>); en caso
+contrario, se denomina <strong>singular</strong>.</p></li>
+<li><p><span class="math inline">A</span> es <strong>invertible</strong>
+si existe una matriz <span class="math inline">A^{-1} \in \mathbb{F}^{n
+\times n}</span> (llamada <strong>inversa</strong> de <span
+class="math inline">A</span>) tal que:</p></li>
+</ol>
+<p><span class="math display">A A^{-1} = A^{-1} A = I_n</span></p>
+  </div>
+</div>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 6:</strong> Equivalencias de Invertibilidad
+en Matrices Cuadradas</span>
+  </div>
+  <div class="callout-content">
+<p>Para toda matriz cuadrada <span class="math inline">A \in
+\mathbb{F}^{n \times n}</span>, las siguientes proposiciones son
+equivalentes:</p>
+<ol start="3" type="1">
+<li><p><strong>(a)</strong> <span class="math inline">A</span> es
+invertible (no singular).</p></li>
+<li><p><strong>(b)</strong> <span class="math inline">\ker(A) =
+\{\mathbf{0}\}</span> (es decir, <span
+class="math inline">\operatorname{nul}(A) = 0</span>, o el sistema
+homogéneo <span class="math inline">Ax = \mathbf{0}</span> tiene
+únicamente la solución trivial <span class="math inline">x =
+\mathbf{0}</span>).</p></li>
+<li><p><strong>(c)</strong> <span
+class="math inline">\operatorname{rango}(A) = \operatorname{rango}(A^T)
+= n</span> (sus filas y columnas son linealmente independientes y forman
+una base de <span class="math inline">\mathbb{F}^n</span>).</p></li>
+<li><p><strong>(d)</strong> La transformación lineal <span
+class="math inline">T(x) = Ax</span> es biyectiva, por lo que para todo
+<span class="math inline">b \in \mathbb{F}^n</span> el sistema <span
+class="math inline">Ax = b</span> tiene <strong>solución única</strong>
+(<span class="math inline">x = A^{-1}b</span>).</p></li>
+</ol>
+  </div>
+</div>
+<p>En una matriz cuadrada basta verificar una sola de estas cuatro
+propiedades buenas para que todas las demás ocurran automáticamente: si
+el núcleo es trivial, las columnas cubren todo <span
+class="math inline">\mathbb{F}^n</span> y cualquier sistema <span
+class="math inline">Ax = b</span> tiene una única solución. Por el
+contrario, si <span class="math inline">\operatorname{nul}(A) &gt;
+0</span>, la matriz es singular y el sistema <span
+class="math inline">Ax = b</span> tendrá cero soluciones (si <span
+class="math inline">b \notin \operatorname{Im}(A)</span>) o infinitas
+soluciones (si <span class="math inline">b \in
+\operatorname{Im}(A)</span>).</p>
+<p>Adicionalmente, si <span class="math inline">A, B \in \mathbb{F}^{n
+\times n}</span> son invertibles, se cumplen las identidades <span
+class="math inline">(AB)^{-1} = B^{-1} A^{-1}</span> y <span
+class="math inline">(A^{-1})^T = (A^T)^{-1}</span>. Desde el punto de
+vista constructivo, la columna <span class="math inline">x_i</span> de
+la matriz inversa <span class="math inline">X = A^{-1} = \begin{pmatrix}
+x_1 &amp; x_2 &amp; \cdots &amp; x_n \end{pmatrix}</span> satisface
+<span class="math inline">AX = I_n</span>, lo que equivale a resolver
+<span class="math inline">n</span> sistemas lineales <span
+class="math inline">A x_i = e_i</span> (<span class="math inline">i = 1,
+\dots, n</span>). En el cálculo numérico, sin embargo, formar
+explícitamente <span class="math inline">A^{-1}</span> resulta costoso y
+propenso a errores de redondeo; para resolver <span
+class="math inline">Ax = b</span> con un único vector <span
+class="math inline">b</span>, siempre se factoriza <span
+class="math inline">A</span> (por ejemplo mediante <span
+class="math inline">PA = LU</span> o <span class="math inline">A =
+QR</span>) y se resuelve directamente sin invertir la matriz.</p>
+<h2  id="ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</h2>
+<h3 
+id="demostración-circular-de-equivalencias-de-matrices-no-singulares">6.1.
+Demostración Circular de Equivalencias de Matrices No Singulares</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Equivalencias de
+Invertibilidad y Construcción Explícita de <span
+class="math inline">A^{-1}</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{R}^{n \times n}</span>
+una matriz cuadrada. Demuestre mediante una cadena circular de
+implicaciones <span class="math inline">(a) \implies (b) \implies (c)
+\implies (d) \implies (a)</span> que las siguientes afirmaciones son
+equivalentes:</p>
+<ul>
+<li><p><strong>(a)</strong> <span class="math inline">A</span> es
+invertible (existe <span class="math inline">A^{-1} \in \mathbb{R}^{n
+\times n}</span> tal que <span class="math inline">A A^{-1} = A^{-1} A =
+I_n</span>).</p></li>
+<li><p><strong>(b)</strong> El núcleo de <span
+class="math inline">A</span> es trivial: <span
+class="math inline">\ker(A) = \{\mathbf{0}\}</span>.</p></li>
+<li><p><strong>(c)</strong> El rango de <span
+class="math inline">A</span> es completo: <span
+class="math inline">\operatorname{rango}(A) = n</span> (las columnas de
+<span class="math inline">A</span> forman una base de <span
+class="math inline">\mathbb{R}^n</span>).</p></li>
+<li><p><strong>(d)</strong> La transformación lineal <span
+class="math inline">T: \mathbb{R}^n \to \mathbb{R}^n</span> definida por
+<span class="math inline">T(x) = Ax</span> es biyectiva (para todo <span
+class="math inline">b \in \mathbb{R}^n</span>, existe un único <span
+class="math inline">x \in \mathbb{R}^n</span> tal que <span
+class="math inline">Ax = b</span>).</p></li>
+</ul>
+<p>Incluya en el paso <span class="math inline">(d) \implies (a)</span>
+la construcción explícita de la matriz inversa <span
+class="math inline">A^{-1}</span> a partir de los vectores canónicos
+<span class="math inline">e_i</span>.</p>
+  </div>
+</div>
+<p>El propósito de este ejercicio es dominar la técnica de demostración
+circular empleada en las evaluaciones de la cátedra para probar
+equivalencias múltiples sin duplicar esfuerzo lógico. Al encadenar
+cuatro implicaciones cerradas en ciclo, cada proposición queda conectada
+con todas las demás, integrando además la construcción matricial de la
+inversa por columnas.</p>
+<ol type="1">
+<li><strong>Implicación <span class="math inline">(a) \implies
+(b)</span> (<span class="math inline">A</span> invertible <span
+class="math inline">\implies \ker(A) =
+\{\mathbf{0}\}</span>):</strong></li>
+</ol>
+<p>Sabemos que <span class="math inline">\mathbf{0} \in \ker(A)</span>
+porque <span class="math inline">A\mathbf{0} = \mathbf{0}</span>.
+Tomemos cualquier vector <span class="math inline">x \in \ker(A)</span>,
+lo que significa por definición que <span class="math inline">Ax =
+\mathbf{0}</span>. Como por hipótesis <span
+class="math inline">(a)</span> existe <span
+class="math inline">A^{-1}</span>, multiplicamos ambos lados por la
+izquierda por <span class="math inline">A^{-1}</span>:</p>
+<p><span class="math display">A^{-1}(Ax) = A^{-1}\mathbf{0} \implies
+(A^{-1}A)x = \mathbf{0} \implies I_n x = \mathbf{0} \implies x =
+\mathbf{0}</span></p>
+<p>En consecuencia, el único elemento en el núcleo es el vector nulo,
+por lo que <span class="math inline">\ker(A) =
+\{\mathbf{0}\}</span>.</p>
+<ol start="2" type="1">
+<li><strong>Implicación <span class="math inline">(b) \implies
+(c)</span> (<span class="math inline">\ker(A) = \{\mathbf{0}\} \implies
+\operatorname{rango}(A) = n</span>):</strong></li>
+</ol>
+<p>Dado que <span class="math inline">\ker(A) = \{\mathbf{0}\}</span>,
+la dimensión del núcleo es <span
+class="math inline">\operatorname{nul}(A) = \dim(\ker(A)) = 0</span>.
+Aplicamos el Teorema de Rango–Nulidad a la transformación <span
+class="math inline">T: \mathbb{R}^n \to \mathbb{R}^n</span> dada por
+<span class="math inline">T(x) = Ax</span> (donde <span
+class="math inline">\dim(\mathbb{R}^n) = n</span>):</p>
+<p><span class="math display">\operatorname{rango}(A) +
+\operatorname{nul}(A) = n \implies \operatorname{rango}(A) + 0 = n
+\implies \operatorname{rango}(A) = n</span></p>
+<p>Como <span class="math inline">\operatorname{rango}(A) =
+\dim(\operatorname{Im}(A)) = n</span> y <span
+class="math inline">\operatorname{Im}(A) \le \mathbb{R}^n</span>, se
+concluye que <span class="math inline">\operatorname{Im}(A) =
+\mathbb{R}^n</span> y las <span class="math inline">n</span> columnas de
+<span class="math inline">A</span> forman una base de <span
+class="math inline">\mathbb{R}^n</span>.</p>
+<ol start="3" type="1">
+<li><strong>Implicación <span class="math inline">(c) \implies
+(d)</span> (<span class="math inline">\operatorname{rango}(A) = n
+\implies T(x) = Ax</span> biyectiva):</strong></li>
+</ol>
+<p>Verificamos simultáneamente la sobreyectividad y la inyectividad de
+<span class="math inline">T</span>:</p>
+<ul>
+<li><p><strong>Sobreyectividad:</strong> Como <span
+class="math inline">\operatorname{rango}(A) = \dim(\operatorname{Im}(T))
+= n = \dim(\mathbb{R}^n)</span>, el subespacio imagen coincide con todo
+el espacio de llegada: <span class="math inline">\operatorname{Im}(T) =
+\mathbb{R}^n</span>. Por tanto, para todo <span class="math inline">b
+\in \mathbb{R}^n</span> existe al menos un <span class="math inline">x
+\in \mathbb{R}^n</span> con <span class="math inline">Ax =
+b</span>.</p></li>
+<li><p><strong>Inyectividad:</strong> Por el Teorema de Rango–Nulidad,
+<span class="math inline">\operatorname{nul}(A) = n -
+\operatorname{rango}(A) = n - n = 0</span>, lo que implica <span
+class="math inline">\ker(T) = \{\mathbf{0}\}</span>. Si <span
+class="math inline">T(x) = T(y)</span>, entonces <span
+class="math inline">T(x - y) = \mathbf{0} \implies x - y \in \ker(T)
+\implies x - y = \mathbf{0} \implies x = y</span>.</p></li>
+</ul>
+<p>Al ser inyectiva y sobreyectiva, <span class="math inline">T</span>
+es biyectiva y todo sistema <span class="math inline">Ax = b</span>
+tiene solución única.</p>
+<ol start="4" type="1">
+<li><strong>Implicación <span class="math inline">(d) \implies
+(a)</span> (<span class="math inline">T(x) = Ax</span> biyectiva <span
+class="math inline">\implies A</span> invertible):</strong></li>
+</ol>
+<p>Consideremos los <span class="math inline">n</span> vectores de la
+base canónica <span class="math inline">e_1, e_2, \dots, e_n \in
+\mathbb{R}^n</span>. Por la hipótesis <span
+class="math inline">(d)</span>, para cada índice <span
+class="math inline">i \in \{1, \dots, n\}</span> existe un único vector
+columna <span class="math inline">x_i \in \mathbb{R}^n</span> tal
+que:</p>
+<p><span class="math display">Ax_i = e_i</span></p>
+<p>Construimos la matriz cuadrada <span class="math inline">X \in
+\mathbb{R}^{n \times n}</span> colocando estos vectores solución como
+columnas: <span class="math inline">X = \begin{pmatrix} x_1 &amp; x_2
+&amp; \cdots &amp; x_n \end{pmatrix}</span>. Empleando la multiplicación
+matriz-matriz por columnas:</p>
+<p><span class="math display">AX = A \begin{pmatrix} x_1 &amp; x_2 &amp;
+\cdots &amp; x_n \end{pmatrix} = \begin{pmatrix} Ax_1 &amp; Ax_2 &amp;
+\cdots &amp; Ax_n \end{pmatrix} = \begin{pmatrix} e_1 &amp; e_2 &amp;
+\cdots &amp; e_n \end{pmatrix} = I_n</span></p>
+<p>Resta verificar que <span class="math inline">XA = I_n</span>. Para
+cualquier vector <span class="math inline">v \in \mathbb{R}^n</span>,
+multiplicamos <span class="math inline">A(XAv)</span> usando la
+asociatividad matricial y la identidad <span class="math inline">AX =
+I_n</span>:</p>
+<p><span class="math display">A(XAv) = (AX)(Av) = I_n (Av) =
+Av</span></p>
+<p>Como por hipótesis <span class="math inline">(d)</span> la aplicación
+<span class="math inline">z \mapsto Az</span> es inyectiva, la igualdad
+<span class="math inline">A(XAv) = Av</span> obliga a que <span
+class="math inline">XAv = v</span> para todo <span class="math inline">v
+\in \mathbb{R}^n</span>. En particular, tomando <span
+class="math inline">v = e_j</span> para cada <span class="math inline">j
+= 1, \dots, n</span>, se obtiene <span class="math inline">(XA)e_j =
+e_j</span>, por lo que <span class="math inline">XA = I_n</span>.
+Concluimos que <span class="math inline">X = A^{-1}</span> y <span
+class="math inline">A</span> es invertible.</p>
+<h3 
+id="diagnóstico-de-sistemas-rectangulares-y-verificación-de-subespacios-y-linealidad">6.2.
+Diagnóstico de Sistemas Rectangulares y Verificación de Subespacios y
+Linealidad</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Clasificación de Sistemas
+Rectangulares y Operador Conmutador</span>
+  </div>
+  <div class="callout-content">
+<ol type="1">
+<li>Analice la existencia, unicidad y dimensión geométrica del conjunto
+solución de los siguientes dos sistemas lineales rectangulares:</li>
+</ol>
+<ul>
+<li><p><strong>Sistema I (<span class="math inline">m &lt;
+n</span>):</strong> <span class="math inline">\begin{pmatrix} 1 &amp; -1
+&amp; 2 \\ 2 &amp; -2 &amp; 4 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2
+\\ x_3 \end{pmatrix} = \begin{pmatrix} 3 \\ 6
+\end{pmatrix}</span>.</p></li>
+<li><p><strong>Sistema II (<span class="math inline">m &gt;
+n</span>):</strong> <span class="math inline">\begin{pmatrix} 1 &amp; 2
+\\ 3 &amp; 5 \\ 2 &amp; 3 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2
+\end{pmatrix} = \begin{pmatrix} 1 \\ 4 \\ 1
+\end{pmatrix}</span>.</p></li>
+</ul>
+<ol start="2" type="1">
+<li>Sea <span class="math inline">V = \mathbb{R}^{n \times n}</span> y
+sea <span class="math inline">A \in \mathbb{R}^{n \times n}</span> una
+matriz fija. Demuestre que el operador conmutador <span
+class="math inline">T : \mathbb{R}^{n \times n} \to \mathbb{R}^{n \times
+n}</span> definido por <span class="math inline">T(X) = AX - XA</span>
+es una transformación lineal, y caracterice su núcleo <span
+class="math inline">\ker(T)</span>.</li>
+</ol>
+  </div>
+</div>
+<p>Este caso de estudio integra el análisis de rango en sistemas
+rectangulares mediante reducción gaussiana con la verificación formal de
+linealidad sobre espacios abstractos de matrices. En la primera parte
+comparamos los pivotes de la matriz de coeficientes con los de la matriz
+ampliada; en la segunda aplicamos directamente la definición de
+transformación lineal sobre elementos matriciales.</p>
+<ol type="1">
+<li><strong>Diagnóstico del Sistema I (<span class="math inline">2
+\times 3</span>, régimen <span class="math inline">m &lt;
+n</span>):</strong></li>
+</ol>
+<p>Formamos la matriz ampliada <span class="math inline">[A \mid
+b]</span> y aplicamos la operación elemental de fila <span
+class="math inline">F_2 \leftarrow F_2 - 2F_1</span>:</p>
+<p><span class="math display">[A \mid b] = \left(\begin{array}{ccc|c} 1
+&amp; -1 &amp; 2 &amp; 3 \\ 2 &amp; -2 &amp; 4 &amp; 6
+\end{array}\right) \sim \left(\begin{array}{ccc|c} 1 &amp; -1 &amp; 2
+&amp; 3 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right)</span></p>
+<ul>
+<li><p><strong>Existencia:</strong> Observamos <span
+class="math inline">1</span> pivote en <span
+class="math inline">A</span> y <span class="math inline">1</span> pivote
+en <span class="math inline">[A \mid b]</span>, luego <span
+class="math inline">\operatorname{rango}([A \mid b]) =
+\operatorname{rango}(A) = 1</span>. El sistema es consistente.</p></li>
+<li><p><strong>Unicidad y dimensión:</strong> Como <span
+class="math inline">n = 3</span> columnas, el Teorema de Rango–Nulidad
+arroja <span class="math inline">\operatorname{nul}(A) = 3 - 1 =
+2</span>. El sistema es indeterminado con infinitas soluciones que
+forman un plano afín de dimensión <span class="math inline">2</span> en
+<span class="math inline">\mathbb{R}^3</span>. Fijando <span
+class="math inline">x_2 = s</span> y <span class="math inline">x_3 =
+t</span> como parámetros libres, <span class="math inline">x_1 = 3 + s -
+2t</span>, por lo que la solución general es:</p></li>
+</ul>
+<p><span class="math display">x = \begin{pmatrix} 3 \\ 0 \\ 0
+\end{pmatrix} + s \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + t
+\begin{pmatrix} -2 \\ 0 \\ 1 \end{pmatrix}, \qquad s, t \in
+\mathbb{R}</span></p>
+<ol start="2" type="1">
+<li><strong>Diagnóstico del Sistema II (<span class="math inline">3
+\times 2</span>, régimen <span class="math inline">m &gt;
+n</span>):</strong></li>
+</ol>
+<p>Reducimos la matriz ampliada <span class="math inline">[A \mid
+b]</span> mediante <span class="math inline">F_2 \leftarrow F_2 -
+3F_1</span> y <span class="math inline">F_3 \leftarrow F_3 -
+2F_1</span>, seguido de <span class="math inline">F_3 \leftarrow F_3 -
+F_2</span>:</p>
+<p><span class="math display">[A \mid b] = \left(\begin{array}{cc|c} 1
+&amp; 2 &amp; 1 \\ 3 &amp; 5 &amp; 4 \\ 2 &amp; 3 &amp; 1
+\end{array}\right) \sim \left(\begin{array}{cc|c} 1 &amp; 2 &amp; 1 \\ 0
+&amp; -1 &amp; 1 \\ 0 &amp; -1 &amp; -1 \end{array}\right) \sim
+\left(\begin{array}{cc|c} 1 &amp; 2 &amp; 1 \\ 0 &amp; -1 &amp; 1 \\ 0
+&amp; 0 &amp; -2 \end{array}\right)</span></p>
+<ul>
+<li><strong>Existencia:</strong> La matriz de coeficientes <span
+class="math inline">A</span> tiene <span class="math inline">2</span>
+pivotes (<span class="math inline">\operatorname{rango}(A) = 2</span>),
+pero la matriz ampliada <span class="math inline">[A \mid b]</span>
+presenta un tercer pivote en la última fila (<span
+class="math inline">\operatorname{rango}([A \mid b]) = 3</span>,
+exigiendo <span class="math inline">0 = -2</span>). Dado que <span
+class="math inline">\operatorname{rango}([A \mid b]) &gt;
+\operatorname{rango}(A)</span>, el sistema es inconsistente y su
+conjunto solución es <span class="math inline">\emptyset</span>
+(dimensión no aplicable).</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Verificación de linealidad de <span class="math inline">T(X)
+= AX - XA</span> y caracterización de <span
+class="math inline">\ker(T)</span>:</strong></li>
+</ol>
+<p>Sean <span class="math inline">X, Y \in \mathbb{R}^{n \times
+n}</span> dos matrices cualesquiera y sea <span
+class="math inline">\alpha \in \mathbb{R}</span> un escalar. Evaluamos
+<span class="math inline">T(X + \alpha Y)</span> aplicando la
+distributividad del producto matricial respecto a la suma y la
+asociatividad con escalares:</p>
+<p><span class="math display">\begin{aligned}
+T(X + \alpha Y) &amp;= A(X + \alpha Y) - (X + \alpha Y)A \\
+&amp;= (AX + \alpha AY) - (XA + \alpha YA) \\
+&amp;= (AX - XA) + \alpha (AY - YA) \\
+&amp;= T(X) + \alpha T(Y)
+\end{aligned}</span></p>
+<p>Como se cumple <span class="math inline">T(X + \alpha Y) = T(X) +
+\alpha T(Y)</span> para todo <span class="math inline">X, Y \in
+\mathbb{R}^{n \times n}</span> y todo <span class="math inline">\alpha
+\in \mathbb{R}</span>, el operador <span class="math inline">T</span> es
+una transformación lineal. Finalmente, su núcleo está constituido por
+todas las matrices cuadradas que anulan al operador:</p>
+<p><span class="math display">\ker(T) = \{ X \in \mathbb{R}^{n \times n}
+: AX - XA = O \} = \{ X \in \mathbb{R}^{n \times n} : AX = XA \}</span>
+Es decir, <span class="math inline">\ker(T)</span> es el subespacio
+vectorial de todas las matrices de orden <span
+class="math inline">n</span> que conmutan con la matriz fija <span
+class="math inline">A</span> (que siempre incluye al menos a la matriz
+nula <span class="math inline">O</span>, a la identidad <span
+class="math inline">I_n</span> y a todas las potencias de <span
+class="math inline">A</span>).</p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><strong>Burden, Hernández L., Faires, J. D.</strong> <em>Análisis
+numérico</em> (10.ª ed.). Cengage Learning.</li>
+<li><strong>De Boor, C.</strong> <em>A Practical Guide to Splines</em>.
+Springer-Verlag.</li>
+<li><strong>Hildebrand, F. B.</strong> <em>Introduction to Numerical
+Analysis</em>. Dover Publications.</li>
+<li><strong>Powell, M. J. D.</strong> <em>Approximation Theory and
+Methods</em>. Cambridge University Press.</li>
+<li><strong>Schultz, M. H.</strong> <em>Spline Analysis</em>.
+Prentice-Hall.</li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>

@@ -172,13 +172,14 @@ fórmulas analíticas cerradas que permitan hallar su solución en una
 cantidad finita de operaciones. En consecuencia, el Cálculo Científico
 adopta como estrategia la sustitución de un problema continuo difícil
 por otro problema discreto más sencillo cuya solución sea idéntica o
-suficientemente cercana a la original:</p>
+suficientemente cercana a la original. Algunos ejemplos de esta
+estrategia son:</p>
 <ul>
 <li><p>Reemplazar espacios vectoriales de dimensión infinita por
 espacios de dimensión finita.</p></li>
 <li><p>Sustituir procesos infinitos (como límites, series infinitas,
-derivadas e integrales) por procesos finitos tales como sumas parciales,
-diferencias finitas o cuadraturas numéricas.</p></li>
+integrales) por procesos finitos tales como sumas parciales, diferencias
+finitas o cuadraturas numéricas.</p></li>
 <li><p>Transformar ecuaciones diferenciales en sistemas de ecuaciones
 algebraicas, y aproximar problemas no lineales mediante sucesiones de
 problemas lineales.</p></li>
@@ -606,19 +607,20 @@ problema que intenta resolver.</p>
   <div class="callout-title">
     <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
     <span class="callout-title-text"><strong>Definición 5:</strong> Estabilidad en Sentido
-Inverso</span>
+Inverso (Estabilidad en Retroceso)</span>
   </div>
   <div class="callout-content">
 <p>Un algoritmo numérico <span class="math inline">\hat{f}</span> es
-<strong>estable en sentido inverso</strong> si, para todo dato de
-entrada <span class="math inline">x</span> en su dominio, produce una
-salida <span class="math inline">\hat{y} = \hat{f}(x)</span> que
-coincide con la solución exacta <span
-class="math inline">f(\hat{x})</span> de un problema ligeramente
-perturbado <span class="math inline">\hat{x} = x + \Delta x</span>,
-donde la magnitud relativa de la perturbación satisface:</p>
-<p><span class="math display">\frac{\|\Delta x\|}{\|x\|} =
-O(\epsilon_{\text{mach}})</span></p>
+<strong>estable en sentido inverso</strong> (o <strong>estable en
+retroceso</strong>) si, para todo dato de entrada <span
+class="math inline">x</span> en su dominio, produce una salida <span
+class="math inline">\hat{y} = \hat{f}(x)</span> que coincide con la
+solución exacta <span class="math inline">f(\hat{x})</span> de un
+problema ligeramente perturbado <span class="math inline">\hat{x} = x +
+\Delta x</span>, donde la magnitud relativa de la perturbación
+satisface:</p>
+<p><span class="math display">\frac{\lVert \Delta x \rVert}{\lVert x
+\rVert} = O(\epsilon_{\text{mach}})</span></p>
 <p>es decir, es comparable a la unidad de redondeo de la máquina.</p>
   </div>
 </div>
@@ -656,13 +658,14 @@ el nombre de condicionamiento.</p>
   <div class="callout-title">
     <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
     <span class="callout-title-text"><strong>Definición 6:</strong> Condicionamiento de un
-Problema</span>
+Problema y Análisis de Perturbación</span>
   </div>
   <div class="callout-content">
-<p>Un problema matemático <span class="math inline">y = f(x)</span> se
-denomina <strong>mal condicionado</strong> si una perturbación relativa
-pequeña en los datos de entrada <span class="math inline">x</span>
-produce un cambio relativo grande en la solución <span
+<p>En el <strong>análisis de perturbación</strong>, un problema
+matemático <span class="math inline">y = f(x)</span> se denomina
+<strong>mal condicionado</strong> si una perturbación relativa pequeña
+en los datos de entrada <span class="math inline">x</span> produce un
+cambio relativo grande en la solución <span
 class="math inline">y</span>, con total independencia del algoritmo
 empleado para resolverlo. En caso contrario (cuando cambios relativos
 pequeños en los datos producen cambios relativos comparables en la
@@ -772,6 +775,96 @@ class="math inline">10^{14} \times 10^{-16} = 10^{-2}</span>,
 destruyendo <span class="math inline">14</span> de los <span
 class="math inline">16</span> dígitos disponibles debido a la
 amplificación intrínseca del problema.</p>
+<h4
+id="vector-residuo-invariancia-del-condicionamiento-y-preguntas-clave-de-examen">4.3.3.
+Vector Residuo, Invariancia del Condicionamiento y Preguntas Clave de
+Examen</h4>
+<p>Al resolver un sistema de ecuaciones lineales <span
+class="math inline">Ax = b</span> (con <span class="math inline">A \in
+\mathbb{R}^{n \times n}</span> no singular y <span class="math inline">b
+\neq 0</span>) mediante un algoritmo numérico, suele disponerse
+únicamente de una solución aproximada <span
+class="math inline">\hat{x}</span> y de su <strong>vector
+residuo</strong> <span class="math inline">r = b - A\hat{x}</span>.
+Evaluar la calidad de <span class="math inline">\hat{x}</span>
+observando únicamente cuán pequeño es <span class="math inline">\lVert r
+\rVert</span> constituye una trampa frecuente cuando la matriz del
+sistema es sensible.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 2:</strong> Cota de Error Relativo mediante
+el Residuo y Distancia a la Singularidad</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{R}^{n \times n}</span>
+una matriz no singular con número de condición <span
+class="math inline">\kappa(A) = \lVert A \rVert \lVert A^{-1} \rVert \ge
+1</span> respecto a una norma matricial inducida, y sea <span
+class="math inline">\hat{x}</span> una aproximación a la solución exacta
+de <span class="math inline">Ax = b</span> (<span class="math inline">b
+\neq 0</span>) con residuo <span class="math inline">r = b -
+A\hat{x}</span>. Entonces el error relativo directo satisface:</p>
+<p><span class="math display">\frac{\lVert x - \hat{x} \rVert}{\lVert x
+\rVert} \le \kappa(A)\frac{\lVert r \rVert}{\lVert b \rVert}</span></p>
+<p>Asimismo, <span class="math inline">\kappa(A)</span> es invariante
+ante escalamiento (<span class="math inline">\kappa(cA) =
+\kappa(A)</span> para todo <span class="math inline">c \neq 0</span>) y
+su recíproco mide la distancia relativa de <span
+class="math inline">A</span> al conjunto <span
+class="math inline">\mathcal{S}</span> de matrices singulares:</p>
+<p><span class="math display">\min_{B \in \mathcal{S}} \frac{\lVert A -
+B \rVert}{\lVert A \rVert} = \frac{1}{\kappa(A)}</span></p>
+  </div>
+</div>
+<p>El residuo <span class="math inline">r</span> mide qué tan bien <span
+class="math inline">\hat{x}</span> satisface las ecuaciones originales
+al sustituirlo en ellas, pero el factor <span
+class="math inline">\kappa(A)</span> actúa como un amplificador que
+traduce ese desajuste en la distancia real entre <span
+class="math inline">\hat{x}</span> y la solución verdadera <span
+class="math inline">x</span>. Si imaginamos dos carreteras rectas casi
+paralelas dibujadas en un mapa, un punto ubicado a varios kilómetros del
+cruce real sigue estando a apenas unos milímetros de ambas líneas; de
+manera idéntica, cuando <span class="math inline">\kappa(A) \gg
+1</span>, una solución muy alejada de la verdadera produce un residuo
+engañosamente pequeño.</p>
+<p>Esta relación permite responder directamente tres preguntas
+conceptuales recurrentes en evaluaciones de Cálculo Científico:</p>
+<ul>
+<li><p><strong>¿Un vector residuo pequeño <span class="math inline">r =
+b - A\hat{x}</span> garantiza que <span
+class="math inline">\hat{x}</span> esté cerca de la solución exacta
+<span class="math inline">x</span>?</strong> <strong>No.</strong> Si la
+matriz está mal condicionada (por ejemplo, <span
+class="math inline">\kappa(A) \approx 10^{10}</span>), un residuo
+relativo aparentemente diminuto de orden <span
+class="math inline">\frac{\lVert r \rVert}{\lVert b \rVert} \approx
+10^{-10}</span> permite un error relativo en la solución de hasta <span
+class="math inline">10^{10} \times 10^{-10} = 1</span> (<span
+class="math inline">100\%</span> de error). Solo cuando <span
+class="math inline">\kappa(A) \approx 1</span> un residuo pequeño
+garantiza una solución exacta.</p></li>
+<li><p><strong>¿Aumentar la precisión de la máquina (pasar de
+<code>float32</code> a <code>float64</code>) mejora el condicionamiento
+del problema?</strong> <strong>No.</strong> Incrementar el número de
+bits reduce la unidad de redondeo de la máquina (de <span
+class="math inline">\approx 5.96 \times 10^{-8}</span> a <span
+class="math inline">\approx 1.11 \times 10^{-16}</span>), lo que
+disminuye el error relativo hacia atrás de un algoritmo estable y
+permite conservar más cifras finales. Sin embargo, <span
+class="math inline">\kappa</span> es una propiedad geométrica intrínseca
+del problema matemático y permanece idéntico sin importar la precisión
+del hardware.</p></li>
+<li><p><strong>¿Basta con utilizar un algoritmo estable en retroceso
+para obtener una respuesta confiable?</strong> <strong>No.</strong> Un
+algoritmo estable garantiza únicamente que el error hacia atrás sea del
+orden de la precisión de máquina, pero la exactitud final depende del
+producto <span class="math inline">\kappa(x) \times E_{\text{rel,
+bwd}}</span>. Si el problema está severamente mal condicionado, incluso
+el mejor algoritmo posible sufrirá pérdida de dígitos
+significativos.</p></li>
+</ul>
 <table>
 <colgroup>
 <col style="width: 33%" />

@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autovalores, Autovectores y Matrices Simétricas, Hermitianas y SPD | Druxorey</title>
+  <meta name="description" content="Los autovalores y autovectores caracterizan las direcciones invariantes de una transformación lineal, permitiendo desacoplar sistemas multidimensionales complejos. Mientras que las matrices simétricas y hermitianas garantizan un espectro estrictamente real y bases ortonormales, las matrices simétricas definidas positivas (SPD) aseguran una convexidad geométrica fundamental que optimiza la resolución numérica en cálculo científico mediante factorizaciones de Cholesky.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+  <!-- KaTeX CSS para renderizado tipográfico idéntico a LaTeX / Obsidian -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="module" crossorigin src="/assets/main-Dehq_9UD.js"></script>
+  <script type="module" crossorigin src="/assets/main-BfJ2_Rrr.js"></script>
+  <script type="module" crossorigin src="/assets/article-C9gaHNST.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-u8MMlYs2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container-article">
+      <a href="/index.html" class="nav-brand" id="navBrandLink">
+        <img src="/images/logo.svg" alt="Druxorey Logo" class="nav-logo-img">
+        <span>druxorey</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Sobre mí</a></li>
+          <li><a href="/projects.html" class="nav-link">Proyectos</a></li>
+          <li><a href="/publications.html" class="nav-link">Publicaciones</a></li>
+          <li><a href="/notes.html" class="nav-link active">Apuntes</a></li>
+          <li><a href="/contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="/index.html" class="nav-link">Sobre mí</a>
+      <a href="/projects.html" class="nav-link">Proyectos</a>
+      <a href="/publications.html" class="nav-link">Publicaciones</a>
+      <a href="/notes.html" class="nav-link active">Apuntes</a>
+      <a href="/contact.html" class="nav-link">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Main Note Layout Container -->
+  <main class="main-content">
+    <div class="container-article">
+
+      <div class="article-back-nav">
+        <a href="/notes.html" class="article-back-link">
+          ← Volver al catálogo de apuntes
+        </a>
+      </div>
+
+      <!-- 2-Column Grid (Sticky TOC + Note Main) -->
+      <div class="article-grid">
+
+        <!-- Left Column: Sticky Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Índice de contenido">
+          <div class="toc-title">En esta página</div>
+          <ul class="toc-list" id="tocList">
+            <li class="toc-item"><a class="toc-link" href="#autovalores-autovectores-y-polinomio-característico">1.
+Autovalores, Autovectores y Polinomio Característico</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#ecuación-característica-traza-y-determinante">1.1. Ecuación
+Característica, Traza y Determinante</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#fragilidad-numérica-del-polinomio-característico-en-dimensión-alta">1.2.
+Fragilidad Numérica del Polinomio Característico en Dimensión Alta</a></li>
+<li class="toc-item"><a class="toc-link" href="#multiplicidades-subespacios-propios-y-radio-espectral">2.
+Multiplicidades, Subespacios Propios y Radio Espectral</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#subespacio-propio-y-multiplicidad-algebraica-frente-a-geométrica">2.1.
+Subespacio Propio y Multiplicidad Algebraica frente a Geométrica</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#radio-espectral-y-cota-superior-con-normas-matriciales">2.2.
+Radio Espectral y Cota Superior con Normas Matriciales</a></li>
+<li class="toc-item"><a class="toc-link" href="#similaridad-diagonalización-y-teorema-de-schur">3. Similaridad,
+Diagonalización y Teorema de Schur</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#transformaciones-de-similaridad-e-invariancia-espectral">3.1.
+Transformaciones de Similaridad e Invariancia Espectral</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#matrices-diagonalizables-frente-a-matrices-defectivas">3.2.
+Matrices Diagonalizables frente a Matrices Defectivas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#el-teorema-de-descomposición-de-schur-y-su-rol-algorítmico">3.3.
+El Teorema de Descomposición de Schur y su Rol Algorítmico</a></li>
+<li class="toc-item"><a class="toc-link" href="#matrices-normales-hermitianas-y-simétricas">4. Matrices
+Normales, Hermitianas y Simétricas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#matrices-normales-y-caracterización-de-diagonalización-unitaria">4.1.
+Matrices Normales y Caracterización de Diagonalización Unitaria</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#teorema-espectral-para-matrices-hermitianas-y-reales-simétricas">4.2.
+Teorema Espectral para Matrices Hermitianas y Reales Simétricas</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#cociente-de-rayleigh-y-caracterización-variacional-de-courant-fischer">4.3.
+Cociente de Rayleigh y Caracterización Variacional de
+Courant-Fischer</a></li>
+<li class="toc-item"><a class="toc-link" href="#matrices-simétricas-definidas-positivas-spd-y-semidefinidas-positivas-psd">5.
+Matrices Simétricas Definidas Positivas (SPD) y Semidefinidas Positivas
+(PSD)</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#definición-de-matrices-spd-y-psd-y-propiedades-fundamentales">5.1.
+Definición de Matrices SPD y PSD y Propiedades Fundamentales</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#caracterizaciones-equivalentes-y-criterio-de-sylvester">5.2.
+Caracterizaciones Equivalentes y Criterio de Sylvester</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#geometría-de-formas-cuadráticas-taylor-multivariable-y-optimización-convexa">5.3.
+Geometría de Formas Cuadráticas, Taylor Multivariable y Optimización
+Convexa</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#síntesis-de-clases-matriciales">5.4. Síntesis de Clases
+Matriciales</a></li>
+<li class="toc-item"><a class="toc-link" href="#ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#demostración-integral-de-propiedades-espectrales-en-matrices-simétricas-y-spd">6.1.
+Demostración Integral de Propiedades Espectrales en Matrices Simétricas
+y SPD</a></li>
+<li class="toc-item toc-sub"><a class="toc-link" href="#análisis-espectral-de-matrices-de-gram-at-a">6.2. Análisis
+Espectral de Matrices de Gram A^T
+A</a></li>
+          </ul>
+        </aside>
+
+        <!-- Right Column: Note Main Content -->
+        <article class="article-main">
+          <div class="article-kicker">Apuntes · Calculo Cientifico</div>
+          <h1 class="article-title">Autovalores, Autovectores y Matrices Simétricas, Hermitianas y SPD</h1>
+
+          <div class="article-meta">
+            <span class="note-meta-badge">Nota 2.3</span>
+            <span>·</span>
+            <span>Por Guillermo Galavís</span>
+          </div>
+
+          <div class="article-tags-row">
+            
+          </div>
+
+          <!-- Rendered Markdown Body -->
+          <div class="article-content">
+            <div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+    <span class="callout-title-text">SÍNTESIS</span>
+  </div>
+  <div class="callout-content">
+<p>Los <strong>autovalores</strong> y <strong>autovectores</strong> caracterizan
+las direcciones invariantes de una transformación lineal,
+permitiendo <strong>desacoplar sistemas
+multidimensionales</strong> complejos. Mientras que las <strong>matrices
+simétricas y hermitianas</strong> garantizan un espectro estrictamente
+real y bases ortonormales, las <strong>matrices simétricas definidas
+positivas (SPD)</strong> aseguran una convexidad geométrica fundamental
+que optimiza la resolución numérica en cálculo científico
+mediante <strong>factorizaciones de Cholesky</strong>.</p>
+  </div>
+</div>
+<p>Cuando una fuerza actúa sobre una estructura compleja, cada
+componente del sistema empuja y arrastra a sus vecinos de formas
+caóticas. Analizar el movimiento completo mirando todas las
+interacciones resulta abrumador. Sin embargo, todo sistema físico posee
+ciertos patrones de movimiento en los cuales cada pieza oscila en
+sincronía con las demás, conservando intacta la forma global de la
+deformación y cambiando únicamente su amplitud por un factor
+constante.</p>
+<p>Identificar esas direcciones invariantes y sus frecuencias asociadas
+permite desacoplar sistemas multidimensionales en ecuaciones escalares
+independientes. No obstante, trasladar esta idea al cálculo científico
+plantea un obstáculo inmediato: los métodos algebraicos elementales
+basados en determinantes y raíces de polinomios colapsan numéricamente
+en cuanto aumenta la dimensión del problema, obligando a construir una
+teoría espectral apoyada en transformaciones unitarias y propiedades de
+simetría.</p>
+<h2  id="autovalores-autovectores-y-polinomio-característico">1.
+Autovalores, Autovectores y Polinomio Característico</h2>
+<p>Una matriz cuadrada <span class="math inline">A \in \mathbb{F}^{n
+\times n}</span> actúa como una transformación lineal <span
+class="math inline">T(x) = Ax</span> que toma un vector <span
+class="math inline">x \in \mathbb{F}^n</span> y, por lo general,
+modifica tanto su longitud como su orientación en el espacio. Para
+comprender la dinámica intrínseca de <span class="math inline">A</span>,
+resulta fundamental aislar aquellos vectores no nulos cuya dirección
+permanece inalterada tras aplicar la transformación.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 1:</strong> Autovalor, Autovector y
+Espectro Matricial</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{F}^{n \times n}</span>
+una matriz cuadrada sobre el cuerpo <span
+class="math inline">\mathbb{F}</span>. Un escalar <span
+class="math inline">\lambda \in \mathbb{C}</span> se denomina
+<strong>autovalor</strong> (o <strong>valor propio</strong>) de <span
+class="math inline">A</span> si existe un vector no nulo <span
+class="math inline">x \in \mathbb{C}^n \setminus \{\mathbf{0}\}</span>,
+llamado <strong>autovector</strong> (o <strong>vector propio</strong>)
+asociado a <span class="math inline">\lambda</span>, tal que:</p>
+<p><span class="math display">Ax = \lambda x</span></p>
+<p>El conjunto de todos los autovalores de <span
+class="math inline">A</span> constituye el <strong>espectro</strong> de
+la matriz y se denota mediante <span class="math inline">\sigma(A) = \{
+\lambda \in \mathbb{C} : \exists\, x \neq \mathbf{0} \text{ con } Ax =
+\lambda x \}</span>.</p>
+  </div>
+</div>
+<p>La ecuación <span class="math inline">Ax = \lambda x</span>
+identifica las «direcciones privilegiadas» de una matriz: al multiplicar
+<span class="math inline">A</span> por uno de sus autovectores <span
+class="math inline">x</span>, el resultado no gira ni se desvía hacia
+otra región del espacio, sino que apunta exactamente sobre la misma
+recta que <span class="math inline">x</span>. El autovalor <span
+class="math inline">\lambda</span> actúa como un factor de escala puro:
+si <span class="math inline">\lambda &gt; 1</span>, la matriz estira el
+vector; si <span class="math inline">0 &lt; \lambda &lt; 1</span>, lo
+encoge; si <span class="math inline">\lambda &lt; 0</span>, invierte su
+sentido; y si <span class="math inline">\lambda = 0</span>, lo colapsa
+al origen. Conviene notar que, aunque todas las entradas de <span
+class="math inline">A</span> sean números reales (<span
+class="math inline">A \in \mathbb{R}^{n \times n}</span>), sus
+autovalores y autovectores pueden ser complejos, como ocurre con una
+matriz de rotación pura en el plano que no deja fija ninguna dirección
+real.</p>
+<p>Para visualizar cómo operan los autovalores y autovectores en
+fenómenos tangibles, consideremos dos escenarios físicos y geométricos
+fundamentales:</p>
+<ul>
+<li><p><strong>Resonancia sísmica en edificios:</strong> Al modelar un
+edificio de <span class="math inline">n</span> pisos como un sistema de
+masas acopladas por columnas elásticas, la matriz de rigidez <span
+class="math inline">A</span> relaciona los desplazamientos laterales de
+cada nivel con las fuerzas restauradoras. Los autovectores representan
+los modos normales de vibración (configuraciones en las que todos los
+pisos oscilan en fase conservando la misma silueta geométrica), mientras
+que los autovalores determinan los cuadrados de las frecuencias
+naturales de oscilación. Si la frecuencia de un movimiento sísmico
+coincide con una de estas frecuencias propias, el edificio entra en
+resonancia y las amplitudes crecen hasta el colapso
+estructural.</p></li>
+<li><p><strong>Ejes principales de hiperelipses en Análisis de
+Componentes Principales (PCA):</strong> Al estudiar una nube
+multidimensional de mediciones experimentales (por ejemplo, altura, peso
+y presión arterial de miles de pacientes), la matriz de covarianza <span
+class="math inline">A</span> describe la dispersión conjunta de los
+datos, cuya distribución adopta la geometría de un hiperelipsoide. Los
+autovectores de <span class="math inline">A</span> señalan las
+direcciones ortogonales de los ejes principales de simetría de la elipse
+(las direcciones de máxima variabilidad de los datos), mientras que los
+autovalores miden la varianza proyectada a lo largo de cada
+eje.</p></li>
+</ul>
+<h3  id="ecuación-característica-traza-y-determinante">1.1. Ecuación
+Característica, Traza y Determinante</h3>
+<p>Para hallar los pares <span class="math inline">(\lambda, x)</span>
+que satisfacen <span class="math inline">Ax = \lambda x</span> con <span
+class="math inline">x \neq \mathbf{0}</span>, agrupamos todos los
+términos en el miembro izquierdo introduciendo la matriz identidad <span
+class="math inline">I_n</span>:</p>
+<p><span class="math display">Ax - \lambda I_n x = \mathbf{0} \iff (A -
+\lambda I_n)x = \mathbf{0}</span></p>
+<p>Esta expresión constituye un sistema lineal homogéneo cuya matriz de
+coeficientes es <span class="math inline">A - \lambda I_n</span>. Dado
+que exigimos por definición que el autovector <span
+class="math inline">x</span> sea distinto del vector nulo (<span
+class="math inline">x \neq \mathbf{0}</span>), el núcleo <span
+class="math inline">\ker(A - \lambda I_n)</span> debe contener vectores
+no triviales. Por las equivalencias de invertibilidad de matrices
+cuadradas, esto ocurre si y solo si la matriz <span
+class="math inline">A - \lambda I_n</span> es <strong>singular</strong>,
+condición que se caracteriza mediante la anulación de su
+determinante.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 1:</strong> Polinomio Característico e
+Invariantes Espectrales</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span>.
+Un escalar <span class="math inline">\lambda \in \mathbb{C}</span> es
+autovalor de <span class="math inline">A</span> si y solo si es raíz de
+la <strong>ecuación característica</strong>:</p>
+<p><span class="math display">P(\lambda) = \det(A - \lambda I_n) =
+0</span></p>
+<p>donde <span class="math inline">P(\lambda)</span> es un polinomio de
+grado <span class="math inline">n</span> denominado <strong>polinomio
+característico</strong> de <span class="math inline">A</span>, que
+factoriza sobre <span class="math inline">\mathbb{C}</span> como:</p>
+<p><span class="math display">P(\lambda) = (-1)^n \lambda^n +
+(-1)^{n-1}\operatorname{tr}(A)\lambda^{n-1} + \dots + \det(A) = (-1)^n
+\prod_{i=1}^n (\lambda - \lambda_i)</span></p>
+<p>En consecuencia, los autovalores <span class="math inline">\lambda_1,
+\dots, \lambda_n</span> (contados con multiplicidad) satisfacen las dos
+identidades fundamentales:</p>
+<p><span class="math display">\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}
+= \sum_{i=1}^n \lambda_i, \qquad \det(A) = \prod_{i=1}^n
+\lambda_i</span></p>
+  </div>
+</div>
+<p>El Teorema Fundamental del Álgebra garantiza que todo polinomio de
+grado <span class="math inline">n</span> posee exactamente <span
+class="math inline">n</span> raíces en el plano complejo <span
+class="math inline">\mathbb{C}</span> (contadas con su multiplicidad),
+por lo que toda matriz cuadrada de orden <span
+class="math inline">n</span> tiene exactamente <span
+class="math inline">n</span> autovalores complejos. Además, la relación
+<span class="math inline">\det(A) = \prod_{i=1}^n \lambda_i</span>
+proporciona un criterio espectral inmediato de invertibilidad: una
+matriz cuadrada <span class="math inline">A</span> es invertible (no
+singular) si y solo si ninguno de sus autovalores es igual a cero (<span
+class="math inline">0 \notin \sigma(A)</span>).</p>
+<h3 
+id="fragilidad-numérica-del-polinomio-característico-en-dimensión-alta">1.2.
+Fragilidad Numérica del Polinomio Característico en Dimensión Alta</h3>
+<p>En cursos introductorios de álgebra lineal se calculan los
+autovalores de matrices <span class="math inline">2 \times 2</span> o
+<span class="math inline">3 \times 3</span> expandiendo explícitamente
+el determinante <span class="math inline">\det(A - \lambda I_n) =
+0</span> y resolviendo la ecuación polinómica resultante. Sin embargo,
+en el cálculo científico (<span class="math inline">n \ge 5</span>),
+intentar calcular autovalores mediante las raíces del polinomio
+característico constituye un desastre algorítmico por tres razones
+estructurales:</p>
+<ol type="1">
+<li><p><strong>Complejidad factorial del determinante:</strong> Expandir
+simbólicamente <span class="math inline">\det(A - \lambda I_n)</span>
+mediante desarrollo por cofactores requiere <span
+class="math inline">O(n!)</span> operaciones aritméticas, lo que vuelve
+intratable incluso una matriz de tamaño moderado (<span
+class="math inline">20! \approx 2.43 \times 10^{18}</span>
+operaciones).</p></li>
+<li><p><strong>Cancelación catastrófica en los coeficientes:</strong> Al
+calcular los coeficientes intermedios de <span
+class="math inline">P(\lambda)</span> mediante determinantes o trazas de
+potencias de <span class="math inline">A</span>, se suman y restan
+productos de magnitudes muy dispares, destruyendo cifras significativas
+por redondeo antes siquiera de comenzar a buscar las raíces.</p></li>
+<li><p><strong>Hipersensibilidad de las raíces polinómicas:</strong>
+Incluso si los coeficientes de <span
+class="math inline">P(\lambda)</span> se conocieran con la máxima
+exactitud de máquina, el problema de hallar las raíces de un polinomio
+de grado alto está severamente mal condicionado. Por otra parte, el
+Teorema de Abel-Ruffini demuestra que para <span class="math inline">n
+\ge 5</span> no existe ninguna fórmula cerrada mediante radicales, por
+lo que cualquier método de búsqueda de raíces debe ser
+iterativo.</p></li>
+</ol>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+    <span class="callout-title-text">¿Por qué una perturbación microscópica en un polinomio
+destruye sus autovalores?</span>
+  </div>
+  <div class="callout-content">
+<p>James H. Wilkinson demostró esta patología con el célebre polinomio
+<span class="math inline">W_{20}(\lambda) = \prod_{k=1}^{20} (\lambda -
+k) = \lambda^{20} - 210\lambda^{19} + \dots + 20!</span>, cuyas raíces
+exactas son los veinte enteros bien separados <span
+class="math inline">1, 2, \dots, 20</span>. Al perturbar únicamente el
+coeficiente de <span class="math inline">\lambda^{19}</span> en una
+cantidad diminuta de <span class="math inline">-2^{-23} \approx -1.19
+\times 10^{-7}</span> (equivalente a un error de redondeo en precisión
+simple), las raíces mayores a <span class="math inline">10</span>
+colapsan y se desplazan hacia el plano complejo como pares conjugados
+con partes imaginarias de hasta <span class="math inline">\pm
+2.81i</span>. Por ello, los algoritmos modernos jamás forman el
+polinomio característico: trabajan directamente sobre la matriz <span
+class="math inline">A</span> mediante transformaciones unitarias de
+similaridad.</p>
+  </div>
+</div>
+<h2  id="multiplicidades-subespacios-propios-y-radio-espectral">2.
+Multiplicidades, Subespacios Propios y Radio Espectral</h2>
+<p>El Teorema Fundamental del Álgebra asegura que <span
+class="math inline">P(\lambda) = \det(A - \lambda I_n)</span> tiene
+<span class="math inline">n</span> raíces complejas contadas con
+multiplicidad. Sin embargo, que un autovalor <span
+class="math inline">\lambda</span> aparezca repetido varias veces como
+raíz de <span class="math inline">P(\lambda)</span> no garantiza
+automáticamente que existan tantos autovectores linealmente
+independientes asociados a él. Para cuantificar esta discrepancia se
+distinguen dos nociones de multiplicidad.</p>
+<h3 
+id="subespacio-propio-y-multiplicidad-algebraica-frente-a-geométrica">2.1.
+Subespacio Propio y Multiplicidad Algebraica frente a Geométrica</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 2:</strong> Subespacio Propio y
+Multiplicidades Algebraica y Geométrica</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span> y
+sea <span class="math inline">\lambda \in \sigma(A)</span> un autovalor
+de <span class="math inline">A</span>:</p>
+<ol type="1">
+<li>El <strong>subespacio propio</strong> (o
+<strong>autoespacio</strong>) asociado a <span
+class="math inline">\lambda</span> es el núcleo de <span
+class="math inline">A - \lambda I_n</span>:</li>
+</ol>
+<p><span class="math display">E_\lambda = \ker(A - \lambda I_n) = \{ x
+\in \mathbb{C}^n : (A - \lambda I_n)x = \mathbf{0} \}</span></p>
+<ol start="2" type="1">
+<li><p>La <strong>multiplicidad algebraica</strong> <span
+class="math inline">m_a(\lambda)</span> es el orden de multiplicidad de
+<span class="math inline">\lambda</span> como raíz del polinomio
+característico <span class="math inline">P(\lambda) = \det(A - \lambda
+I_n)</span>.</p></li>
+<li><p>La <strong>multiplicidad geométrica</strong> <span
+class="math inline">m_g(\lambda)</span> es la dimensión del subespacio
+propio asociado:</p></li>
+</ol>
+<p><span class="math display">m_g(\lambda) = \dim(E_\lambda) =
+\dim(\ker(A - \lambda I_n)) = \operatorname{nul}(A - \lambda I_n) = n -
+\operatorname{rango}(A - \lambda I_n)</span></p>
+  </div>
+</div>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 2:</strong> Jerarquía entre Multiplicidad
+Geométrica y Algebraica</span>
+  </div>
+  <div class="callout-content">
+<p>Para todo autovalor <span class="math inline">\lambda \in
+\sigma(A)</span> de una matriz cuadrada <span class="math inline">A \in
+\mathbb{C}^{n \times n}</span>, la multiplicidad geométrica es al menos
+<span class="math inline">1</span> y nunca puede superar a la
+multiplicidad algebraica: <span class="math display">1 \le m_g(\lambda)
+\le m_a(\lambda) \le n</span></p>
+  </div>
+</div>
+<p>La multiplicidad algebraica <span
+class="math inline">m_a(\lambda)</span> cuenta cuántas «copias» del
+número <span class="math inline">\lambda</span> aparecen al factorizar
+el polinomio característico, mientras que la multiplicidad geométrica
+<span class="math inline">m_g(\lambda)</span> mide cuántas direcciones
+independientes distintas (un eje, un plano, un hiperplano) permanecen
+invariantes con ese factor de escala <span
+class="math inline">\lambda</span>. Todo autovalor posee por definición
+al menos un autovector no nulo, lo que asegura <span
+class="math inline">m_g(\lambda) \ge 1</span>, pero el número de
+direcciones independientes jamás excede el número de raíces
+repetidas.</p>
+<p>Consideremos como ejemplo concreto dos matrices <span
+class="math inline">2 \times 2</span> con idéntico polinomio
+característico <span class="math inline">P(\lambda) = (\lambda -
+2)^2</span>:</p>
+<ul>
+<li><p>Para la matriz escalar <span class="math inline">A_1 =
+\begin{pmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}</span>, tenemos
+<span class="math inline">m_a(2) = 2</span> y <span
+class="math inline">A_1 - 2I_2 = O</span>, por lo que <span
+class="math inline">\operatorname{rango}(A_1 - 2I_2) = 0</span> y <span
+class="math inline">m_g(2) = 2 - 0 = 2</span>: todo el plano <span
+class="math inline">\mathbb{R}^2</span> es un subespacio
+propio.</p></li>
+<li><p>Para la matriz <span class="math inline">A_2 = \begin{pmatrix} 2
+&amp; 1 \\ 0 &amp; 2 \end{pmatrix}</span>, también se cumple <span
+class="math inline">m_a(2) = 2</span>, pero <span
+class="math inline">A_2 - 2I_2 = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0
+\end{pmatrix}</span> tiene rango <span class="math inline">1</span>,
+arrojando <span class="math inline">m_g(2) = 2 - 1 = 1 &lt;
+m_a(2)</span>: únicamente el eje horizontal generado por <span
+class="math inline">(1, 0)^T</span> sobrevive como dirección propia,
+perdiéndose una dimensión geométrica.</p></li>
+</ul>
+<h3  id="radio-espectral-y-cota-superior-con-normas-matriciales">2.2.
+Radio Espectral y Cota Superior con Normas Matriciales</h3>
+<p>Cuando se aplican potencias sucesivas de una matriz (<span
+class="math inline">A, A^2, A^3, \dots</span>) para modelar la evolución
+discreta de un sistema dinámico o para resolver sistemas lineales
+mediante métodos iterativos, el comportamiento asintótico de <span
+class="math inline">A^k</span> queda gobernado por el autovalor de mayor
+magnitud absoluta.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 3:</strong> Radio Espectral (<span
+class="math inline">\rho(A)</span>)</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span>
+una matriz cuadrada con espectro <span class="math inline">\sigma(A) =
+\{\lambda_1, \lambda_2, \dots, \lambda_n\}</span>. El <strong>radio
+espectral</strong> de <span class="math inline">A</span> se define como
+el máximo de los módulos de sus autovalores:</p>
+<p><span class="math display">\rho(A) = \max_{\lambda \in \sigma(A)}
+\lvert \lambda \rvert = \max_{1 \le i \le n} \lvert \lambda_i
+\rvert</span></p>
+  </div>
+</div>
+<p>Geométricamente, si representamos todos los autovalores de <span
+class="math inline">A</span> como puntos en el plano complejo <span
+class="math inline">\mathbb{C}</span>, el radio espectral <span
+class="math inline">\rho(A)</span> es el radio del menor círculo cerrado
+centrado en el origen que encierra por completo el espectro <span
+class="math inline">\sigma(A)</span>. Un resultado fundamental del
+análisis matricial establece que <span class="math inline">\lim_{k \to
+\infty} A^k = O</span> si y solo si <span class="math inline">\rho(A)
+&lt; 1</span>. Dado que calcular autovalores es costoso, resulta muy
+valioso poder acotar <span class="math inline">\rho(A)</span> desde
+arriba utilizando cualquier norma matricial fácil de calcular (como
+<span class="math inline">\lVert A \rVert_1</span>, <span
+class="math inline">\lVert A \rVert_\infty</span> o <span
+class="math inline">\lVert A \rVert_F</span>).</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 3:</strong> Cota Universal del Radio
+Espectral por Normas Matriciales</span>
+  </div>
+  <div class="callout-content">
+<p>Para toda matriz cuadrada <span class="math inline">A \in
+\mathbb{C}^{n \times n}</span> y toda norma matricial inducida (o
+submultiplicativa) <span class="math inline">\lVert \cdot \rVert</span>,
+el radio espectral está acotado superiormente por dicha norma: <span
+class="math display">\rho(A) \le \lVert A \rVert</span></p>
+  </div>
+</div>
+<p>Desarrollamos paso a paso la demostración para toda norma matricial
+<span class="math inline">\lVert \cdot \rVert</span> inducida por una
+norma vectorial <span class="math inline">\lVert \cdot
+\rVert_v</span>:</p>
+<ol type="1">
+<li><strong>Planteamiento de la ecuación propia:</strong> Sea <span
+class="math inline">\lambda \in \sigma(A)</span> un autovalor arbitrario
+de <span class="math inline">A</span>, y sea <span class="math inline">x
+\in \mathbb{C}^n \setminus \{\mathbf{0}\}</span> un autovector asociado
+tal que:</li>
+</ol>
+<p><span class="math display">Ax = \lambda x</span></p>
+<ol start="2" type="1">
+<li><strong>Aplicación de la norma vectorial y compatibilidad:</strong>
+Tomamos la norma vectorial <span class="math inline">\lVert \cdot
+\rVert_v</span> en ambos miembros de la igualdad y aplicamos tanto la
+homogeneidad absoluta de la norma (<span class="math inline">\lVert
+\lambda x \rVert_v = \lvert \lambda \rvert \lVert x \rVert_v</span>)
+como la propiedad de compatibilidad de toda norma matricial inducida
+(<span class="math inline">\lVert Ax \rVert_v \le \lVert A \rVert \lVert
+x \rVert_v</span>):</li>
+</ol>
+<p><span class="math display">\lvert \lambda \rvert \lVert x \rVert_v =
+\lVert \lambda x \rVert_v = \lVert Ax \rVert_v \le \lVert A \rVert
+\lVert x \rVert_v</span></p>
+<ol start="3" type="1">
+<li><strong>Simplificación mediante la no nulidad del
+autovector:</strong> Como por definición <span class="math inline">x
+\neq \mathbf{0}</span>, el axioma de definitividad de la norma garantiza
+que <span class="math inline">\lVert x \rVert_v &gt; 0</span>.
+Dividiendo ambos lados de la desigualdad por el número real
+estrictamente positivo <span class="math inline">\lVert x
+\rVert_v</span>:</li>
+</ol>
+<p><span class="math display">\lvert \lambda \rvert \le \lVert A
+\rVert</span></p>
+<ol start="4" type="1">
+<li><strong>Paso al máximo sobre todo el espectro:</strong> Dado que la
+elección de <span class="math inline">\lambda \in \sigma(A)</span> fue
+arbitraria, la desigualdad <span class="math inline">\lvert \lambda
+\rvert \le \lVert A \rVert</span> se cumple simultáneamente para todos
+los autovalores de <span class="math inline">A</span> y, en particular,
+para aquel de mayor módulo:</li>
+</ol>
+<p><span class="math display">\rho(A) = \max_{\lambda \in \sigma(A)}
+\lvert \lambda \rvert \le \lVert A \rVert</span></p>
+<p>Si <span class="math inline">\lVert \cdot \rVert</span> es una norma
+matricial submultiplicativa no inducida, como la norma de Frobenius
+<span class="math inline">\lVert \cdot \rVert_F</span>, la misma cota se
+prueba formando la matriz no nula <span class="math inline">X =
+\begin{pmatrix} x &amp; \mathbf{0} &amp; \cdots &amp; \mathbf{0}
+\end{pmatrix} \in \mathbb{C}^{n \times n}</span>; entonces <span
+class="math inline">AX = \lambda X</span>, de donde <span
+class="math inline">\lvert \lambda \rvert \lVert X \rVert = \lVert AX
+\rVert \le \lVert A \rVert \lVert X \rVert</span>, y dividiendo por
+<span class="math inline">\lVert X \rVert &gt; 0</span> se obtiene
+igualmente <span class="math inline">\rho(A) \le \lVert A
+\rVert</span>.</p>
+<h2  id="similaridad-diagonalización-y-teorema-de-schur">3. Similaridad,
+Diagonalización y Teorema de Schur</h2>
+<p>Dado que calcular autovalores a partir del polinomio característico
+resulta numéricamente inviable, la estrategia del cálculo científico
+consiste en transformar la matriz original <span
+class="math inline">A</span> mediante un cambio de coordenadas que
+preserve intactos sus autovalores mientras convierte la matriz en una
+estructura sencilla (diagonal o triangular superior) donde los
+autovalores queden expuestos directamente sobre la diagonal
+principal.</p>
+<h3  id="transformaciones-de-similaridad-e-invariancia-espectral">3.1.
+Transformaciones de Similaridad e Invariancia Espectral</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 4:</strong> Matrices Similares y
+Transformación de Similaridad</span>
+  </div>
+  <div class="callout-content">
+<p>Dos matrices cuadradas <span class="math inline">A, B \in
+\mathbb{C}^{n \times n}</span> son <strong>similares</strong> (denotado
+<span class="math inline">A \sim B</span>) si existe una matriz no
+singular (invertible) <span class="math inline">X \in \mathbb{C}^{n
+\times n}</span> tal que: <span class="math display">A = X B X^{-1} \iff
+B = X^{-1} A X</span></p>
+<p>La operación <span class="math inline">B \mapsto X B X^{-1}</span> se
+denomina <strong>transformación de similaridad</strong>.</p>
+  </div>
+</div>
+<p>Dos matrices similares representan exactamente la misma
+transformación lineal observada desde dos sistemas de referencia (bases)
+diferentes. Si una flecha física apunta hacia el norte, sus coordenadas
+numéricas cambiarán si rotamos o inclinamos los ejes del mapa mediante
+la matriz de cambio de base <span class="math inline">X</span>, pero las
+propiedades intrínsecas de la transformación (como sus factores de
+estiramiento, su traza y su determinante) permanecen absolutamente
+inalteradas.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 4:</strong> Invariancia del Polinomio
+Característico y del Espectro bajo Similaridad</span>
+  </div>
+  <div class="callout-content">
+<p>Si <span class="math inline">A, B \in \mathbb{C}^{n \times n}</span>
+son matrices similares (<span class="math inline">A = X B X^{-1}</span>
+con <span class="math inline">X</span> invertible), entonces <span
+class="math inline">A</span> y <span class="math inline">B</span>
+comparten exactamente el mismo polinomio característico y los mismos
+autovalores (con idénticas multiplicidades algebraicas y
+geométricas):</p>
+<p><span class="math display">\det(A - \lambda I_n) = \det(B - \lambda
+I_n) \implies \sigma(A) = \sigma(B)</span></p>
+  </div>
+</div>
+<p>Probamos paso a paso que toda transformación de similaridad conserva
+el polinomio característico:</p>
+<ol type="1">
+<li><strong>Sustitución de la relación de similaridad:</strong> Partimos
+de la definición del polinomio característico de <span
+class="math inline">A</span>, sustituimos <span class="math inline">A =
+X B X^{-1}</span> y reescribimos la matriz identidad mediante el
+producto <span class="math inline">I_n = X I_n X^{-1}</span>:</li>
+</ol>
+<p><span class="math display">P_A(\lambda) = \det(A - \lambda I_n) =
+\det(X B X^{-1} - \lambda X I_n X^{-1})</span></p>
+<ol start="2" type="1">
+<li><strong>Factorización matricial:</strong> Extraemos <span
+class="math inline">X</span> por la izquierda y <span
+class="math inline">X^{-1}</span> por la derecha utilizando la
+distributividad del producto de matrices:</li>
+</ol>
+<p><span class="math display">P_A(\lambda) = \det\big(X (B - \lambda
+I_n) X^{-1}\big)</span></p>
+<ol start="3" type="1">
+<li><strong>Propiedad multiplicativa del determinante:</strong>
+Aplicamos la identidad <span class="math inline">\det(M_1 M_2 M_3) =
+\det(M_1)\det(M_2)\det(M_3)</span> junto con <span
+class="math inline">\det(X^{-1}) = (\det(X))^{-1}</span> (válida porque
+<span class="math inline">X</span> es invertible y <span
+class="math inline">\det(X) \neq 0</span>):</li>
+</ol>
+<p><span class="math display">P_A(\lambda) = \det(X) \det(B - \lambda
+I_n) \det(X^{-1}) = \det(X)\det(X)^{-1} \det(B - \lambda I_n) = \det(B -
+\lambda I_n) = P_B(\lambda)</span></p>
+<p>Como ambos polinomios son idénticos para todo <span
+class="math inline">\lambda \in \mathbb{C}</span>, sus raíces coinciden
+exactamente (<span class="math inline">\sigma(A) = \sigma(B)</span>).
+Además, si <span class="math inline">v \neq \mathbf{0}</span> es un
+autovector de <span class="math inline">B</span> (<span
+class="math inline">Bv = \lambda v</span>), el vector <span
+class="math inline">u = Xv \neq \mathbf{0}</span> satisface <span
+class="math inline">Au = X B X^{-1} (Xv) = X B v = \lambda (Xv) =
+\lambda u</span>, actuando <span class="math inline">X</span> como
+puente biyectivo entre los subespacios propios de ambas matrices.</p>
+<h3  id="matrices-diagonalizables-frente-a-matrices-defectivas">3.2.
+Matrices Diagonalizables frente a Matrices Defectivas</h3>
+<p>El escenario ideal de una transformación de similaridad consiste en
+encontrar una matriz invertible <span class="math inline">X =
+\begin{pmatrix} x_1 &amp; x_2 &amp; \cdots &amp; x_n
+\end{pmatrix}</span> tal que <span class="math inline">X^{-1} A X = D =
+\operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_n)</span>.
+Multiplicando por <span class="math inline">X</span> a la izquierda, la
+condición <span class="math inline">AX = XD</span> se traduce columna a
+columna en:</p>
+<p><span class="math display">A \begin{pmatrix} x_1 &amp; x_2 &amp;
+\cdots &amp; x_n \end{pmatrix} = \begin{pmatrix} \lambda_1 x_1 &amp;
+\lambda_2 x_2 &amp; \cdots &amp; \lambda_n x_n \end{pmatrix} \iff Ax_i =
+\lambda_i x_i \quad \forall i = 1, \dots, n</span></p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 5:</strong> Matriz Diagonalizable (No
+Defectiva) y Matriz Defectiva</span>
+  </div>
+  <div class="callout-content">
+<p>Una matriz cuadrada <span class="math inline">A \in \mathbb{C}^{n
+\times n}</span> es <strong>diagonalizable</strong> (o <strong>no
+defectiva</strong>) si es similar a una matriz diagonal <span
+class="math inline">D</span>, lo cual ocurre si y solo si posee <span
+class="math inline">n</span> autovectores linealmente independientes que
+forman una base de <span class="math inline">\mathbb{C}^n</span>
+(equivalentemente, <span class="math inline">m_g(\lambda) =
+m_a(\lambda)</span> para todo <span class="math inline">\lambda \in
+\sigma(A)</span>).</p>
+<p>Si existe al menos un autovalor <span class="math inline">\lambda \in
+\sigma(A)</span> cuya multiplicidad geométrica es estrictamente menor
+que su multiplicidad algebraica (<span class="math inline">m_g(\lambda)
+&lt; m_a(\lambda)</span>), la matriz carece de una base completa de
+autovectores, no es diagonalizable y se denomina
+<strong>defectiva</strong>.</p>
+  </div>
+</div>
+<p>Como condición suficiente, si una matriz <span class="math inline">A
+\in \mathbb{C}^{n \times n}</span> posee <span
+class="math inline">n</span> autovalores distintos (<span
+class="math inline">\lambda_i \neq \lambda_j</span> para todo <span
+class="math inline">i \neq j</span>), sus respectivos autovectores son
+necesariamente linealmente independientes y <span
+class="math inline">A</span> es diagonalizable. Cuando <span
+class="math inline">A</span> es defectiva, lo más cerca que puede
+llevarse mediante similaridad general <span class="math inline">A = X J
+X^{-1}</span> es a la Forma Canónica de Jordan <span
+class="math inline">J</span>, una matriz diagonal por bloques con unos
+en la superdiagonal. Desde el punto de vista numérico, la forma de
+Jordan es altamente inestable: una perturbación infinitesimal de orden
+<span class="math inline">\epsilon_{\text{mach}}</span> en las entradas
+de una matriz defectiva destruye la estructura de bloques de Jordan y
+hace variar drásticamente la matriz de transformación <span
+class="math inline">X</span>.</p>
+<h3  id="el-teorema-de-descomposición-de-schur-y-su-rol-algorítmico">3.3.
+El Teorema de Descomposición de Schur y su Rol Algorítmico</h3>
+<p>Incluso cuando una matriz <span class="math inline">A</span> es
+diagonalizable (<span class="math inline">A = X D X^{-1}</span>), la
+matriz de autovectores <span class="math inline">X</span> puede estar
+severamente mal condicionada (<span class="math inline">\kappa_2(X) =
+\lVert X \rVert_2 \lVert X^{-1} \rVert_2 \gg 1</span>), amplificando los
+errores de redondeo durante el cálculo. Para evitar tanto la
+inestabilidad de matrices mal condicionadas como el fracaso ante
+matrices defectivas, el cálculo científico renuncia a exigir que la
+matriz resultante sea diagonal y exige en su lugar que la transformación
+de similaridad sea <strong>unitaria</strong> (<span
+class="math inline">U^* U = I_n</span>, donde <span
+class="math inline">\kappa_2(U) = 1</span>).</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 5:</strong> Teorema de Triangulación
+Unitaria de Schur</span>
+  </div>
+  <div class="callout-content">
+<p>Para toda matriz cuadrada <span class="math inline">A \in
+\mathbb{C}^{n \times n}</span>, existe una matriz
+<strong>unitaria</strong> <span class="math inline">U \in \mathbb{C}^{n
+\times n}</span> (<span class="math inline">U^* U = U U^* = I_n</span>)
+y una matriz <strong>triangular superior</strong> <span
+class="math inline">T \in \mathbb{C}^{n \times n}</span> tales que:
+<span class="math display">A = U T U^* \iff U^* A U = T</span></p>
+<p>Los elementos de la diagonal principal de <span
+class="math inline">T</span> son exactamente los autovalores <span
+class="math inline">\lambda_1, \lambda_2, \dots, \lambda_n</span> de
+<span class="math inline">A</span>, repetidos según su multiplicidad
+algebraica. Además, si <span class="math inline">A \in \mathbb{R}^{n
+\times n}</span> tiene todos sus autovalores reales, tanto <span
+class="math inline">U</span> como <span class="math inline">T</span>
+pueden elegirse estrictamente reales (<span class="math inline">U^T U =
+I_n</span>).</p>
+  </div>
+</div>
+<p>El Teorema de Schur afirma que toda matriz cuadrada, sin excepción
+alguna (sea defectiva o no), puede transformarse en una matriz
+triangular superior mediante una rotación/reflexión rígida que jamás
+amplifica errores de redondeo. Al quedar <span
+class="math inline">T</span> en forma triangular superior, su
+determinante <span class="math inline">\det(T - \lambda I_n) =
+\prod_{i=1}^n (t_{ii} - \lambda)</span> revela inmediatamente todos los
+autovalores sobre su diagonal principal.</p>
+<p>Este teorema constituye el fundamento teórico de los algoritmos
+modernos de cálculo de autovalores (como el algoritmo QR implementado en
+bibliotecas científicas estándar):</p>
+<ol type="1">
+<li><p><strong>Reducción a forma de Hessenberg:</strong> En una primera
+etapa finita de <span class="math inline">O(n^3)</span> operaciones, se
+aplican reflectores unitarios de Householder para llevar <span
+class="math inline">A</span> a una matriz unitariamente similar <span
+class="math inline">H = Q_0^* A Q_0</span> en forma superior de
+Hessenberg (una matriz casi triangular superior que solo conserva
+elementos no nulos hasta la primera subdiagonal).</p></li>
+<li><p><strong>Iteración QR con desplazamientos
+(<em>shifts</em>):</strong> En una segunda etapa iterativa, se generan
+sucesivas factorizaciones <span class="math inline">H_k - \mu_k I = Q_k
+R_k</span> y se actualizan <span class="math inline">H_{k+1} = R_k Q_k +
+\mu_k I = Q_k^* H_k Q_k</span>. Esta sucesión de similaridades unitarias
+anula rápidamente los elementos de la subdiagonal, convergiendo de forma
+numéricamente estable hacia la forma triangular de Schur <span
+class="math inline">T</span>.</p></li>
+</ol>
+<h2  id="matrices-normales-hermitianas-y-simétricas">4. Matrices
+Normales, Hermitianas y Simétricas</h2>
+<p>El Teorema de Schur garantiza llevar cualquier matriz <span
+class="math inline">A</span> a una forma triangular superior <span
+class="math inline">T = U^* A U</span> mediante una transformación
+unitaria <span class="math inline">U</span>. Surge entonces una pregunta
+estructural clave: ¿qué condición algebraica debe satisfacer <span
+class="math inline">A</span> para que la matriz triangular superior
+<span class="math inline">T</span> de Schur resulte ser estrictamente
+diagonal (<span class="math inline">T = D</span>), combinando la
+simplicidad de una matriz diagonal con la estabilidad óptima de una base
+ortonormal?</p>
+<h3 
+id="matrices-normales-y-caracterización-de-diagonalización-unitaria">4.1.
+Matrices Normales y Caracterización de Diagonalización Unitaria</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 6:</strong> Matrices Normales,
+Hermitianas y Simétricas</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span>
+una matriz cuadrada: 1. <span class="math inline">A</span> es
+<strong>normal</strong> si conmuta con su matriz adjunta conjugada:</p>
+<p><span class="math display">A^* A = A A^*</span></p>
+<ol type="1">
+<li><span class="math inline">A</span> es <strong>hermitiana</strong> (o
+<strong>autoadjunta</strong>) si coincide con su adjunta conjugada:
+<span class="math inline">A^* = A</span>.</li>
+<li><span class="math inline">A \in \mathbb{R}^{n \times n}</span> es
+<strong>real simétrica</strong> si coincide con su traspuesta: <span
+class="math inline">A^T = A</span>.</li>
+<li><span class="math inline">A</span> es
+<strong>antihermitiana</strong> si <span class="math inline">A^* =
+-A</span> (y <strong>antisimétrica</strong> si <span
+class="math inline">A^T = -A</span> en <span
+class="math inline">\mathbb{R}</span>).</li>
+</ol>
+  </div>
+</div>
+<p>Toda matriz hermitiana (<span class="math inline">A^* = A</span>),
+real simétrica (<span class="math inline">A^T = A</span>),
+antihermitiana (<span class="math inline">A^* = -A</span>) o unitaria
+(<span class="math inline">A^* A = I_n = A A^*</span>) satisface
+automáticamente <span class="math inline">A^* A = A A^*</span> y
+pertenece por tanto a la familia de matrices normales. Adicionalmente,
+cualquier matriz cuadrada real <span class="math inline">A \in
+\mathbb{R}^{n \times n}</span> admite una descomposición aditiva única
+en una parte simétrica y una parte antisimétrica:</p>
+<p><span class="math display">A = \underbrace{\frac{1}{2}(A + A^T)}_{S
+\text{ (simétrica)}} + \underbrace{\frac{1}{2}(A - A^T)}_{K \text{
+(antisimétrica)}}</span></p>
+<p>(De manera análoga, sobre <span class="math inline">\mathbb{C}^{n
+\times n}</span> se escribe <span class="math inline">A = H + E</span>
+con <span class="math inline">H = \frac{1}{2}(A + A^*)</span> hermitiana
+y <span class="math inline">E = \frac{1}{2}(A - A^*)</span>
+antihermitiana).</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 6:</strong> Teorema Espectral para Matrices
+Normales</span>
+  </div>
+  <div class="callout-content">
+<p>Una matriz cuadrada <span class="math inline">A \in \mathbb{C}^{n
+\times n}</span> es <strong>normal</strong> (<span
+class="math inline">A^* A = A A^*</span>) si y solo si es
+<strong>unitariamente diagonalizable</strong>, es decir, existe una
+matriz unitaria <span class="math inline">U \in \mathbb{C}^{n \times
+n}</span> (<span class="math inline">U^* U = I_n</span>) y una matriz
+diagonal <span class="math inline">D \in \mathbb{C}^{n \times n}</span>
+tales que:</p>
+<p><span class="math display">A = U D U^*</span></p>
+<p>Equivalentemente, <span class="math inline">A</span> es normal si y
+solo si <span class="math inline">\mathbb{C}^n</span> posee una base
+ortonormal completa formada por autovectores de <span
+class="math inline">A</span>.</p>
+  </div>
+</div>
+<h3 
+id="teorema-espectral-para-matrices-hermitianas-y-reales-simétricas">4.2.
+Teorema Espectral para Matrices Hermitianas y Reales Simétricas</h3>
+<p>Cuando restringimos las matrices normales al subconjunto de matrices
+hermitianas (<span class="math inline">A^* = A</span>) o reales
+simétricas (<span class="math inline">A^T = A</span>), se suma una
+propiedad física y geométrica decisiva: todos sus autovalores abandonan
+el plano complejo para ubicarse íntegramente sobre la recta real <span
+class="math inline">\mathbb{R}</span>.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 7:</strong> Teorema Espectral para Matrices
+Hermitianas y Reales Simétricas</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span>
+una matriz hermitiana (<span class="math inline">A^* = A</span>):</p>
+<ol type="1">
+<li>Todos los autovalores de <span class="math inline">A</span> son
+<strong>estrictamente reales</strong>: <span
+class="math inline">\lambda_i \in \mathbb{R}</span> para todo <span
+class="math inline">i = 1, \dots, n</span>.</li>
+<li>Los autovectores asociados a autovalores distintos (<span
+class="math inline">\lambda_1 \neq \lambda_2</span>) son
+<strong>mutuamente ortogonales</strong>: <span
+class="math inline">\langle x_1, x_2 \rangle = x_2^* x_1 =
+0</span>.</li>
+<li>Existe una matriz unitaria <span class="math inline">U \in
+\mathbb{C}^{n \times n}</span> y una matriz diagonal real <span
+class="math inline">D \in \mathbb{R}^{n \times n}</span> tales que <span
+class="math inline">A = U D U^*</span>. En particular, si <span
+class="math inline">A \in \mathbb{R}^{n \times n}</span> es <strong>real
+simétrica</strong> (<span class="math inline">A^T = A</span>), existe
+una matriz <strong>ortogonal real</strong> <span class="math inline">Q
+\in \mathbb{R}^{n \times n}</span> (<span class="math inline">Q^T Q =
+I_n</span>) y una matriz diagonal real <span class="math inline">D =
+\operatorname{diag}(\lambda_1, \dots, \lambda_n)</span> tales que:</li>
+</ol>
+<p><span class="math display">A = Q D Q^T = \sum_{i=1}^n \lambda_i q_i
+q_i^T</span></p>
+  </div>
+</div>
+<p>Esta última expresión recibe el nombre de descomposición espectral de
+<span class="math inline">A</span>: revela que toda transformación
+lineal simétrica equivale geométricamente a rotar el espacio hacia una
+base ortonormal de ejes principales (<span
+class="math inline">Q^T</span>), estirar cada eje de forma independiente
+mediante números reales (<span class="math inline">\lambda_i</span>), y
+rotar de vuelta hacia las coordenadas originales (<span
+class="math inline">Q</span>).</p>
+<h4
+id="demostración-de-espectro-real-y-ortogonalidad-de-autovectores">4.2.1.
+Demostración de Espectro Real y Ortogonalidad de Autovectores</h4>
+<p>Desarrollamos paso a paso las dos propiedades fundamentales de toda
+matriz hermitiana <span class="math inline">A = A^*</span> (y en
+particular de toda matriz real simétrica <span class="math inline">A =
+A^T</span>):</p>
+<ol type="1">
+<li><strong>Demostración de que todo autovalor <span
+class="math inline">\lambda</span> de <span class="math inline">A =
+A^*</span> es real (<span class="math inline">\lambda \in
+\mathbb{R}</span>):</strong></li>
+</ol>
+<p>Sea <span class="math inline">\lambda \in \mathbb{C}</span> un
+autovalor de <span class="math inline">A</span> con autovector asociado
+<span class="math inline">x \in \mathbb{C}^n \setminus
+\{\mathbf{0}\}</span>, de modo que <span class="math inline">Ax =
+\lambda x</span>. Multiplicamos ambos miembros por la izquierda por el
+vector fila conjugado <span class="math inline">x^*</span>:</p>
+<p><span class="math display">x^* A x = x^* (\lambda x) = \lambda (x^*
+x) = \lambda \lVert x \rVert_2^2</span></p>
+<p>Tomamos ahora la adjunta conjugada (<span
+class="math inline">^*</span>) en ambos lados de la igualdad <span
+class="math inline">x^* A x = \lambda \lVert x \rVert_2^2</span>.
+Aplicando la regla <span class="math inline">(XYZ)^* = Z^* Y^*
+X^*</span> en el miembro izquierdo y recordando que <span
+class="math inline">\lVert x \rVert_2^2 \in \mathbb{R}</span> en el
+derecho:</p>
+<p><span class="math display">(x^* A x)^* = x^* A^* (x^*)^* = x^* A^* x,
+\qquad \big(\lambda \lVert x \rVert_2^2\big)^* = \bar{\lambda} \lVert x
+\rVert_2^2</span></p>
+<p>Como por hipótesis <span class="math inline">A^* = A</span>, se
+cumple <span class="math inline">x^* A^* x = x^* A x = \lambda \lVert x
+\rVert_2^2</span>. Igualando ambas expresiones y agrupando:</p>
+<p><span class="math display">\lambda \lVert x \rVert_2^2 =
+\bar{\lambda} \lVert x \rVert_2^2 \implies (\lambda -
+\bar{\lambda})\lVert x \rVert_2^2 = 0</span></p>
+<p>Dado que <span class="math inline">x \neq \mathbf{0}</span>, se tiene
+<span class="math inline">\lVert x \rVert_2^2 &gt; 0</span>, lo que
+obliga a que <span class="math inline">\lambda - \bar{\lambda} = 0
+\implies \lambda = \bar{\lambda}</span>, demostrando que <span
+class="math inline">\lambda \in \mathbb{R}</span>.</p>
+<ol start="2" type="1">
+<li><strong>Demostración de que autovectores asociados a autovalores
+distintos son ortogonales:</strong></li>
+</ol>
+<p>Sean <span class="math inline">x_1, x_2 \in \mathbb{C}^n \setminus
+\{\mathbf{0}\}</span> autovectores de <span class="math inline">A =
+A^*</span> asociados a dos autovalores distintos <span
+class="math inline">\lambda_1 \neq \lambda_2</span>, es decir, <span
+class="math inline">Ax_1 = \lambda_1 x_1</span> y <span
+class="math inline">Ax_2 = \lambda_2 x_2</span> (con <span
+class="math inline">\lambda_1, \lambda_2 \in \mathbb{R}</span> por el
+paso anterior). Evaluamos el producto <span
+class="math inline">\lambda_1 \langle x_1, x_2 \rangle = \lambda_1
+(x_2^* x_1)</span>:</p>
+<p><span class="math display">\lambda_1 (x_2^* x_1) = x_2^* (\lambda_1
+x_1) = x_2^* (A x_1) = (x_2^* A) x_1</span></p>
+<p>Por otra parte, aplicando la adjunta conjugada a la relación <span
+class="math inline">Ax_2 = \lambda_2 x_2</span> y usando <span
+class="math inline">A^* = A</span> junto con <span
+class="math inline">\overline{\lambda_2} = \lambda_2</span>:</p>
+<p><span class="math display">(A x_2)^* = (\lambda_2 x_2)^* \implies
+x_2^* A^* = \overline{\lambda_2} x_2^* \implies x_2^* A = \lambda_2
+x_2^*</span></p>
+<p>Sustituyendo <span class="math inline">x_2^* A = \lambda_2
+x_2^*</span> en la cadena de igualdades inicial:</p>
+<p><span class="math display">\lambda_1 (x_2^* x_1) = (\lambda_2 x_2^*)
+x_1 = \lambda_2 (x_2^* x_1) \implies (\lambda_1 - \lambda_2)\langle x_1,
+x_2 \rangle = 0</span></p>
+<p>Como por hipótesis <span class="math inline">\lambda_1 \neq
+\lambda_2</span>, el escalar <span class="math inline">\lambda_1 -
+\lambda_2 \neq 0</span>, lo que fuerza a que <span
+class="math inline">\langle x_1, x_2 \rangle = x_2^* x_1 = 0</span>, es
+decir, <span class="math inline">x_1 \perp x_2</span>.</p>
+<h4
+id="deducción-de-la-diagonalización-ortogonal-a-u-d-ut-a-partir-del-teorema-de-schur">4.2.2.
+Deducción de la Diagonalización Ortogonal <span class="math inline">A =
+U D U^T</span> a partir del Teorema de Schur</h4>
+<p>A partir del Teorema de Schur (Teorema 5), deducimos de forma directa
+por qué toda matriz real simétrica <span class="math inline">A \in
+\mathbb{R}^{n \times n}</span> (<span class="math inline">A^T =
+A</span>) admite una diagonalización ortogonal real:</p>
+<ol type="1">
+<li><strong>Aplicación del Teorema de Schur real:</strong></li>
+</ol>
+<p>Como <span class="math inline">A \in \mathbb{R}^{n \times n}</span>
+es real y todos sus autovalores son reales (<span
+class="math inline">\lambda_i \in \mathbb{R}</span>), el Teorema de
+Schur garantiza que existe una matriz ortogonal real <span
+class="math inline">U \in \mathbb{R}^{n \times n}</span> (<span
+class="math inline">U^T U = U U^T = I_n</span>) y una matriz triangular
+superior real <span class="math inline">T \in \mathbb{R}^{n \times
+n}</span> tales que:</p>
+<p><span class="math display">A = U T U^T \iff T = U^T A U</span></p>
+<ol start="2" type="1">
+<li><strong>Verificación de la simetría de <span
+class="math inline">T</span>:</strong></li>
+</ol>
+<p>Calculamos la traspuesta de <span class="math inline">T = U^T A
+U</span> aplicando <span class="math inline">(XYZ)^T = Z^T Y^T
+X^T</span> y la hipótesis <span class="math inline">A^T = A</span>:</p>
+<p><span class="math display">T^T = (U^T A U)^T = U^T A^T (U^T)^T = U^T
+A U = T</span></p>
+<ol start="3" type="1">
+<li><strong>Colapso de triangular superior simétrica a matriz
+diagonal:</strong></li>
+</ol>
+<p>La identidad <span class="math inline">T^T = T</span> establece que
+<span class="math inline">T</span> es simétrica (<span
+class="math inline">t_{ji} = t_{ij}</span> para todo <span
+class="math inline">i, j</span>). Al ser simultáneamente triangular
+superior (<span class="math inline">t_{ij} = 0</span> para todo <span
+class="math inline">i &gt; j</span>) y simétrica, también deben anularse
+todas sus entradas estrictamente por encima de la diagonal (<span
+class="math inline">t_{ij} = t_{ji} = 0</span> para todo <span
+class="math inline">i &lt; j</span>). En consecuencia, <span
+class="math inline">T = D = \operatorname{diag}(\lambda_1, \lambda_2,
+\dots, \lambda_n)</span> es una matriz diagonal real, obteniéndose:</p>
+<p><span class="math display">A = U D U^T</span></p>
+<h3 
+id="cociente-de-rayleigh-y-caracterización-variacional-de-courant-fischer">4.3.
+Cociente de Rayleigh y Caracterización Variacional de
+Courant-Fischer</h3>
+<p>En aplicaciones prácticas, con frecuencia se dispone de una
+aproximación <span class="math inline">x \neq \mathbf{0}</span> a un
+autovector de una matriz simétrica o hermitiana <span
+class="math inline">A</span> y se desea estimar el autovalor
+correspondiente <span class="math inline">\mu</span> minimizando el
+error residual <span class="math inline">\lVert Ax - \mu x
+\rVert_2^2</span>. Igualando a cero la derivada respecto a <span
+class="math inline">\mu</span> se obtiene la expresión óptima conocida
+como Cociente de Rayleigh.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 7:</strong> Cociente de Rayleigh</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span>
+una matriz hermitiana (<span class="math inline">A^* = A</span>, o real
+simétrica <span class="math inline">A^T = A</span>). Para todo vector no
+nulo <span class="math inline">x \in \mathbb{C}^n \setminus
+\{\mathbf{0}\}</span>, el <strong>Cociente de Rayleigh</strong> se
+define como el escalar real: <span class="math display">\sigma(x) =
+\frac{\langle x, Ax \rangle}{\langle x, x \rangle} = \frac{x^* A x}{x^*
+x} \in \mathbb{R}</span></p>
+<p><em>(En el caso real con producto punto estándar, <span
+class="math inline">\sigma(x) = \frac{x^T A x}{x^T x}</span>).</em></p>
+  </div>
+</div>
+<p>Si <span class="math inline">x</span> es un autovector exacto (<span
+class="math inline">Ax = \lambda x</span>), el cociente devuelve
+exactamente su autovalor: <span class="math inline">\sigma(x) =
+\frac{x^*(\lambda x)}{x^* x} = \lambda</span>. Más aún, sustituyendo la
+descomposición espectral <span class="math inline">A = U D U^*</span> y
+realizando el cambio de coordenadas ortonormal <span
+class="math inline">y = U^* x</span> (que preserva la norma <span
+class="math inline">\lVert y \rVert_2 = \lVert x \rVert_2</span>), el
+Cociente de Rayleigh adopta la forma de un promedio ponderado de los
+autovalores:</p>
+<p><span class="math display">\sigma(x) = \frac{\sum_{i=1}^n \lambda_i
+\lvert y_i \rvert^2}{\sum_{i=1}^n \lvert y_i \rvert^2} \implies
+\lambda_{\min}(A) \le \sigma(x) \le \lambda_{\max}(A) \qquad \forall x
+\neq \mathbf{0}</span></p>
+<p>De esta identidad se deduce inmediatamente que los autovalores
+extremos coinciden con el mínimo y el máximo globales del Cociente de
+Rayleigh (<span class="math inline">\lambda_{\min}(A) = \min_{x \neq
+\mathbf{0}} \sigma(x)</span> y <span
+class="math inline">\lambda_{\max}(A) = \max_{x \neq \mathbf{0}}
+\sigma(x)</span>). El Teorema de Courant-Fischer generaliza esta
+propiedad variacional a todos los autovalores intermedios sin necesidad
+de conocer previamente los autovectores.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 8:</strong> Teorema Min-Max de
+Courant-Fischer</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{C}^{n \times n}</span>
+una matriz hermitiana cuyos autovalores reales están ordenados de forma
+no decreciente <span class="math inline">\lambda_1 \le \lambda_2 \le
+\dots \le \lambda_n</span>. Para cada índice <span class="math inline">k
+\in \{1, 2, \dots, n\}</span>, el <span
+class="math inline">k</span>-ésimo autovalor admite las dos
+caracterizaciones variacionales exactas:</p>
+<p><span class="math display">\lambda_k = \min_{\substack{S \subseteq
+\mathbb{C}^n \\ \dim(S) = k}} \max_{\substack{x \in S \\ x \neq
+\mathbf{0}}} \frac{\langle x, Ax \rangle}{\langle x, x \rangle} =
+\max_{\substack{T \subseteq \mathbb{C}^n \\ \dim(T) = n - k + 1}}
+\min_{\substack{x \in T \\ x \neq \mathbf{0}}} \frac{\langle x, Ax
+\rangle}{\langle x, x \rangle}</span></p>
+  </div>
+</div>
+<p>Courant-Fischer permite acotar cualquier autovalor interno explorando
+subespacios de prueba <span class="math inline">S</span> de dimensión
+<span class="math inline">k</span>: en cualquier subespacio <span
+class="math inline">S</span> de dimensión <span
+class="math inline">k</span>, el mayor estiramiento posible <span
+class="math inline">\max_{x \in S \setminus \{\mathbf{0}\}}
+\sigma(x)</span> siempre será mayor o igual que <span
+class="math inline">\lambda_k</span>, alcanzándose la igualdad exacta
+cuando <span class="math inline">S</span> es el subespacio generado por
+los primeros <span class="math inline">k</span> autovectores. Este
+resultado es esencial para analizar cómo cambian los autovalores bajo
+perturbaciones de rango bajo y para demostrar el entrelazamiento
+espectral de submatrices principales.</p>
+<h2 
+id="matrices-simétricas-definidas-positivas-spd-y-semidefinidas-positivas-psd">5.
+Matrices Simétricas Definidas Positivas (SPD) y Semidefinidas Positivas
+(PSD)</h2>
+<p>Dentro de las matrices reales simétricas existe una subclase de
+importancia capital en toda la ciencia computacional: las Matrices
+Simétricas Definidas Positivas (SPD). En el análisis numérico de
+sistemas lineales, poseer una matriz SPD permite reemplazar la
+eliminación gaussiana convencional con pivoteo por la factorización de
+Cholesky (<span class="math inline">A = L L^T</span>), reduciendo a la
+mitad tanto el número de operaciones aritméticas como el consumo de
+memoria y garantizando estabilidad numérica absoluta sin necesidad de
+intercambiar filas.</p>
+<h3 
+id="definición-de-matrices-spd-y-psd-y-propiedades-fundamentales">5.1.
+Definición de Matrices SPD y PSD y Propiedades Fundamentales</h3>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Definición 8:</strong> Matrices Simétricas Definidas
+Positivas (SPD) y Semidefinidas Positivas (PSD)</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{R}^{n \times n}</span>
+una matriz real simétrica (<span class="math inline">A =
+A^T</span>):</p>
+<ol type="1">
+<li><span class="math inline">A</span> es <strong>Simétrica Definida
+Positiva (SPD)</strong> (denotado <span class="math inline">A \succ
+0</span>) si la forma cuadrática <span class="math inline">x^T A
+x</span> es estrictamente positiva para todo vector no nulo:</li>
+</ol>
+<p><span class="math display">x^T A x &gt; 0 \qquad \forall x \in
+\mathbb{R}^n \setminus \{\mathbf{0}\}</span></p>
+<ol type="1">
+<li><span class="math inline">A</span> es <strong>Simétrica Semidefinida
+Positiva (PSD)</strong> (denotado <span class="math inline">A \succeq
+0</span>) si la forma cuadrática <span class="math inline">x^T A
+x</span> es no negativa para todo vector:</li>
+</ol>
+<p><span class="math display">x^T A x \ge 0 \qquad \forall x \in
+\mathbb{R}^n</span></p>
+<p><em>(Sobre <span class="math inline">\mathbb{C}^{n \times n}</span>,
+una matriz hermitiana <span class="math inline">A = A^*</span> se
+denomina definida positiva si <span class="math inline">x^* A x &gt;
+0</span> para todo <span class="math inline">x \neq
+\mathbf{0}</span>).</em></p>
+  </div>
+</div>
+<p>Una matriz SPD actúa como una «función de energía» estrictamente
+positiva: cualquier desplazamiento no nulo <span
+class="math inline">x</span> desde el origen genera una energía
+cuadrática <span class="math inline">x^T A x &gt; 0</span>, anulándose
+únicamente en el estado de reposo <span class="math inline">x =
+\mathbf{0}</span>. Como consecuencia directa, si evaluamos <span
+class="math inline">x^T A x</span> sobre cada vector canónico <span
+class="math inline">e_i</span> (<span class="math inline">i = 1, \dots,
+n</span>), obtenemos que todos los elementos de la diagonal principal de
+una matriz SPD son estrictamente positivos: <span
+class="math inline">a_{ii} = e_i^T A e_i &gt; 0</span>.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 9:</strong> Invertibilidad y Positividad del
+Espectro de Matrices SPD</span>
+  </div>
+  <div class="callout-content">
+<p>Toda matriz <span class="math inline">A \in \text{SPD}</span> es
+<strong>invertible</strong> (no singular) y todos sus autovalores son
+<strong>estrictamente positivos</strong> (<span
+class="math inline">\lambda_i &gt; 0</span> para todo <span
+class="math inline">i = 1, \dots, n</span>). En consecuencia, su traza y
+su determinante son estrictamente positivos (<span
+class="math inline">\operatorname{tr}(A) &gt; 0</span> y <span
+class="math inline">\det(A) &gt; 0</span>), y su inversa <span
+class="math inline">A^{-1}</span> también es SPD.</p>
+  </div>
+</div>
+<p>Desarrollamos paso a paso ambas demostraciones a partir de la
+definición <span class="math inline">A = A^T</span> y <span
+class="math inline">x^T A x &gt; 0</span> (<span
+class="math inline">\forall x \neq \mathbf{0}</span>):</p>
+<ol type="1">
+<li><strong>Demostración de invertibilidad por reducción al
+absurdo:</strong></li>
+</ol>
+<p>Supongamos por reducción al absurdo que <span class="math inline">A
+\in \text{SPD}</span> <strong>no</strong> es invertible (es decir, <span
+class="math inline">A</span> es singular). Por el teorema de
+equivalencias de matrices cuadradas singulares, su núcleo es no trivial
+(<span class="math inline">\ker(A) \neq \{\mathbf{0}\}</span>), lo que
+implica que existe al menos un vector no nulo <span
+class="math inline">x_0 \in \mathbb{R}^n \setminus \{\mathbf{0}\}</span>
+tal que:</p>
+<p><span class="math display">A x_0 = \mathbf{0}</span></p>
+<p>Multiplicando ambos lados de esta ecuación por la izquierda por el
+vector fila <span class="math inline">x_0^T</span>:</p>
+<p><span class="math display">x_0^T A x_0 = x_0^T \mathbf{0} =
+0</span></p>
+<p>Sin embargo, este resultado contradice directamente la hipótesis de
+que <span class="math inline">A \in \text{SPD}</span>, la cual exige que
+<span class="math inline">x^T A x &gt; 0</span> para todo <span
+class="math inline">x \neq \mathbf{0}</span> (incluido <span
+class="math inline">x_0</span>). Por tanto, la suposición de
+singularidad es falsa y concluimos que <span
+class="math inline">A</span> es invertible.</p>
+<ol start="2" type="1">
+<li><strong>Demostración de positividad estricta de todos los
+autovalores (<span class="math inline">\lambda_i &gt;
+0</span>):</strong></li>
+</ol>
+<p>Sea <span class="math inline">\lambda</span> cualquier autovalor de
+<span class="math inline">A</span> (sabemos que <span
+class="math inline">\lambda \in \mathbb{R}</span> por ser <span
+class="math inline">A</span> real simétrica) y sea <span
+class="math inline">v \in \mathbb{R}^n \setminus \{\mathbf{0}\}</span>
+un autovector asociado tal que <span class="math inline">Av = \lambda
+v</span>. Evaluamos la forma cuadrática <span class="math inline">v^T A
+v</span>:</p>
+<p><span class="math display">v^T A v = v^T (\lambda v) = \lambda (v^T
+v) = \lambda \lVert v \rVert_2^2</span></p>
+<p>Dado que <span class="math inline">v \neq \mathbf{0}</span>, se
+cumple simultáneamente que <span class="math inline">v^T A v &gt;
+0</span> (por ser <span class="math inline">A \in \text{SPD}</span>) y
+<span class="math inline">\lVert v \rVert_2^2 &gt; 0</span>. Despejando
+<span class="math inline">\lambda</span>:</p>
+<p><span class="math display">\lambda = \frac{v^T A v}{\lVert v
+\rVert_2^2} &gt; 0</span></p>
+<p>Como el razonamiento es válido para cualquier autovalor <span
+class="math inline">\lambda \in \sigma(A)</span>, queda demostrado que
+todos los autovalores de <span class="math inline">A</span> son
+estrictamente positivos (<span class="math inline">\lambda_i &gt;
+0</span>). Aplicando el mismo argumento bajo la hipótesis <span
+class="math inline">v^T A v \ge 0</span>, se demuestra que toda matriz
+PSD tiene autovalores no negativos <span class="math inline">\lambda_i
+\ge 0</span>.</p>
+<h3  id="caracterizaciones-equivalentes-y-criterio-de-sylvester">5.2.
+Caracterizaciones Equivalentes y Criterio de Sylvester</h3>
+<p>Verificar directamente <span class="math inline">x^T A x &gt;
+0</span> para los infinitos vectores de <span
+class="math inline">\mathbb{R}^n \setminus \{\mathbf{0}\}</span> es
+imposible en la práctica. El siguiente teorema recopila cinco criterios
+algebraicos, espectrales y factoriales completamente equivalentes para
+identificar una matriz SPD.</p>
+<div class="callout-box note">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path></svg></span>
+    <span class="callout-title-text"><strong>Teorema 10:</strong> Caracterizaciones Equivalentes
+de Matrices SPD</span>
+  </div>
+  <div class="callout-content">
+<p>Para una matriz real simétrica <span class="math inline">A \in
+\mathbb{R}^{n \times n}</span> (<span class="math inline">A =
+A^T</span>), las siguientes proposiciones son equivalentes:</p>
+<ol type="1">
+<li><p><strong>Positividad cuadrática:</strong> <span
+class="math inline">x^T A x &gt; 0</span> para todo <span
+class="math inline">x \in \mathbb{R}^n \setminus
+\{\mathbf{0}\}</span>.</p></li>
+<li><p><strong>Espectro positivo:</strong> Todos los autovalores de
+<span class="math inline">A</span> satisfacen <span
+class="math inline">\lambda_i(A) &gt; 0</span> para <span
+class="math inline">i = 1, \dots, n</span>.</p></li>
+<li><p><strong>Criterio de Sylvester (Menores principales líderes
+positivos):</strong> Todas las submatrices principales líderes <span
+class="math inline">A_k = A(1:k, 1:k)</span> (<span
+class="math inline">k = 1, \dots, n</span>, formadas por las primeras
+<span class="math inline">k</span> filas y <span
+class="math inline">k</span> columnas de <span
+class="math inline">A</span>) tienen determinante estrictamente
+positivo:</p></li>
+</ol>
+<p><span class="math display">\det(A_k) &gt; 0 \qquad \forall k = 1, 2,
+\dots, n</span></p>
+<ol type="1">
+<li><p><strong>Factorización de Cholesky:</strong> Existe una única
+matriz triangular inferior <span class="math inline">L \in \mathbb{R}^{n
+\times n}</span> con elementos diagonales estrictamente positivos (<span
+class="math inline">l_{ii} &gt; 0</span>) tal que <span
+class="math inline">A = L L^T</span>.</p></li>
+<li><p><strong>Matriz de Gram de rango completo:</strong> Existe una
+matriz <span class="math inline">B \in \mathbb{R}^{m \times n}</span>
+(<span class="math inline">m \ge n</span>) con columnas linealmente
+independientes (<span class="math inline">\operatorname{rango}(B) =
+n</span>) tal que <span class="math inline">A = B^T B</span>.</p></li>
+</ol>
+  </div>
+</div>
+<h3 
+id="geometría-de-formas-cuadráticas-taylor-multivariable-y-optimización-convexa">5.3.
+Geometría de Formas Cuadráticas, Taylor Multivariable y Optimización
+Convexa</h3>
+<p>La omnipresencia de las matrices SPD en la física, la estadística y
+los algoritmos de optimización numérica obedece a la geometría de las
+superficies cuadráticas en <span
+class="math inline">\mathbb{R}^n</span>. Consideremos la función
+cuadrática general <span class="math inline">f : \mathbb{R}^n \to
+\mathbb{R}</span> definida por:</p>
+<p><span class="math display">f(x) = \frac{1}{2} x^T A x - b^T x +
+c</span></p>
+<p>donde <span class="math inline">A \in \mathbb{R}^{n \times n}</span>
+es simétrica, <span class="math inline">b \in \mathbb{R}^n</span> y
+<span class="math inline">c \in \mathbb{R}</span>. Derivando respecto al
+vector <span class="math inline">x</span>, su gradiente es <span
+class="math inline">\nabla f(x) = Ax - b</span> y su matriz Hessiana
+(matriz de segundas derivadas parciales) es <span
+class="math inline">\nabla^2 f(x) = A</span>.</p>
+<p>El signo de los autovalores de <span class="math inline">A</span>
+determina por completo la topografía de la superficie <span
+class="math inline">z = f(x)</span> y la naturaleza del punto
+estacionario <span class="math inline">x^*</span> donde <span
+class="math inline">\nabla f(x^*) = \mathbf{0} \iff Ax^* = b</span>:</p>
+<ul>
+<li><p><strong>Régimen SPD (<span class="math inline">\lambda_i &gt;
+0</span> para todo <span class="math inline">i</span>):</strong> La
+función <span class="math inline">f(x)</span> es estrictamente convexa y
+su gráfica describe un paraboloide elíptico (un “cuenco” que curva hacia
+arriba en absolutamente todas las direcciones). Sus curvas de nivel
+<span class="math inline">f(x) = k</span> son hiperelipsoides
+concéntricos cuyos ejes principales apuntan en las direcciones de los
+autovectores <span class="math inline">q_i</span> de <span
+class="math inline">A</span> y cuyos semiejes son proporcionales a <span
+class="math inline">1/\sqrt{\lambda_i}</span>. En este caso, resolver el
+sistema lineal <span class="math inline">Ax = b</span> equivale
+exactamente a hallar el <strong>único mínimo global estricto</strong> de
+<span class="math inline">f(x)</span>, principio sobre el cual se
+construyen métodos iterativos fundamentales como el Método del Gradiente
+Conjugado.</p></li>
+<li><p><strong>Régimen Indefinido (<span
+class="math inline">\lambda_i</span> con signos opuestos):</strong> La
+superficie describe un paraboloide hiperbólico (una “silla de montar”
+que sube a lo largo de los autovectores con <span
+class="math inline">\lambda_i &gt; 0</span> y desciende a lo largo de
+aquellos con <span class="math inline">\lambda_j &lt; 0</span>), por lo
+que <span class="math inline">x^*</span> es un punto de silla
+inestable.</p></li>
+<li><p><strong>Régimen PSD singular (<span class="math inline">\lambda_i
+\ge 0</span> con algún <span class="math inline">\lambda_j =
+0</span>):</strong> La superficie forma un canal o cilindro parabólico
+convexo con una recta o plano infinito de mínimos no únicos.</p></li>
+</ul>
+<p>Esta misma geometría gobierna la aproximación cuadrática local de
+Taylor de cualquier función no lineal suficientemente suave <span
+class="math inline">g : \mathbb{R}^n \to \mathbb{R}</span> (<span
+class="math inline">g \in C^2</span>) alrededor de un punto <span
+class="math inline">x_0</span>:</p>
+<p><span class="math display">g(x_0 + p) = g(x_0) + \nabla g(x_0)^T p +
+\frac{1}{2} p^T \nabla^2 g(x_0) p + O(\lVert p \rVert_2^3)</span></p>
+<p>Cuando <span class="math inline">x_0</span> es un punto crítico
+(<span class="math inline">\nabla g(x_0) = \mathbf{0}</span>) y la
+matriz Hessiana <span class="math inline">H = \nabla^2 g(x_0)</span> es
+<strong>Simétrica Definida Positiva (SPD)</strong>, el modelo cuadrático
+local es un paraboloide estrictamente convexo alrededor de <span
+class="math inline">x_0</span>, lo que garantiza matemáticamente que
+<span class="math inline">x_0</span> es un <strong>mínimo local
+estricto</strong> (criterio fundamental de convergencia del método de
+Newton multivariable en optimización).</p>
+<h3  id="síntesis-de-clases-matriciales">5.4. Síntesis de Clases
+Matriciales</h3>
+<p>La siguiente tabla sintetiza la jerarquía progresiva de propiedades
+espectrales y formas canónicas garantizadas a medida que se imponen
+restricciones algebraicas más fuertes sobre una matriz cuadrada:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Clase de Matriz (<span class="math inline">A \in \mathbb{C}^{n\times
+n}</span> o <span class="math inline">\mathbb{R}^{n\times
+n}</span>)</th>
+<th>Condición Definitoria</th>
+<th>Naturaleza de Autovalores (<span
+class="math inline">\lambda_i</span>)</th>
+<th>Estructura de Autovectores</th>
+<th>Forma Canónica Garantizada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuadrada General</strong></td>
+<td>Ninguna restricción</td>
+<td>Complejos arbitrarios (<span class="math inline">\lambda_i \in
+\mathbb{C}</span>)</td>
+<td>Pueden no formar base (defectiva)</td>
+<td>Triangulación unitaria de Schur: <span class="math inline">A = U T
+U^*</span></td>
+</tr>
+<tr>
+<td><strong>Normal</strong></td>
+<td><span class="math inline">A^* A = A A^*</span></td>
+<td>Complejos (<span class="math inline">\lambda_i \in
+\mathbb{C}</span>)</td>
+<td>Base ortonormal completa en <span
+class="math inline">\mathbb{C}^n</span></td>
+<td>Diagonalización unitaria: <span class="math inline">A = U D
+U^*</span></td>
+</tr>
+<tr>
+<td><strong>Hermitiana / Simétrica</strong></td>
+<td><span class="math inline">A^* = A</span> (o <span
+class="math inline">A^T = A</span> en <span
+class="math inline">\mathbb{R}</span>)</td>
+<td>Estrictamente reales (<span class="math inline">\lambda_i \in
+\mathbb{R}</span>)</td>
+<td>Base ortonormal (ortogonales si <span class="math inline">\lambda_i
+\neq \lambda_j</span>)</td>
+<td>Diagonalización unitaria/ortogonal real: <span class="math inline">A
+= U D U^*</span></td>
+</tr>
+<tr>
+<td><strong>Simétrica Definida Positiva (SPD)</strong></td>
+<td><span class="math inline">A^T = A \;\land\; x^T A x &gt; 0 \;\forall
+x \neq \mathbf{0}</span></td>
+<td>Reales y estrictamente positivos (<span
+class="math inline">\lambda_i &gt; 0</span>)</td>
+<td>Base ortonormal en <span
+class="math inline">\mathbb{R}^n</span></td>
+<td><span class="math inline">A = Q D Q^T</span> (<span
+class="math inline">D \succ 0</span>) y Cholesky <span
+class="math inline">A = L L^T</span></td>
+</tr>
+</tbody>
+</table>
+<h2  id="ejercicios-prácticos-resueltos">6. Ejercicios Prácticos
+Resueltos</h2>
+<h3 
+id="demostración-integral-de-propiedades-espectrales-en-matrices-simétricas-y-spd">6.1.
+Demostración Integral de Propiedades Espectrales en Matrices Simétricas
+y SPD</h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 1:</strong> Propiedades Espectrales de
+Matrices Simétricas y Definidas Positivas</span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{R}^{n \times n}</span>
+una matriz real simétrica (<span class="math inline">A = A^T</span>) y
+definida positiva (<span class="math inline">x^T A x &gt; 0</span> para
+todo <span class="math inline">x \in \mathbb{R}^n \setminus
+\{\mathbf{0}\}</span>). Demuestre paso a paso que:</p>
+<ol type="1">
+<li><span class="math inline">A</span> es invertible (no singular).</li>
+<li>Todos los autovalores <span class="math inline">\lambda_1,
+\lambda_2, \dots, \lambda_n</span> de <span class="math inline">A</span>
+son reales y estrictamente positivos (<span
+class="math inline">\lambda_i &gt; 0</span>).</li>
+<li>Si <span class="math inline">x_1</span> y <span
+class="math inline">x_2</span> son autovectores de <span
+class="math inline">A</span> asociados a autovalores distintos <span
+class="math inline">\lambda_1 \neq \lambda_2</span>, entonces <span
+class="math inline">x_1</span> y <span class="math inline">x_2</span>
+son ortogonales (<span class="math inline">x_1^T x_2 = 0</span>).</li>
+</ol>
+  </div>
+</div>
+<p>El propósito de este ejercicio es articular en una secuencia
+deductiva unificada las tres propiedades fundamentales que justifican el
+uso de matrices SPD en sistemas lineales y problemas de autovalores. En
+el primer paso empleamos una prueba por reducción al absurdo sobre el
+núcleo de <span class="math inline">A</span>; en el segundo explotamos
+la forma cuadrática sobre cada autovector para acotar el espectro; y en
+el tercero utilizamos la simetría de <span class="math inline">A</span>
+respecto al producto punto estándar para demostrar la perpendicularidad
+de los modos propios.</p>
+<ol type="1">
+<li><strong>Demostración de la invertibilidad de <span
+class="math inline">A</span>:</strong></li>
+</ol>
+<p>Supongamos por reducción al absurdo que <span
+class="math inline">A</span> es singular (no invertible). Por el teorema
+de equivalencias de invertibilidad en matrices cuadradas, existe al
+menos un vector no nulo <span class="math inline">x_0 \in \ker(A)</span>
+(<span class="math inline">x_0 \neq \mathbf{0}</span>) tal que <span
+class="math inline">A x_0 = \mathbf{0}</span>. Multiplicando ambos lados
+por la izquierda por <span class="math inline">x_0^T</span>:</p>
+<p><span class="math display">x_0^T A x_0 = x_0^T \mathbf{0} =
+0</span></p>
+<p>Esto contradice la hipótesis de definición positiva, que exige <span
+class="math inline">x^T A x &gt; 0</span> para todo vector no nulo <span
+class="math inline">x \neq \mathbf{0}</span>. Por lo tanto, <span
+class="math inline">\ker(A) = \{\mathbf{0}\}</span> y <span
+class="math inline">A</span> es <strong>invertible</strong>.</p>
+<ol start="2" type="1">
+<li><strong>Demostración de realidad y positividad estricta de los
+autovalores (<span class="math inline">\lambda_i &gt;
+0</span>):</strong></li>
+</ol>
+<p>En primer lugar, como <span class="math inline">A \in \mathbb{R}^{n
+\times n}</span> es simétrica (<span class="math inline">A^* = A^T =
+A</span>), para cualquier par propio <span class="math inline">(\lambda,
+v)</span> con <span class="math inline">v \in \mathbb{C}^n \setminus
+\{\mathbf{0}\}</span> se cumple:</p>
+<p><span class="math display">\lambda \lVert v \rVert_2^2 = v^* (\lambda
+v) = v^* A v = (v^* A v)^* = \bar{\lambda} \lVert v \rVert_2^2 \implies
+(\lambda - \bar{\lambda})\lVert v \rVert_2^2 = 0</span></p>
+<p>Al ser <span class="math inline">\lVert v \rVert_2^2 &gt; 0</span>,
+resulta <span class="math inline">\lambda = \bar{\lambda}</span>, luego
+todo autovalor <span class="math inline">\lambda</span> es real (<span
+class="math inline">\lambda \in \mathbb{R}</span>) y admite un
+autovector real <span class="math inline">v \in \mathbb{R}^n \setminus
+\{\mathbf{0}\}</span>. Evaluando ahora la forma cuadrática <span
+class="math inline">v^T A v</span> en dicho autovector:</p>
+<p><span class="math display">v^T A v = v^T (\lambda v) = \lambda (v^T
+v) = \lambda \lVert v \rVert_2^2</span></p>
+<p>Dado que <span class="math inline">A \in \text{SPD}</span> y <span
+class="math inline">v \neq \mathbf{0}</span>, sabemos que <span
+class="math inline">v^T A v &gt; 0</span> y <span
+class="math inline">\lVert v \rVert_2^2 &gt; 0</span>. Despejando <span
+class="math inline">\lambda</span>:</p>
+<p><span class="math display">\lambda = \frac{v^T A v}{\lVert v
+\rVert_2^2} &gt; 0</span></p>
+<p>Concluimos que todos los autovalores de <span
+class="math inline">A</span> son estrictamente positivos (<span
+class="math inline">\lambda_i &gt; 0</span>).</p>
+<ol start="3" type="1">
+<li><strong>Demostración de la ortogonalidad de autovectores para <span
+class="math inline">\lambda_1 \neq \lambda_2</span>:</strong></li>
+</ol>
+<p>Sean <span class="math inline">x_1, x_2 \in \mathbb{R}^n \setminus
+\{\mathbf{0}\}</span> tales que <span class="math inline">Ax_1 =
+\lambda_1 x_1</span> y <span class="math inline">Ax_2 = \lambda_2
+x_2</span> con <span class="math inline">\lambda_1 \neq
+\lambda_2</span>. Utilizando la propiedad de transposición de un
+producto matricial <span class="math inline">(Ax_2)^T = x_2^T A^T</span>
+y la simetría <span class="math inline">A^T = A</span>:</p>
+<p><span class="math display">\lambda_1 (x_2^T x_1) = x_2^T (\lambda_1
+x_1) = x_2^T (A x_1) = (x_2^T A^T) x_1 = (A x_2)^T x_1 = (\lambda_2
+x_2)^T x_1 = \lambda_2 (x_2^T x_1)</span></p>
+<p>Agrupando ambos términos en un mismo lado de la igualdad:</p>
+<p><span class="math display">(\lambda_1 - \lambda_2)(x_2^T x_1) =
+0</span></p>
+<p>Como por hipótesis <span class="math inline">\lambda_1 \neq
+\lambda_2</span>, el factor <span class="math inline">\lambda_1 -
+\lambda_2</span> es distinto de cero, lo que obliga a que <span
+class="math inline">x_2^T x_1 = x_1^T x_2 = 0</span>. Así, <span
+class="math inline">x_1</span> y <span class="math inline">x_2</span>
+son <strong>ortogonales</strong>.</p>
+<h3  id="análisis-espectral-de-matrices-de-gram-at-a">6.2. Análisis
+Espectral de Matrices de Gram <span class="math inline">A^T
+A</span></h3>
+<div class="callout-box example">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+    <span class="callout-title-text"><strong>Ejemplo 2:</strong> Caracterización de Matrices de
+Gram <span class="math inline">A^T A</span></span>
+  </div>
+  <div class="callout-content">
+<p>Sea <span class="math inline">A \in \mathbb{R}^{m \times n}</span>
+una matriz rectangular real arbitraria (<span class="math inline">m \ge
+n</span>). Considere la matriz cuadrada <span class="math inline">G =
+A^T A \in \mathbb{R}^{n \times n}</span> (denominada <strong>matriz de
+Gram</strong> de las columnas de <span
+class="math inline">A</span>):</p>
+<ol type="1">
+<li>Demuestre que <span class="math inline">G = A^T A</span> es siempre
+simétrica y semidefinida positiva (<span class="math inline">G \in
+\text{PSD}</span>).</li>
+<li>Pruebe mediante doble implicación que <span class="math inline">G =
+A^T A</span> es estrictamente definida positiva (<span
+class="math inline">G \in \text{SPD}</span>) si y solo si las <span
+class="math inline">n</span> columnas de <span
+class="math inline">A</span> son linealmente independientes (<span
+class="math inline">\operatorname{rango}(A) = n</span>).</li>
+</ol>
+  </div>
+</div>
+<p>El objetivo de este caso de estudio es conectar el concepto de
+independencia lineal por columnas y núcleo matricial con la generación
+natural de matrices SPD en problemas reales. La matriz <span
+class="math inline">A^T A</span> constituye la pieza central de las
+ecuaciones normales de mínimos cuadrados (<span class="math inline">A^T
+A x = A^T b</span>) y de la descomposición en valores singulares (SVD),
+pues transforma cualquier matriz rectangular <span
+class="math inline">A</span> en una matriz cuadrada simétrica cuyos
+autovalores coinciden con los cuadrados de los valores singulares de
+<span class="math inline">A</span>.</p>
+<ol type="1">
+<li><strong>Demostración de simetría de <span class="math inline">G =
+A^T A</span>:</strong></li>
+</ol>
+<p>Calculamos la matriz traspuesta de <span class="math inline">G</span>
+aplicando la regla <span class="math inline">(XY)^T = Y^T X^T</span> y
+la involución <span class="math inline">(A^T)^T = A</span>:</p>
+<p><span class="math display">G^T = (A^T A)^T = A^T (A^T)^T = A^T A =
+G</span></p>
+<p>Por consiguiente, <span class="math inline">G = A^T A</span> es
+siempre una matriz simétrica de orden <span class="math inline">n \times
+n</span>.</p>
+<ol start="2" type="1">
+<li><strong>Demostración de semidefinitividad positiva (<span
+class="math inline">G \in \text{PSD}</span>):</strong></li>
+</ol>
+<p>Tomemos un vector columna arbitrario <span class="math inline">x \in
+\mathbb{R}^n</span> y evaluemos la forma cuadrática <span
+class="math inline">x^T G x</span>. Empleando la asociatividad matricial
+y la identidad <span class="math inline">(Ax)^T = x^T A^T</span>:</p>
+<p><span class="math display">x^T G x = x^T (A^T A) x = (x^T A^T)(Ax) =
+(Ax)^T (Ax) = \lVert Ax \rVert_2^2</span></p>
+<p>Dado que la norma euclídea al cuadrado de cualquier vector <span
+class="math inline">y = Ax \in \mathbb{R}^m</span> satisface <span
+class="math inline">\lVert y \rVert_2^2 = \sum_{i=1}^m y_i^2 \ge
+0</span>, se verifica que:</p>
+<p><span class="math display">x^T (A^T A) x = \lVert Ax \rVert_2^2 \ge 0
+\qquad \forall x \in \mathbb{R}^n</span></p>
+<p>Esto demuestra que <span class="math inline">A^T A</span> es siempre
+semidefinida positiva (<span class="math inline">A^T A \in
+\text{PSD}</span>), sin importar el rango de <span
+class="math inline">A</span>.</p>
+<ol start="3" type="1">
+<li><strong>Prueba de equivalencia <span class="math inline">A^T A \in
+\text{SPD} \iff \text{columnas de } A \text{ linealmente
+independientes}</span>:</strong></li>
+</ol>
+<ul>
+<li><strong>(<span class="math inline">\Longleftarrow</span>) Si las
+columnas de <span class="math inline">A</span> son linealmente
+independientes, entonces <span class="math inline">A^T A \in
+\text{SPD}</span>:</strong> Si las <span class="math inline">n</span>
+columnas de <span class="math inline">A</span> son linealmente
+independientes, el núcleo de <span class="math inline">A</span> es
+trivial (<span class="math inline">\ker(A) = \{\mathbf{0}\}</span>).
+Para todo vector no nulo <span class="math inline">x \in \mathbb{R}^n
+\setminus \{\mathbf{0}\}</span>, se cumple <span class="math inline">Ax
+\neq \mathbf{0}</span>, por lo que su norma euclídea es estrictamente
+positiva (<span class="math inline">\lVert Ax \rVert_2 &gt; 0</span>).
+Sustituyendo en la identidad cuadrática anterior:</li>
+</ul>
+<p><span class="math display">x^T (A^T A) x = \lVert Ax \rVert_2^2 &gt;
+0 \qquad \forall x \in \mathbb{R}^n \setminus \{\mathbf{0}\}</span></p>
+<p>Como ya probamos que <span class="math inline">A^T A</span> es
+simétrica, concluimos que <span class="math inline">A^T A \in
+\text{SPD}</span>.</p>
+<ul>
+<li><strong>(<span class="math inline">\implies</span>) Si <span
+class="math inline">A^T A \in \text{SPD}</span>, entonces las columnas
+de <span class="math inline">A</span> son linealmente
+independientes:</strong> Supongamos que <span class="math inline">A^T A
+\in \text{SPD}</span> y sea <span class="math inline">x \in
+\ker(A)</span> un vector cualquiera tal que <span class="math inline">Ax
+= \mathbf{0}</span>. Evaluando la forma cuadrática en <span
+class="math inline">x</span>:</li>
+</ul>
+<p><span class="math display">x^T (A^T A) x = \lVert Ax \rVert_2^2 =
+\lVert \mathbf{0} \rVert_2^2 = 0</span></p>
+<p>Dado que <span class="math inline">A^T A \in \text{SPD}</span>, el
+único vector de <span class="math inline">\mathbb{R}^n</span> en el que
+la forma cuadrática se anula es el vector nulo, lo que obliga a <span
+class="math inline">x = \mathbf{0}</span>. En consecuencia, <span
+class="math inline">\ker(A) = \{\mathbf{0}\}</span>, lo cual equivale
+por definición a que las columnas de <span class="math inline">A</span>
+son linealmente independientes (<span
+class="math inline">\operatorname{rango}(A) = n</span>).</p>
+<hr />
+<div class="callout-box resources">
+  <div class="callout-title">
+    <span class="callout-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="callout-icon"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></span>
+    <span class="callout-title-text">REFERENCIAS</span>
+  </div>
+  <div class="callout-content">
+<ul>
+<li><strong>Burden, Hernández L., Faires, J. D.</strong> <em>Análisis
+numérico</em> (10.ª ed.). Cengage Learning.</li>
+<li><strong>De Boor, C.</strong> <em>A Practical Guide to Splines</em>.
+Springer-Verlag.</li>
+<li><strong>Hildebrand, F. B.</strong> <em>Introduction to Numerical
+Analysis</em>. Dover Publications.</li>
+<li><strong>Powell, M. J. D.</strong> <em>Approximation Theory and
+Methods</em>. Cambridge University Press.</li>
+<li><strong>Schultz, M. H.</strong> <em>Spline Analysis</em>.
+Prentice-Hall.</li>
+</ul>
+  </div>
+</div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container-article">
+      <div>
+        <span>Druxorey &copy; 2026</span> · <span>GPL-3.0 License</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html">Sobre mí</a>
+        <a href="/projects.html">Proyectos</a>
+        <a href="/publications.html">Publicaciones</a>
+        <a href="/notes.html">Apuntes</a>
+        <a href="/contact.html">Contacto</a>
+        <a href="https://github.com/druxorey" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KaTeX Core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+</body>
+</html>
