@@ -13,7 +13,7 @@ status: done
 > [!TLDR] SÍNTESIS 
 > El Cálculo Científico traslada la **matemática continua** a entornos digitales discretos mediante aproximaciones que inevitablemente introducen discrepancias. La **teoría de errores** clasifica estas desviaciones según su origen en el modelado, la medición, el truncamiento y el redondeo, mientras que el **análisis de estabilidad** y el **condicionamiento** evalúan cuantitativamente la sensibilidad del problema y la propagación de inexactitudes para garantizar resultados numéricos confiables.
 
-Las leyes de la naturaleza se expresan mediante ecuaciones sobre magnitudes que varían de forma continua en el espacio y el tiempo, sin embargo los procesadores digitales con los que simulamos estos fenómenos operan exclusivamente con estados discretos y disponen de una cantidad finita de memoria para  cada número. Resulta inevitable sustituir infinitos decimales por representaciones recortadas y reemplazar operaciones analíticas exactas por secuencias finitas de sumas y multiplicaciones aproximadas.
+Las leyes de la naturaleza se expresan mediante ecuaciones sobre magnitudes que varían de forma continua en el espacio y el tiempo, sin embargo los procesadores digitales con los que simulamos estos fenómenos operan exclusivamente con estados discretos y disponen de una cantidad finita de memoria para cada número. Resulta inevitable sustituir infinitos decimales por representaciones recortadas y reemplazar operaciones analíticas exactas por secuencias finitas de sumas y multiplicaciones aproximadas.
 
 Esto plantea una pregunta crítica para la ciencia: si cada paso de una simulación introduce pequeñas inexactitudes, ¿cuándo se mantienen acotadas esas discrepancias hasta entregar un resultado confiable y cuándo se amplifican hasta destruir por completo el significado físico de la respuesta? Responder a este dilema exige distinguir entre las limitaciones propias del problema matemático y los defectos de los métodos empleados para resolverlo.
 
@@ -21,11 +21,11 @@ Esto plantea una pregunta crítica para la ciencia: si cada paso de una simulaci
 
 La computación tradicional concentra gran parte de su esfuerzo en estructuras inherentemente discretas: grafos, cadenas de caracteres, autómatas finitos o bases de datos relacionales, donde los datos son exactos y los algoritmos alcanzan la solución exacta en un número finito de pasos. El Cálculo Científico ocupa el territorio complementario: el diseño, análisis e implementación de algoritmos para resolver problemas matemáticos formulados sobre magnitudes continuas como la posición, la velocidad, la temperatura, la presión o los campos electromagnéticos.
 
-La mayoría de los modelos de la matemática continua carecen de fórmulas analíticas cerradas que permitan hallar su solución en una cantidad finita de operaciones. En consecuencia, el Cálculo Científico adopta como estrategia la sustitución de un problema continuo difícil por otro problema discreto más sencillo cuya solución sea idéntica o suficientemente cercana a la original:
+La mayoría de los modelos de la matemática continua carecen de fórmulas analíticas cerradas que permitan hallar su solución en una cantidad finita de operaciones. En consecuencia, el Cálculo Científico adopta como estrategia la sustitución de un problema continuo difícil por otro problema discreto más sencillo cuya solución sea idéntica o suficientemente cercana a la original. Algunos ejemplos de esta estrategia son:
 
 - Reemplazar espacios vectoriales de dimensión infinita por espacios de dimensión finita.
 
-- Sustituir procesos infinitos (como límites, series infinitas, derivadas e integrales) por procesos finitos tales como sumas parciales, diferencias finitas o cuadraturas numéricas.
+- Sustituir procesos infinitos (como límites, series infinitas, integrales) por procesos finitos tales como sumas parciales, diferencias finitas o cuadraturas numéricas.
 
 - Transformar ecuaciones diferenciales en sistemas de ecuaciones algebraicas, y aproximar problemas no lineales mediante sucesiones de problemas lineales.
 
@@ -171,11 +171,11 @@ El análisis hacia atrás cambia la pregunta de «¿cuánto se equivocó mi resp
 
 El concepto de error hacia atrás proporciona el criterio para juzgar la calidad de un algoritmo, independientemente de cuán difícil sea el problema que intenta resolver.
 
-> [!QUOTE] **Definición 5:** Estabilidad en Sentido Inverso
+> [!QUOTE] **Definición 5:** Estabilidad en Sentido Inverso (Estabilidad en Retroceso)
 > 
-> Un algoritmo numérico $\hat{f}$ es **estable en sentido inverso** si, para todo dato de entrada $x$ en su dominio, produce una salida $\hat{y} = \hat{f}(x)$ que coincide con la solución exacta $f(\hat{x})$ de un problema ligeramente perturbado $\hat{x} = x + \Delta x$, donde la magnitud relativa de la perturbación satisface:
+> Un algoritmo numérico $\hat{f}$ es **estable en sentido inverso** (o **estable en retroceso**) si, para todo dato de entrada $x$ en su dominio, produce una salida $\hat{y} = \hat{f}(x)$ que coincide con la solución exacta $f(\hat{x})$ de un problema ligeramente perturbado $\hat{x} = x + \Delta x$, donde la magnitud relativa de la perturbación satisface:
 > 
-> $$\frac{\|\Delta x\|}{\|x\|} = O(\epsilon_{\text{mach}})$$
+> $$\frac{\lVert \Delta x \rVert}{\lVert x \rVert} = O(\epsilon_{\text{mach}})$$
 > 
 > es decir, es comparable a la unidad de redondeo de la máquina.
 
@@ -187,9 +187,9 @@ Por ejemplo, en una cocina industrial donde se siguen diez pasos para preparar u
 
 Incluso si empleamos un algoritmo perfectamente estable en sentido inverso, la salida $\hat{y} = f(\hat{x})$ puede terminar muy lejos de la solución verdadera $y = f(x)$ si la función $f$ es hipersensible a cambios en su argumento. Esta propiedad pertenece exclusivamente al problema matemático y recibe el nombre de condicionamiento.
 
-> [!QUOTE] **Definición 6:** Condicionamiento de un Problema
+> [!QUOTE] **Definición 6:** Condicionamiento de un Problema y Análisis de Perturbación
 > 
-> Un problema matemático $y = f(x)$ se denomina **mal condicionado** si una perturbación relativa pequeña en los datos de entrada $x$ produce un cambio relativo grande en la solución $y$, con total independencia del algoritmo empleado para resolverlo. En caso contrario (cuando cambios relativos pequeños en los datos producen cambios relativos comparables en la solución), el problema se denomina **bien condicionado**.
+> En el **análisis de perturbación**, un problema matemático $y = f(x)$ se denomina **mal condicionado** si una perturbación relativa pequeña en los datos de entrada $x$ produce un cambio relativo grande en la solución $y$, con total independencia del algoritmo empleado para resolverlo. En caso contrario (cuando cambios relativos pequeños en los datos producen cambios relativos comparables en la solución), el problema se denomina **bien condicionado**.
 
 ### 4.3.1. Derivación del Número de Condición Relativo y Absoluto
 
@@ -224,6 +224,30 @@ Combinando la definición del número de condición relativo con la relación en
 > En aritmética de punto flotante de base $10$, si el algoritmo es estable en sentido inverso ($E_{\text{rel, bwd}} \approx \epsilon_{\text{mach}}$), la solución calculada pierde aproximadamente $\log_{10}(\kappa(x))$ dígitos decimales significativos respecto a la precisión de trabajo.
 
 Esta relación demuestra por qué la estabilidad por sí sola no basta para garantizar resultados exactos. Si aplicamos un algoritmo estable ($E_{\text{rel, bwd}} \approx 10^{-16}$) a un problema bien condicionado ($\kappa \approx 1$), obtenemos una respuesta exacta ($E_{\text{rel, fwd}} \approx 10^{-16}$). En cambio, si aplicamos el mismo algoritmo estable a un problema severamente mal condicionado ($\kappa \approx 10^{14}$), el error relativo hacia adelante ascenderá a $10^{14} \times 10^{-16} = 10^{-2}$, destruyendo $14$ de los $16$ dígitos disponibles debido a la amplificación intrínseca del problema.
+
+### 4.3.3. Vector Residuo, Invariancia del Condicionamiento y Preguntas Clave de Examen
+
+Al resolver un sistema de ecuaciones lineales $Ax = b$ (con $A \in \mathbb{R}^{n \times n}$ no singular y $b \neq 0$) mediante un algoritmo numérico, suele disponerse únicamente de una solución aproximada $\hat{x}$ y de su **vector residuo** $r = b - A\hat{x}$. Evaluar la calidad de $\hat{x}$ observando únicamente cuán pequeño es $\lVert r \rVert$ constituye una trampa frecuente cuando la matriz del sistema es sensible.
+
+> [!QUOTE] **Teorema 2:** Cota de Error Relativo mediante el Residuo y Distancia a la Singularidad
+> 
+> Sea $A \in \mathbb{R}^{n \times n}$ una matriz no singular con número de condición $\kappa(A) = \lVert A \rVert \lVert A^{-1} \rVert \ge 1$ respecto a una norma matricial inducida, y sea $\hat{x}$ una aproximación a la solución exacta de $Ax = b$ ($b \neq 0$) con residuo $r = b - A\hat{x}$. Entonces el error relativo directo satisface:
+> 
+> $$\frac{\lVert x - \hat{x} \rVert}{\lVert x \rVert} \le \kappa(A)\frac{\lVert r \rVert}{\lVert b \rVert}$$
+> 
+> Asimismo, $\kappa(A)$ es invariante ante escalamiento ($\kappa(cA) = \kappa(A)$ para todo $c \neq 0$) y su recíproco mide la distancia relativa de $A$ al conjunto $\mathcal{S}$ de matrices singulares:
+> 
+> $$\min_{B \in \mathcal{S}} \frac{\lVert A - B \rVert}{\lVert A \rVert} = \frac{1}{\kappa(A)}$$
+
+El residuo $r$ mide qué tan bien $\hat{x}$ satisface las ecuaciones originales al sustituirlo en ellas, pero el factor $\kappa(A)$ actúa como un amplificador que traduce ese desajuste en la distancia real entre $\hat{x}$ y la solución verdadera $x$. Si imaginamos dos carreteras rectas casi paralelas dibujadas en un mapa, un punto ubicado a varios kilómetros del cruce real sigue estando a apenas unos milímetros de ambas líneas; de manera idéntica, cuando $\kappa(A) \gg 1$, una solución muy alejada de la verdadera produce un residuo engañosamente pequeño.
+
+Esta relación permite responder directamente tres preguntas conceptuales recurrentes en evaluaciones de Cálculo Científico:
+
+- **¿Un vector residuo pequeño $r = b - A\hat{x}$ garantiza que $\hat{x}$ esté cerca de la solución exacta $x$?** **No.** Si la matriz está mal condicionada (por ejemplo, $\kappa(A) \approx 10^{10}$), un residuo relativo aparentemente diminuto de orden $\frac{\lVert r \rVert}{\lVert b \rVert} \approx 10^{-10}$ permite un error relativo en la solución de hasta $10^{10} \times 10^{-10} = 1$ ($100\%$ de error). Solo cuando $\kappa(A) \approx 1$ un residuo pequeño garantiza una solución exacta.
+
+- **¿Aumentar la precisión de la máquina (pasar de `float32` a `float64`) mejora el condicionamiento del problema?** **No.** Incrementar el número de bits reduce la unidad de redondeo de la máquina (de $\approx 5.96 \times 10^{-8}$ a $\approx 1.11 \times 10^{-16}$), lo que disminuye el error relativo hacia atrás de un algoritmo estable y permite conservar más cifras finales. Sin embargo, $\kappa$ es una propiedad geométrica intrínseca del problema matemático y permanece idéntico sin importar la precisión del hardware.
+
+- **¿Basta con utilizar un algoritmo estable en retroceso para obtener una respuesta confiable?** **No.** Un algoritmo estable garantiza únicamente que el error hacia atrás sea del orden de la precisión de máquina, pero la exactitud final depende del producto $\kappa(x) \times E_{\text{rel, bwd}}$. Si el problema está severamente mal condicionado, incluso el mejor algoritmo posible sufrirá pérdida de dígitos significativos.
 
 | Dimensión de Análisis | Condicionamiento del Problema | Estabilidad del Algoritmo |
 | --- | --- | --- |

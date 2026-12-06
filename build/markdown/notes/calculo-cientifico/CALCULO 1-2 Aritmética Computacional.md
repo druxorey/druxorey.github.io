@@ -21,7 +21,7 @@ Con apenas cuatro mil millones de combinaciones posibles en una palabra de $32\t
 
 El enfoque más ingenuo para almacenar números reales en una memoria finita  consiste en usar una representación de punto fijo, reservando un número predeterminado de bits para la parte entera y otro número fijo para la parte fraccionaria. Este esquema distribuye los valores representables de manera uniforme sobre la recta real, pero fracasa de inmediato en el cálculo científico: si se asignan suficientes bits enteros para alcanzar magnitudes astronómicas ($10^{30}$), se pierde toda capacidad para representar fracciones pequeñas ($10^{-15}$), y viceversa.
 
-Para superar este problema de escala, los computadores adoptan la aritmética de punto flotante, inspirada directamente en la notación científica. Se destina un campo de bits para almacenar las cifras significativas y otro campo independiente para guardar un exponente entero que eesplaza la coma hacia la izquierda o hacia la derecha según el orden de magnitud del número.
+Para superar este problema de escala, los computadores adoptan la aritmética de punto flotante, inspirada directamente en la notación científica. Se destina un campo de bits para almacenar las cifras significativas y otro campo independiente para guardar un exponente entero que desplaza la coma hacia la izquierda o hacia la derecha según el orden de magnitud del número.
 
 ## 1.1. Anatomía y Normalización de un Número de Máquina
 
@@ -29,7 +29,7 @@ Un sistema de punto flotante $\mathbb{F}$ queda determinado por cuatro parámetr
 
 > [!QUOTE] **Definición 1:** Sistema Normalizado en Punto Flotante $\mathbb{F}(\beta, p, L, U)$
 > 
-> Sea$\beta = 2$ con exponente almacenado mediante sesgo (*bias*), todo número de máquina normalizado no nulo $x \in \mathbb{F}(2, p, L, U)$ se expresa de forma única como:
+> Sea $\beta = 2$ con exponente almacenado mediante sesgo (*bias*), todo número de máquina normalizado no nulo $x \in \mathbb{F}(2, p, L, U)$ se expresa de forma única como:
 > 
 > $$x = (-1)^s \times \left(1 + \sum_{k=1}^{p-1} d_k 2^{-k}\right) \times 2^{e - \text{bias}}, \qquad d_k \in \{0, 1\}, \quad L \le e - \text{bias} \le U$$
 > 
@@ -69,10 +69,10 @@ El estándar IEEE 754-2008 define dos formatos binarios: precisión simple (`bin
 
 En ambos formatos, los bits de la palabra se disponen de izquierda a derecha en tres campos contiguos: el bit más significativo corresponde al signo $s$, seguido por un campo de $w$ bits para el exponente sesgado $e$, y finalmente $p - 1$ bits para la fracción explícita $d_1 d_2 \dots d_{p-1}$. El sesgo se fija mediante la fórmula $\text{bias} = 2^{w - 1} - 1$ ($127$ para $w = 8$ bits en simple precisión y $1023$ para $w = 11$ bits en doble precisión). Dado que los patrones extremos $e = 0$ (todos los bits en $0$) y $e = 2^w - 1$ (todos los bits en $1$) se reservan para codificar el cero, los números subnormales y las excepciones, los exponentes normalizados válidos abarcan desde $e = 1$ hasta $e = 2^w - 2$, determinando exactamente los límites $L = 1 - \text{bias}$ y $U = \text{bias}$.
 
-| Formato IEEE 754 | Bits Totales | Bit de Signo | Bits Exponente (Sesgo) | Bits Mantisa (Explícitos / Totales) | Épsilon de Máquina ($\epsilon_{\text{mach}}$) | Rango Normalizado Aproximado |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Simple (`binary32`)** | $32$ | $1$ | $8$ ($127$) | $23$ ($24$ con bit oculto) | $2^{-23} \approx 1.19 \times 10^{-7}$ | $[1.18 \times 10^{-38},\; 3.40 \times 10^{38}]$ |
-| **Doble (`binary64`)** | $64$ | $1$ | $11$ ($1023$) | $52$ ($53$ con bit oculto) | $2^{-52} \approx 2.22 \times 10^{-16}$ | $[2.23 \times 10^{-308},\; 1.80 \times 10^{308}]$ |
+| Formato IEEE 754        | Bits Totales | Bit de Signo | Bits Exponente (Sesgo) | Bits Mantisa (Explícitos / Totales) | Espaciado en $1.0$ ($\text{ulp}(1.0)$) | Épsilon de Máquina ($\epsilon_{\text{mach}} = \mu$) | Rango Normalizado Aproximado                      |
+| ----------------------- | ------------ | ------------ | ---------------------- | ----------------------------------- | -------------------------------------- | --------------------------------------------------- | ------------------------------------------------- |
+| **Simple (`binary32`)** | $32$         | $1$          | $8$ ($127$)            | $23$ ($24$ con bit oculto)          | $2^{-23} \approx 1.19 \times 10^{-7}$  | $2^{-24} \approx 5.96 \times 10^{-8}$               | $[1.18 \times 10^{-38},\; 3.40 \times 10^{38}]$   |
+| **Doble (`binary64`)**  | $64$         | $1$          | $11$ ($1023$)          | $52$ ($53$ con bit oculto)          | $2^{-52} \approx 2.22 \times 10^{-16}$ | $2^{-53} \approx 1.11 \times 10^{-16}$              | $[2.23 \times 10^{-308},\; 1.80 \times 10^{308}]$ |
 
 En la práctica, `binary32` garantiza alrededor de $7$ dígitos decimales significativos, mientras que `binary64` proporciona entre $15$ y $17$ dígitos decimales significativos.
 
@@ -119,35 +119,35 @@ $$x_{\text{subnormal}} = (-1)^s \times \left(0 + \sum_{k=1}^{p-1} d_k 2^{-k}\rig
 
 De este modo, los números subnormales rellenan uniformemente la brecha $(0, 2^L)$ con paso constante $2^{L - p + 1}$, extendiendo el mínimo positivo representable hasta $2^{-149} \approx 1.40 \times 10^{-45}$ en `binary32` y hasta $2^{-1074} \approx 4.94 \times 10^{-324}$ en `binary64`. Aunque los subnormales van perdiendo dígitos significativos a medida que se acercan al cero (por los ceros a la izquierda de su fracción), garantizan que la resta de dos números máquina distintos jamás produzca cero por underflow.
 
-## 3.2. Épsilon de Máquina, Unidad de Redondeo y Modelo Estándar de Error
+## 3.2. Épsilon de Máquina, Espaciado Unitario y Modelo Estándar de Error
 
-Mientras que $\text{UFL}$ y $\text{OFL}$ delimitan cuán grande o pequeño puede ser el exponente, la granularidad relativa con la que el sistema distingue dos números vecinos se cuantifica mediante el épsilon de máquina y la unidad de redondeo.
+Mientras que $\text{UFL}$ y $\text{OFL}$ delimitan cuán grande o pequeño puede ser el exponente, la granularidad relativa con la que el sistema aproxima cualquier número real se cuantifica mediante el épsilon de máquina. Siguiendo la convención de la cátedra, el épsilon de máquina $\epsilon_{\text{mach}}$ (también denotado $\mu$ o unidad de redondeo $u$) acota el error relativo máximo de representación bajo redondeo al más cercano.
 
 > [!QUOTE] **Definición 3:** Épsilon de Máquina y Modelo Estándar de Punto Flotante
 > 
-> En un sistema binario normalizado $\mathbb{F}(2, p, L, U)$ con redondeo al más cercano, el épsilon de máquina ($\epsilon_{\text{mach}}$) es la distancia entre $1.0$ y el siguiente número de punto flotante representable, y la unidad de redondeo ($u$) es la cota máxima del error relativo de representación:
+> En un sistema binario normalizado $\mathbb{F}(2, p, L, U)$ con redondeo al más cercano, el **épsilon de máquina** ($\epsilon_{\text{mach}}$ o $\mu$) es la cota máxima del error relativo de redondeo y equivale a la mitad de la distancia $\text{ulp}(1.0) = 2^{-(p-1)}$ entre $1.0$ y el siguiente número de punto flotante representable:
 > 
-> $$\epsilon_{\text{mach}} = 2^{-(p-1)}, \qquad \text{fl}(x) = x(1 + \delta), \quad |\delta| \le u = \frac{1}{2}\epsilon_{\text{mach}} = 2^{-p}$$
+> $$\epsilon_{\text{mach}} = \mu = \frac{1}{2}\text{ulp}(1.0) = 2^{-p}, \qquad \text{fl}(x) = x(1 + \delta), \quad \lvert \delta \rvert \le \epsilon_{\text{mach}}$$
 > 
 > Para cualesquiera dos números de máquina $x, y \in \mathbb{F}$ y toda operación elemental $\odot \in \{+, -, \times, /\}$ cuyo resultado exacto permanezca dentro del rango normalizado ($y \neq 0$ en la división), la aritmética IEEE 754 satisface el **modelo estándar**:
 > 
-> $$\text{fl}(x \odot y) = (x \odot y)(1 + \delta), \qquad |\delta| \le u$$
+> $$\text{fl}(x \odot y) = (x \odot y)(1 + \delta), \qquad \lvert \delta \rvert \le \epsilon_{\text{mach}}$$
 
-El épsilon de la máquina marca el tamaño del escalón más pequeño que puede sumarse a $1.0$ sin que el resultado vuelva a redondearse a $1.0$ ($1.0 + \epsilon_{\text{mach}} > 1.0$). Como al redondear al vecino más cercano el error nunca supera la mitad del escalón entre vecinos, la unidad de redondeo $u$ vale exactamente la mitad de $\epsilon_{\text{mach}}$ (es decir, $u = 2^{-24} \approx 5.96 \times 10^{-8}$ en `binary32` y $u = 2^{-53} \approx 1.11 \times 10^{-16}$ en `binary64`). Conviene notar que parte de la literatura anglosajona llama directamente $\epsilon_{\text{mach}}$ a la unidad de redondeo $u$, mientras que el estándar IEEE 754 reserva $\epsilon_{\text{mach}} = 2^{-(p-1)}$ para el espaciado en $1.0$ y $u = \frac{1}{2}\epsilon_{\text{mach}}$ para la cota de error relativo. En todo sistema práctico se cumple la jerarquía estricta:
+Al redondear cualquier número real al vecino más cercano en la recta flotante, la desviación absoluta nunca supera la mitad del escalón local entre vecinos consecutivos. Alrededor de $1.0$, el tamaño del escalón es $\text{ulp}(1.0) = 2^{-(p-1)}$, por lo que la cota máxima de error relativo es exactamente $\epsilon_{\text{mach}} = 2^{-p}$ (es decir, $\epsilon_{\text{mach}} = 2^{-24} \approx 5.96 \times 10^{-8}$ en `binary32` y $\epsilon_{\text{mach}} = 2^{-53} \approx 1.11 \times 10^{-16}$ en `binary64`; si se usara truncamiento o *chopping*, la cota duplicaría su valor a $2^{-(p-1)}$). Conviene tener presente que parte de la documentación de hardware denomina *machine epsilon* directamente a $\text{ulp}(1.0) = 2^{-(p-1)}$, mientras que la literatura de análisis numérico reserva $\epsilon_{\text{mach}} = 2^{-p}$ para la cota relativa de redondeo. En todo sistema práctico se cumple la jerarquía estricta:
 
-$$0 < \text{UFL} < u < \epsilon_{\text{mach}} < \text{OFL}$$
+$$0 < \text{UFL} < \epsilon_{\text{mach}} < \text{ulp}(1.0) < \text{OFL}$$
 
-El teorema del modelo estándar afirma algo extraordinario: cada suma, resta, multiplicación o división aislada en hardware IEEE 754 es tan exacta como tomar el resultado matemático real y perturbarlo en a lo sumo una fracción $u$. Desde el punto de vista del análisis hacia atrás, $\text{fl}(x + y) = x(1 + \delta) + y(1 + \delta)$ equivale a sumar exactamente dos operandos ligeramente perturbados en a lo sumo $u$.
+El teorema del modelo estándar establece que cada suma, resta, multiplicación o división aislada en hardware IEEE 754 es tan exacta como tomar el resultado matemático real y perturbarlo en a lo sumo una fracción $\epsilon_{\text{mach}}$. Desde el punto de vista del análisis en retroceso, $\text{fl}(x + y) = x(1 + \delta) + y(1 + \delta)$ equivale a sumar exactamente dos operandos ligeramente perturbados en a lo sumo $\epsilon_{\text{mach}}$.
 
-Pensemos en una regla de carpintero de $2\text{ metros}$ de largo cuyas divisiones más finas están marcadas cada $1\text{ milímetro}$. La distancia de $1\text{ mm}$ respecto a una referencia de $1\text{ metro}$ equivale al épsilon de máquina ($\epsilon_{\text{mach}} = 10^{-3}$): es la menor variación que la escala puede registrar. Al medir cualquier pieza y redondear a la raya más próxima, el error máximo cometido será de medio milímetro, lo cual corresponde a la unidad de redondeo ($u = 0.5\text{ mm}$). Por otra parte, la longitud total de $2\text{ metros}$ de la regla equivale al nivel de desbordamiento ($\text{OFL}$): aumentar el largo de la regla permite medir objetos más grandes, pero no mejora su resolución milimétrica.
+Pensemos en una regla de carpintero de $2\text{ metros}$ de largo cuyas divisiones más finas están marcadas cada $1\text{ milímetro}$. La distancia de $1\text{ mm}$ entre rayas consecutivas respecto a una referencia de $1\text{ metro}$ equivale al espaciado $\text{ulp}(1.0) = 10^{-3}$. Al medir cualquier pieza y redondear a la raya más próxima, el error máximo cometido será de medio milímetro, lo cual corresponde al épsilon de máquina ($\epsilon_{\text{mach}} = 0.5 \times 10^{-3}$). Por otra parte, la longitud total de $2\text{ metros}$ de la regla equivale al nivel de desbordamiento ($\text{OFL}$): aumentar el largo de la regla permite medir objetos más grandes, pero no mejora su resolución milimétrica.
 
-> [!QUESTION] ¿Cómo puede calcularse $\epsilon_{\text{mach}}$ en una sola línea de código sin conocer la arquitectura del procesador?
+> [!QUESTION] ¿Cómo puede calcularse $\text{ulp}(1.0) = 2\epsilon_{\text{mach}}$ en una sola línea de código sin conocer la arquitectura del procesador?
 > 
 > William Kahan y Cleve Moler demostraron que la expresión:
 > 
-> $$\text{eps} = |3.0 \times (4.0 / 3.0 - 1.0) - 1.0|$$
+> $$\text{ulp}_1 = \lvert 3.0 \times (4.0 / 3.0 - 1.0) - 1.0 \rvert$$
 > 
-> devuelve exactamente $\epsilon_{\text{mach}} = 2^{-(p-1)}$ en cualquier hardware binario ($\beta = 2$) con redondeo al más cercano. Esto ocurre porque $4/3 = (1.010101\dots)_2$ se redondea al bit $p$-ésimo con un error de $\frac{1}{3} 2^{-(p-1)}$; al restar $1.0$, el desplazamiento normalizador amplifica ese error por un factor de $3$, recuperando exactamente $2^{-(p-1)}$. Sin embargo, en un hipotético computador ternario ($\beta = 3$), $4/3 = (1.1)_3$ se representaría de forma exacta y la fórmula devolvería erróneamente $0$.
+> devuelve exactamente $\text{ulp}(1.0) = 2^{-(p-1)} = 2\epsilon_{\text{mach}}$ en cualquier hardware binario ($\beta = 2$) con redondeo al más cercano. Esto ocurre porque $4/3 = (1.010101\dots)_2$ se redondea al bit $p$-ésimo con un error de $\frac{1}{3} 2^{-(p-1)}$; al restar $1.0$, el desplazamiento normalizador amplifica ese error por un factor de $3$, recuperando exactamente $2^{-(p-1)}$. Sin embargo, en un hipotético computador ternario ($\beta = 3$), $4/3 = (1.1)_3$ se representaría de forma exacta y la fórmula devolvería erróneamente $0$.
 
 ## 3.3. Ruptura de las Leyes Algebraicas Elementales
 
@@ -222,6 +222,60 @@ Aunque en aritmética real exacta la expresión $(t - s) - y_i = (s + y_i - s) -
 | **Punto medio** en $[a, b]$ | $m = \frac{a + b}{2}$ | Overflow en $a + b$ o $m \notin [a, b]$                | $m = a + \frac{b - a}{2}$ |
 | **Suma masiva** ($\sum_{i=1}^N x_i$) | Acumulación secuencial $s \leftarrow s + x_i$ | Absorción (*swamping*), error $O(N \cdot u)$           | Suma compensada de Kahan o suma por pares |
 
+## 4.4. Algoritmos Pseudoformales Numéricamente Robustos
+
+En la práctica del Cálculo Científico, conocer una fórmula matemática exacta no garantiza poder evaluarla directamente en una máquina de precisión finita. Al diseñar un algoritmo pseudoformal numéricamente robusto, es indispensable estructurar el procedimiento en cuatro fases explícitas:
+
+1. **Declaración formal de entradas y dominio:** Especificar dimensiones, tipos y restricciones de los parámetros de entrada.
+2. **Validación y manejo de casos particulares o borde:** Aislar entradas nulas, coeficientes degenerados o regímenes singulares antes de operar.
+3. **Prevención de desbordamiento, subdesbordamiento y cancelación:** Reescalar magnitudes o reordenar operaciones algebraicas para que ningún cálculo intermedio abandone el rango normalizado ni pierda cifras significativas.
+4. **Salida explícita y bien definida:** Retornar los resultados o reportar estados excepcionales de forma inequívoca.
+
+### 4.4.1. Cálculo Robusto de la Norma Euclidiana
+
+La norma euclidiana (o norma $L_2$) de un vector $x = (x_1, x_2, \dots, x_n)^T \in \mathbb{R}^n$ se define como:
+
+$$\lVert x \rVert_2 = \sqrt{\sum_{i=1}^n x_i^2}$$
+
+Si se implementa de forma ingenua acumulando directamente $x_i^2$, cualquier componente con $\lvert x_i \rvert > \sqrt{\text{OFL}}$ ($\approx 1.34 \times 10^{154}$ en `binary64`) provocará un *overflow* intermedio a $+\infty$ aunque la norma verdadera sea representable. De forma simétrica, si todas las componentes cumplen $0 < \lvert x_i \rvert < \sqrt{\text{UFL}}$ ($\approx 1.49 \times 10^{-154}$), todos los cuadrados sufrirán *underflow* a cero y el algoritmo devolverá erróneamente $\lVert x \rVert_2 = 0$.
+
+Para eliminar ambos riesgos sin necesidad de librerías de precisión extendida, se extrae como factor común la magnitud máxima $x_{\max} = \max_{1 \le i \le n} \lvert x_i \rvert$:
+
+$$\lVert x \rVert_2 = x_{\max} \sqrt{\sum_{i=1}^n \left(\frac{x_i}{x_{\max}}\right)^2}$$
+
+Al dividir cada componente por $x_{\max} > 0$, todos los términos reescalados satisfacen $\lvert x_i / x_{\max} \rvert \le 1$, por lo que sus cuadrados caen dentro de $[0, 1]$ (eliminando todo riesgo de *overflow* intermedio) y al menos un sumando vale exactamente $1$ (garantizando que la suma bajo la raíz sea mayor o igual a $1$ y evitando el *underflow* total).
+
+```text
+ALGORITMO: Norma_Euclidiana_Robusta
+ENTRADA: Entero n >= 1, vector x = (x_1, x_2, ..., x_n) en R^n.
+SALIDA:  Escalar no negativo norma_2 = ||x||_2.
+
+Paso 1 (Búsqueda de la magnitud máxima):
+    x_max <- 0
+    Para i = 1 hasta n hacer:
+        Si |x_i| > x_max entonces:
+            x_max <- |x_i|
+        Fin Si
+    Fin Para
+
+Paso 2 (Manejo del caso borde vector nulo):
+    Si x_max == 0 entonces:
+        Retornar norma_2 <- 0
+    Fin Si
+
+Paso 3 (Acumulación reescalada libre de overflow y underflow):
+    suma <- 0
+    Para i = 1 hasta n hacer:
+        r_i  <- x_i / x_max
+        suma <- suma + r_i * r_i
+    Fin Para
+
+Paso 4 (Reconstrucción de escala y salida):
+    norma_2 <- x_max * sqrt(suma)
+    Retornar norma_2
+PARE.
+```
+
 # 5. Compromisos de Diseño en Arquitectura y Simulación Científica
 
 La elección entre `binary32` (`float32`) y `binary64` (`float64`) constituye una decisión importante en situaciones de alto rendimiento. Aunque `binary64` ofrece más del doble de bits de mantisa y una unidad de redondeo nueve órdenes de magnitud menor ($1.11 \times 10^{-16}$ frente a $5.96 \times 10^{-8}$), utilizar precisión doble por defecto conlleva penalizaciones severas de hardware:
@@ -230,7 +284,7 @@ La elección entre `binary32` (`float32`) y `binary64` (`float64`) constituye un
 
 2. **Rendimiento en GPU y unidades vectoriales (SIMD):** Las unidades de procesamiento gráfico (GPU) y los aceleradores matriciales modernos poseen muchas más unidades aritméticas de $32\text{ bits}$ (e incluso de $16\text{ bits}$ como `float16` o `bfloat16`) que de $64\text{ bits}$, alcanzando rendimientos entre $2\times$ y $32\times$ superiores en precisión simple frente a precisión doble.
 
-3. Acumulación de error en simulaciones iterativas largas: En simulaciones que ejecutan millones de pasos temporales (como dinámica molecular, predicción meteorológica o mecánica orbital) o en sistemas lineales mal condicionados, el error acumulado de orden $O(N \cdot u)$ en `float32` degrada rápidamente las leyes de conservación física, obligando a emplear `float64` o arquitecturas de precisión mixta (*mixed precision*, donde los datos se almacenan y multiplican en `float32`, pero las sumas de reducción y los residuos críticos se acumulan en `float64` o mediante Kahan).
+3. **Acumulación de error en simulaciones iterativas largas:** En simulaciones que ejecutan millones de pasos temporales (como dinámica molecular, predicción meteorológica o mecánica orbital) o en sistemas lineales mal condicionados, el error acumulado de orden $O(N \cdot u)$ en `float32` degrada rápidamente las leyes de conservación física, obligando a emplear `float64` o arquitecturas de precisión mixta (*mixed precision*, donde los datos se almacenan y multiplican en `float32`, pero las sumas de reducción y los residuos críticos se acumulan en `float64` o mediante Kahan).
 
 # 6.  Ejercicios Prácticos Resueltos
 
@@ -364,6 +418,66 @@ Evaluando en $4$ dígitos significativos para $x = 10^{-8}$:
 | -------------------------------- | ------------- | ---------------------- | -------------------------- | ---------------------- | -------------------------------- | ---------------------- |
 | $f(x) = \sqrt{x^2 + 1} - x$      | $x = 10^8$    | $5.000 \times 10^{-9}$ | $0$                        | $100\%$                | $5.000 \times 10^{-9}$           | $\approx 0\%$          |
 | $g(x) = \frac{1 - \cos(x)}{x^2}$ | $x = 10^{-8}$ | $5.000 \times 10^{-1}$ | $0$                        | $100\%$                | $5.000 \times 10^{-1}$           | $\approx 0\%$          |
+
+
+## 6.3. Análisis de un Sistema de Punto Flotante de Juguete y No Asociatividad
+
+> [!EXAMPLE] **Ejemplo 3:** Arquitectura y Ruptura de Asociatividad en $\mathbb{F}(2, 3, -1, 1)$
+> 
+> Considere el sistema de punto flotante binario normalizado $\mathbb{F}(\beta = 2, p = 3, L = -1, U = 1)$ con regla de redondeo al más cercano y desempate al par:
+> 
+> 1. Enumere explícitamente todos los números máquina positivos de $\mathbb{F}$ y determine su cardinalidad total $\lvert \mathbb{F} \rvert$, el nivel de subdesbordamiento $\text{UFL}$, el nivel de desbordamiento $\text{OFL}$, el espaciado unitario $\text{ulp}(1.0)$ y el épsilon de máquina $\epsilon_{\text{mach}}$.
+> 2. Utilizando este sistema con redondeo al más cercano (desempate al par) en cada operación elemental, evalúe $A = \text{fl}(\text{fl}(a + b) + c)$ y $B = \text{fl}(a + \text{fl}(b + c))$ para $a = -3.5$, $b = 0.5$ y $c = 1.75$, identificando la operación exacta donde se rompe la asociatividad.
+
+El objetivo de este ejercicio es visualizar en un conjunto finito y manejable cómo se distribuyen los números máquina sobre la recta real y cómo el redondeo intermedio destruye la propiedad asociativa de la suma. Primero construiremos explícitamente todas las combinaciones posibles de mantisa y exponente para caracterizar los límites del sistema, y luego trazaremos ambas agrupaciones aritméticas comprobando cada resultado intermedio frente a los vecinos representables.
+
+**1. Enumeración de elementos positivos, cardinalidad y parámetros críticos de $\mathbb{F}(2, 3, -1, 1)$:**
+
+Dado que la base es $\beta = 2$ y la precisión es $p = 3$ bits, todo número positivo normalizado tiene la forma $(1.d_1 d_2)_2 \times 2^E$ con $d_1, d_2 \in \{0, 1\}$ y $E \in \{-1, 0, 1\}$. Las cuatro mantisas normalizadas posibles son:
+
+$$(1.00)_2 = 1.0, \qquad (1.01)_2 = 1.25, \qquad (1.10)_2 = 1.5, \qquad (1.11)_2 = 1.75$$
+
+Multiplicando cada mantisa por las potencias permitidas del exponente $2^E$:
+
+- **Para $E = -1$ ($2^{-1} = 0.5$, paso $\text{ulp} = 2^{-3} = 0.125$):** $\{0.5,\; 0.625,\; 0.75,\; 0.875\}$.
+- **Para $E = 0$ ($2^{0} = 1$, paso $\text{ulp} = 2^{-2} = 0.25$):** $\{1.0,\; 1.25,\; 1.5,\; 1.75\}$.
+- **Para $E = 1$ ($2^{1} = 2$, paso $\text{ulp} = 2^{-1} = 0.5$):** $\{2.0,\; 2.5,\; 3.0,\; 3.5\}$.
+
+Existen por tanto $4 \times 3 = 12$ números máquina positivos (y $12$ negativos simétricos). Aplicando las fórmulas cerradas del sistema obtenemos:
+
+$$\lvert \mathbb{F} \rvert = 2(\beta - 1)\beta^{p-1}(U - L + 1) + 1 = 2(1)(2^2)(1 - (-1) + 1) + 1 = 25 \text{ elementos}$$
+
+$$\text{UFL} = 2^L = 2^{-1} = 0.5, \qquad \text{OFL} = 2^{U+1}(1 - 2^{-p}) = 2^2\left(1 - \frac{1}{8}\right) = 3.5$$
+
+$$\text{ulp}(1.0) = 2^{-(p-1)} = 2^{-2} = 0.25, \qquad \epsilon_{\text{mach}} = \frac{1}{2}\text{ulp}(1.0) = 2^{-3} = 0.125$$
+
+**2. Evaluación de $A = \text{fl}(\text{fl}(a + b) + c)$ y $B = \text{fl}(a + \text{fl}(b + c))$:**
+
+Verificamos primero que los tres operandos pertenecen exactamente a $\mathbb{F}$: $a = -3.5 = -(1.11)_2 \times 2^1$, $b = 0.5 = (1.00)_2 \times 2^{-1}$ y $c = 1.75 = (1.11)_2 \times 2^0$.
+
+- **Cálculo de la agrupación izquierda $A$:**
+  - Primera suma: $a + b = -3.5 + 0.5 = -3.0$. Como $-3.0 = -(1.10)_2 \times 2^1 \in \mathbb{F}$, no hay error de redondeo y $\text{fl}(a + b) = -3.0$.
+  - Segunda suma: $-3.0 + c = -3.0 + 1.75 = -1.25$. Como $-1.25 = -(1.01)_2 \times 2^0 \in \mathbb{F}$, resulta:
+
+$$A = \text{fl}(-3.0 + 1.75) = -1.25$$
+
+- **Cálculo de la agrupación derecha $B$:**
+  - Primera suma: $b + c = 0.5 + 1.75 = 2.25$. El valor $2.25$ cae en el intervalo $[2, 4)$, donde los números representables consecutivos son $2.0 = (1.00)_2 \times 2^1$ y $2.5 = (1.01)_2 \times 2^1$. Dado que $2.25$ equidista exactamente de ambos vecinos ($2.25 - 2.0 = 2.5 - 2.25 = 0.25$), se aplica la regla de **desempate al par** ($d_2 = 0$), seleccionando $2.0$:
+
+$$\text{fl}(b + c) = \text{fl}(2.25) = 2.0$$
+
+  - Segunda suma: $a + \text{fl}(b + c) = -3.5 + 2.0 = -1.5$. Como $-1.5 = -(1.10)_2 \times 2^0 \in \mathbb{F}$, obtenemos:
+
+$$B = \text{fl}(-3.5 + 2.0) = -1.5$$
+
+**3. Diagnóstico de la discrepancia:**
+
+Comparamos ambas evaluaciones: $A = -1.25 \neq -1.5 = B$. La ruptura de la asociatividad se origina en la operación interna $b + c = 2.25$: al sumar primero los dos términos menores, el resultado cae en la escala $[2, 4)$ donde la separación entre vecinos es gruesa ($\text{ulp} = 0.5$) y el redondeo al par descarta $0.25$ unidades antes de restar la magnitud grande $a = -3.5$.
+
+| Agrupación Evaluada                   | Operación Interna   | Resultado Intermedio en $\mathbb{F}$ | Operación Externa     | Resultado Final en $\mathbb{F}$ |
+| ------------------------------------- | ------------------- | ------------------------------------ | --------------------- | ------------------------------- |
+| $A = \text{fl}(\text{fl}(a + b) + c)$ | $-3.5 + 0.5 = -3.0$ | $-3.0$ (exacto)                      | $-3.0 + 1.75 = -1.25$ | $-1.25$                         |
+| $B = \text{fl}(a + \text{fl}(b + c))$ | $0.5 + 1.75 = 2.25$ | $2.0$ (empate redondeado al par)     | $-3.5 + 2.0 = -1.5$   | $-1.5$                          |
 
 ---
 

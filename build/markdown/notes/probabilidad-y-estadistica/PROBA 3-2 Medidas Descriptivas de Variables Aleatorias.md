@@ -166,7 +166,7 @@ Geométricamente, que $\mu_1 = 0$ confirma que $\mu$ es el verdadero punto de eq
 
 # 3. Medidas de Dispersión y Escalamiento
 
-Conocer únicamente el centro de masa $\mu$ resulta insuficiente para caracterizar un fenómeno aleatorio. Dos regiones distintas pueden registrar exactamente la misma temperatura media anual de $20\,^\circ\text{C}$: en una la temperatura oscila suavemente entre $18\,^\circ\text{C}$ y $22\,^\circ\text{C}$, mientras que en otra alterna entre inviernos de $-5\,^\circ\text{C}$ y veranos de $45\,^\circ\text{C}$. Cuantificar esa amplitud de fluctuación exige definir medidas de dispersión.
+	Conocer únicamente el centro de masa $\mu$ resulta insuficiente para caracterizar un fenómeno aleatorio. Dos regiones distintas pueden registrar exactamente la misma temperatura media anual de $20\,^\circ\text{C}$: en una la temperatura oscila suavemente entre $18\,^\circ\text{C}$ y $22\,^\circ\text{C}$, mientras que en otra alterna entre inviernos de $-5\,^\circ\text{C}$ y veranos de $45\,^\circ\text{C}$. Cuantificar esa amplitud de fluctuación exige definir medidas de dispersión.
 
 ## 3.1. Varianza y Desviación Estándar
 
